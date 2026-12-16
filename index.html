@@ -115,6 +115,7 @@ html[lang=ne] body{font-family:'Noto Sans Devanagari',var(--sans);line-height:1.
 .bg-deco .d{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:var(--accent);opacity:.13;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r));animation:drift 9s ease-in-out infinite;animation-delay:var(--t)}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 6deg))}}
 main,footer{position:relative;z-index:1}
+header{z-index:10}
 @media (max-width:760px){.bg-deco .d:nth-of-type(n+7){display:none}}
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .chat-fab{width:68px;height:68px;padding:0;background:transparent;box-shadow:0 0 0 3px rgba(60,197,188,.4),0 0 24px rgba(60,197,188,.45),0 10px 30px rgba(0,0,0,.35)}
@@ -223,7 +224,8 @@ html[lang=ne] h1,html[lang=ne] h2{font-family:'Noto Sans Devanagari',var(--sans)
 
 /* Automatic Nepal seasonal background */
 #seasonalBackdrop{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  /* Keep the photo above the page background but below all page content. */
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   background:var(--bg, #07110f);
 }
 #seasonalBackdrop::before{
@@ -233,10 +235,10 @@ html[lang=ne] h1,html[lang=ne] h2{font-family:'Noto Sans Devanagari',var(--sans)
   opacity:0;transform:scale(1.025);
   transition:opacity 1.5s ease,transform 8s ease;
 }
-#seasonalBackdrop.is-ready::before{opacity:.26;transform:scale(1)}
+#seasonalBackdrop.is-ready::before{opacity:.38;transform:scale(1)}
 #seasonalBackdrop::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(5,14,12,.72) 0%,rgba(5,14,12,.86) 48%,rgba(5,14,12,.94) 100%);
+  background:linear-gradient(180deg,rgba(5,14,12,.48) 0%,rgba(5,14,12,.66) 48%,rgba(5,14,12,.78) 100%);
 }
 @media(prefers-reduced-motion:reduce){
   #seasonalBackdrop::before{transition:none;transform:none}
@@ -439,8 +441,9 @@ html[lang=ne] h1,html[lang=ne] h2{font-family:'Noto Sans Devanagari',var(--sans)
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Your email<input name="email" type="email" required autocomplete="email"></label>
           <label>Message<textarea name="message" required></textarea></label>
-          <button class="btn primary" type="submit">Send message</button>
-          <p class="note">This opens your email app with the message ready to send.</p>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
+          <button class="btn primary" id="contactSubmit" type="submit">Send message</button>
+          <p class="note" id="contactStatus" role="status" aria-live="polite">Your message will be sent directly from this form.</p>
         </form>
       </div>
     </div>
@@ -490,12 +493,38 @@ form.addEventListener('submit',async function(e){
 </script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-document.getElementById('contactForm').addEventListener('submit', function(e){
+document.getElementById('contactForm').addEventListener('submit', async function(e){
   e.preventDefault();
-  var f = new FormData(this);
-  var subject = 'Portfolio message from ' + f.get('name');
-  var body = f.get('message') + '\n\n— ' + f.get('name') + ' (' + f.get('email') + ')';
-  window.location.href = 'mailto:bigyanbudha3@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  var form = this;
+  var button = document.getElementById('contactSubmit');
+  var status = document.getElementById('contactStatus');
+  var data = new FormData(form);
+  if (data.get('_honey')) return;
+  data.append('_subject', 'New portfolio message from ' + data.get('name'));
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  status.textContent = 'Sending your message...';
+  status.style.color = '';
+  try {
+    var response = await fetch('https://formsubmit.co/ajax/bigyanbudha3@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    });
+    var result = await response.json();
+    if (!response.ok || result.success !== 'true' && result.success !== true) {
+      throw new Error(result.message || 'Message could not be sent.');
+    }
+    status.textContent = 'Thank you! Your message has been sent successfully.';
+    status.style.color = 'var(--accent)';
+    form.reset();
+  } catch (error) {
+    status.textContent = 'Sorry, your message could not be sent. Please email bigyanbudha3@gmail.com directly.';
+    status.style.color = '#e07a65';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send message';
+  }
 });
 
 (function(){
