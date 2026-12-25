@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://bigyanbudha.com.np/">
 <meta property="og:image" content="https://bigyanbudha.com.np/images/bigyan-avatar.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0b7a75">
+<meta name="theme-color" content="#050b0f">
 <link rel="canonical" href="https://bigyanbudha.com.np/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Bigyan Budha", "url": "https://bigyanbudha.com.np/", "jobTitle": "Civil Engineering Student", "knowsAbout": ["Hydrology", "Hydropower", "GIS", "Quantity estimation"], "address": {"@type": "PostalAddress", "addressLocality": "Bhaktapur", "addressCountry": "NP"}, "sameAs": ["https://www.linkedin.com/in/bigyan-budha-b07753379/", "https://github.com/bigyan215"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
@@ -246,6 +246,43 @@ html[lang=ne] h1,html[lang=ne] h2{font-family:'Noto Sans Devanagari',var(--sans)
 
 .contact-left{display:grid;gap:16px;align-content:start;min-width:0}
 .contact-grid form{align-self:start}
+/* FUTURISTIC LAYER START */
+:root{--bg:#050b0f;--surface:#0a161c;--ink:#e6f4f1;--muted:#8aa6a3;--line:#15343a;--accent:#2de2d0;--accent-ink:#031211;--warm:#ffb347}
+body{background:var(--bg)}
+#terrain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bg-deco .d{opacity:.07}.bg-deco::before{opacity:.25}
+header{background:rgba(5,11,15,.72)}
+main{counter-reset:sec}
+section[id]:not(.hero) .eyebrow::before{counter-increment:sec;content:"0" counter(sec) " // ";color:var(--warm)}
+h1 em,h2{text-shadow:0 0 24px rgba(45,226,208,.35)}
+.btn.primary{box-shadow:0 0 22px rgba(45,226,208,.4)}
+.card:hover,.metric:hover{box-shadow:0 0 26px rgba(45,226,208,.22);border-color:var(--accent)}
+.photo{overflow:visible;box-shadow:0 0 40px rgba(45,226,208,.35)}
+.photo img{border-radius:50%}
+.photo::before{content:"";position:absolute;inset:-20px;border:1.5px dashed var(--accent);border-radius:50%;opacity:.6;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 13px;margin-bottom:16px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:60;box-shadow:0 0 12px var(--accent)}
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:none;flex-direction:column;gap:14px}
+.rail a{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:8px}
+.rail a::before{content:"";width:18px;height:2px;background:var(--line);transition:.2s}
+.rail a.on{color:var(--accent)}.rail a.on::before{background:var(--accent);width:30px;box-shadow:0 0 8px var(--accent)}
+@media (min-width:1180px){.rail{display:flex}}
+.coords{position:fixed;left:18px;bottom:14px;z-index:20;font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em;display:none}
+@media (min-width:900px){.coords{display:block}}
+.chat{border-color:var(--accent);box-shadow:0 0 34px rgba(45,226,208,.28)}
+.msg.bot{font-family:var(--mono);font-size:.84rem}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
+.chat-chips button{font-family:var(--mono);font-size:.72rem;color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chat-chips button:hover{background:var(--accent);color:var(--accent-ink)}
+#boot{position:fixed;inset:0;z-index:200;background:#02070a;color:var(--accent);font-family:var(--mono);display:grid;place-items:center;transition:opacity .5s}
+#boot pre{margin:0;font-size:clamp(.78rem,2.4vw,1rem);line-height:1.9;white-space:pre-wrap;min-height:9em;padding:0 22px;max-width:560px}
+#boot small{position:absolute;bottom:22px;color:var(--muted);font-size:.72rem}
+#boot.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.photo::before,.status i{animation:none}}
+/* FUTURISTIC LAYER END */
 </style>
 </head>
 <body>
@@ -442,7 +479,7 @@ html[lang=ne] h1,html[lang=ne] h2{font-family:'Noto Sans Devanagari',var(--sans)
         </div>
         <div class="map-box">
         <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d199.84006140946656!2d85.43886558677461!3d27.67751386136634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2snp!4v1798183063161!5m2!1sen!2snp"
+            src="https://www.google.com/maps?q=Bhaktapur,Nepal&output=embed"
             title="Map of Bhaktapur, Nepal"
             loading="lazy"
             style="width:100%; height:300px; border:0; border-radius:12px;"
@@ -651,5 +688,62 @@ try{if(localStorage.getItem('lang')==='ne')apply('ne')}catch(e){}
 })();
 </script>
 
+<script>
+/* FUTURISTIC LAYER START */
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,B=document.body;
+var pr=document.createElement('div');pr.id='prog';B.appendChild(pr);
+addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var eb=document.querySelector('.hero .eyebrow');
+if(eb){var st=document.createElement('div');st.className='status';st.innerHTML='<i></i>Open to internships · 2027';eb.parentNode.insertBefore(st,eb)}
+var co=document.createElement('div');co.className='coords';co.textContent='27.67°N 85.43°E // BHAKTAPUR, NP';B.appendChild(co);
+var secs=[].slice.call(document.querySelectorAll('main section[id]')),rail=document.createElement('nav');
+rail.className='rail';rail.setAttribute('aria-label','Sections');
+secs.forEach(function(s,i){var a=document.createElement('a');a.href='#'+s.id;a.textContent='0'+(i+1)+' '+s.id.toUpperCase();rail.appendChild(a)});
+B.appendChild(rail);var links=rail.querySelectorAll('a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(function(s){io.observe(s)});
+if(!RM)document.querySelectorAll('.metric strong').forEach(function(el){
+  var m=el.textContent.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);if(!m)return;
+  var end=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length;
+  new IntersectionObserver(function(es,ob){if(!es[0].isIntersecting)return;ob.disconnect();var t0=performance.now();
+    (function f(t){var p=Math.min((t-t0)/1200,1);el.textContent=m[1]+(end*p).toFixed(dec)+m[3];if(p<1)requestAnimationFrame(f)})(t0)}).observe(el)});
+var form=document.getElementById('chatForm'),inp=document.getElementById('chatInput');
+if(form&&inp){var ch=document.createElement('div');ch.className='chat-chips';
+  [['Projects','What projects has Bigyan worked on?'],['Skills','What skills does Bigyan have?'],['Internship','Is Bigyan open to internships?']].forEach(function(q){
+    var b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=function(){inp.value=q[1];form.requestSubmit()};ch.appendChild(b)});
+  form.parentNode.insertBefore(ch,form)}
+/* 3D terrain (plain canvas, no libraries) */
+var cv=document.createElement('canvas');cv.id='terrain';cv.setAttribute('aria-hidden','true');B.insertBefore(cv,B.firstChild);
+var cx=cv.getContext('2d'),W,H,small=innerWidth<760,cols=small?22:40,rows=small?16:28,off=0;
+function size(){var d=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d}
+size();addEventListener('resize',size);
+function hg(x,z){return Math.sin(x*.5+z*.3)*.6+Math.sin(x*1.3-z*.7)*.3+Math.cos(z*.45+x*.2)*.5}
+function draw(){
+  cx.clearRect(0,0,W,H);var o=off%1,b=Math.floor(off),P=[],r,c;
+  for(r=0;r<rows;r++){P[r]=[];var dz=r-o+1.2;
+    for(c=0;c<=cols;c++){var x=(c-cols/2)*.55,y=hg(x,r+b)*.9;
+      P[r][c]=[W/2+x/dz*W*.55,H*.5+(2.2-y)/dz*H*.42,dz]}}
+  cx.lineWidth=1;
+  for(r=0;r<rows;r++){cx.strokeStyle='rgba(45,226,208,'+(.5/(1+P[r][0][2]*.13)).toFixed(3)+')';cx.beginPath();
+    for(c=0;c<=cols;c++){c?cx.lineTo(P[r][c][0],P[r][c][1]):cx.moveTo(P[r][c][0],P[r][c][1])}cx.stroke()}
+  for(c=0;c<=cols;c+=2){cx.strokeStyle='rgba(45,226,208,.12)';cx.beginPath();
+    for(r=0;r<rows;r++){r?cx.lineTo(P[r][c][0],P[r][c][1]):cx.moveTo(P[r][c][0],P[r][c][1])}cx.stroke()}
+}
+(function loop(){if(!document.hidden){draw();if(!RM)off+=.012}if(!RM)requestAnimationFrame(loop)})();
+if(RM)draw();
+/* boot-up intro: once per browser tab session, click or key to skip */
+var seen=false;try{seen=sessionStorage.getItem('boot')}catch(e){}
+if(!RM&&!seen){
+  try{sessionStorage.setItem('boot','1')}catch(e){}
+  var bt=document.createElement('div');bt.id='boot';bt.innerHTML='<pre></pre><small>click or press any key to skip</small>';B.appendChild(bt);
+  var L=['> INITIALIZING BIGYAN.BUDHA // PORTFOLIO','> LOADING HYDROLOGY MODULE ........ OK','> LOADING GIS / CATCHMENT ENGINE .. OK','> LINKING HYDROPOWER DESIGN DATA .. OK','> SYSTEM READY. WELCOME.'],i=0,pre=bt.firstChild,tm;
+  function end(){clearInterval(tm);bt.classList.add('out');setTimeout(function(){bt.remove()},600)}
+  tm=setInterval(function(){pre.textContent+=(i?'\n':'')+L[i++];if(i>=L.length){clearInterval(tm);setTimeout(end,500)}},280);
+  bt.onclick=end;addEventListener('keydown',end,{once:true});
+}
+})();
+/* FUTURISTIC LAYER END */
+</script>
 </body>
 </html>
