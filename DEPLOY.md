@@ -102,7 +102,7 @@ Deploy backend on `api.bigyanbudha.com.np` and update:
 ## Frontend Deployment
 
 1. **Upload static files** to web root (`/var/www/portfolio` or similar):
-   - `index.html`, `css/`, `js/`, `images/`, `CV - Bigyan Budha.pdf`, `CNAME`
+   - `index.html`, `upper-tawa.html`, `tools.html`, `404.html`, `css/`, `js/`, `images/`, `CV - Bigyan Budha.pdf`, `CNAME`
 
 2. **Verify meta tag** in `index.html`:
    ```html
@@ -125,4 +125,4 @@ Deploy backend on `api.bigyanbudha.com.np` and update:
 
 ## After changing CSS or JavaScript
 
-Change the `?v=` value on that file's link in `index.html`. Otherwise returning visitors can keep running the old saved copy.
+Change the `?v=` value on that file's link in `index.html`, `upper-tawa.html` and `tools.html`. The menu, footer and chat box are also repeated in all three pages. Otherwise returning visitors can keep running the old saved copy.
