@@ -63,11 +63,65 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
-["Ten tools for water, structures and quantities", "पानी, संरचना र परिमाणका दस उपकरण"],
+["Go to About", "मेरो बारेमा"],
+["Go to Skills", "सीपहरूमा जानुहोस्"],
+["Go to Projects", "परियोजनामा जानुहोस्"],
+["Go to Education and research", "शिक्षा र अनुसन्धानमा जानुहोस्"],
+["Go to Resume", "CV मा जानुहोस्"],
+["Go to Contact", "सम्पर्कमा जानुहोस्"],
+["Open CV (PDF)", "CV खोल्नुहोस् (PDF)"],
+["Email Bigyan", "इमेल पठाउनुहोस्"],
+["Open AI assistant", "AI सहायक खोल्नुहोस्"],
+["Fourteen tools, from hydropower to land area", "जलविद्युतदेखि जग्गाको क्षेत्रफलसम्म चौध उपकरण"],
+["Fourteen quick checks for water, structures", "पानी, संरचना, परिमाण, माटो र जग्गाका चौध छिटो हिसाब। कुनै पनि मान बदल्नुहोस्, नतिजा र चित्र तुरुन्तै बदलिन्छ।"],
+["Soil and land", "माटो र जग्गा"],
+["Brick wall", "इँटाको गारो"],
+["Bricks, cement and sand for a wall.", "गारोका लागि इँटा, सिमेन्ट र बालुवा।"],
+["Wall length", "गारोको लम्बाइ"],
+["Wall height", "गारोको उचाइ"],
+["Wall thickness", "गारोको मोटाइ"],
+["Half brick (110 mm)", "आधा इँटा (110 mm)"],
+["One brick (230 mm)", "एक इँटा (230 mm)"],
+["One and a half brick (350 mm)", "डेढ इँटा (350 mm)"],
+["Doors and windows", "ढोका र झ्याल"],
+["Mortar mix", "मसलाको मिश्रण"],
+["Bricks = wall volume", "इँटा = गारोको आयतन ÷ (0.24 × 0.12 × 0.065)"],
+["Uses a 230 × 110 × 55 mm brick", "230 × 110 × 55 mm को इँटा र 10 mm मसलाको जोर्नी मानिएको छ। इँटाले नभरेको भाग मसला हो र सुक्खा आयतन त्यसको १.३३ गुणा मानिएको छ। ५० केजीको एक बोरा सिमेन्ट ०.०३४७ m³ मानिएको छ। प्लास्टर समावेश छैन।"],
+["Soil bearing capacity", "माटोको भार क्षमता"],
+["The load a shallow footing can put", "माटोको बलका आधारमा सतही फुटिङले दिन सक्ने भार।"],
+["Footing shape", "फुटिङको आकार"],
+["Square", "वर्गाकार"],
+["Long strip", "लामो पट्टी"],
+["Footing width", "फुटिङको चौडाइ"],
+["Footing depth", "फुटिङको गहिराइ"],
+["Soil cohesion", "माटोको कोहेजन"],
+["Friction angle", "घर्षण कोण"],
+["Soil unit weight", "माटोको एकाइ तौल"],
+["Safety factor", "सुरक्षा गुणाङ्क"],
+["General bearing capacity equation", "Vesic गुणाङ्कसहितको सामान्य भार क्षमता समीकरण, बीचमा ठाडो भार पर्ने समतल फुटिङका लागि। पानीको सतह फुटिङभन्दा धेरै तल मानिएको छ। भासिने जाँच गरिएको छैन, जुन डिजाइनमा प्रायः निर्णायक हुन्छ। माटो परीक्षणका मान प्रयोग गर्नुहोस्।"],
+["Earth pressure on a wall", "गारोमा माटोको चाप"],
+["The sideways push of soil", "रिटेनिङ वालमा माटोले छेउबाट दिने चाप।"],
+["Surcharge on top", "माथिको थप भार"],
+["Rankine active pressure for dry soil", "कोहेजन नभएको सुक्खा माटो, ठाडो चिल्लो गारो र पछाडि समतल जमिनका लागि Rankine सक्रिय चाप। पानीको चाप र भूकम्पको भार समावेश छैनन्, र दुवै ठूलो हुन सक्छन्। गारोपछाडि पानी निकासको व्यवस्था गर्नुहोस्।"],
+["Land area in Nepali units", "नेपाली एकाइमा जग्गाको क्षेत्रफल"],
+["Change between ropani, aana", "रोपनी, आना, बिघा, कट्ठा, वर्ग मिटर र अन्य एकाइ बदल्नुहोस्।"],
+["Area", "क्षेत्रफल"],
+["Unit", "एकाइ"],
+["Ropani", "रोपनी"],
+["Aana", "आना"],
+["Bigha", "बिघा"],
+["Kattha", "कट्ठा"],
+["Dhur", "धुर"],
+["Square metre", "वर्ग मिटर"],
+["Square foot", "वर्ग फिट"],
+["Hectare", "हेक्टर"],
+["Acre", "एकर"],
+["1 ropani = 16 aana = 5476 ft²", "१ रोपनी = १६ आना = ५४७६ ft²"],
+["1 bigha = 20 kattha = 72900 ft²", "१ बिघा = २० कट्ठा = ७२९०० ft²"],
+["One aana is 4 paisa", "एक आना ४ पैसा र एक पैसा ४ दाम हुन्छ। एक कट्ठा २० धुर हुन्छ। पहाडमा रोपनी र तराईमा बिघा चल्छ। कानुनी कामका लागि जग्गाधनी प्रमाणपुर्जामा लेखिएको क्षेत्रफल प्रयोग गर्नुहोस्।"],
 ["Try the weir calculator", "वियर क्याल्कुलेटर चलाउनुहोस्"],
 ["Try the hydropower calculator", "जलविद्युत क्याल्कुलेटर चलाउनुहोस्"],
 ["Try the earthwork calculator", "माटो काम क्याल्कुलेटर चलाउनुहोस्"],
-["Ten quick checks for water, structures and quantities", "पानी, संरचना र परिमाणका दस छिटो हिसाब। कुनै पनि मान बदल्नुहोस्, नतिजा र चित्र तुरुन्तै बदलिन्छ।"],
 ["Water and hydropower", "पानी र जलविद्युत"],
 ["Structures and quantities", "संरचना र परिमाण"],
 ["Penstock and net head", "पेनस्टक र खुद हेड"],
@@ -328,7 +382,7 @@ var P = [
 ["Phones cannot show a PDF","फोनमा वेब पृष्ठभित्र PDF देखाउन मिल्दैन, त्यसैले आफ्नो PDF एपमा हेर्न CV खोल्नुहोस् थिच्नुहोस्।"],
 ["Your message will be sent directly","तपाईंको सन्देश यही फारमबाट सिधै पठाइनेछ।"],
 ["Bhaktapur, Nepal","भक्तपुर, नेपाल"],
-["Quick commands (Ctrl K)","छिटो आदेश (Ctrl K)"],
+["Quick commands","छिटो आदेश"],
 ["About","परिचय"],["Projects","परियोजनाहरू"],["Contact","सम्पर्क"],["Development","विकास"],["Currently developing","हाल विकास गर्दै"],["Open to","अवसरका लागि खुला"],["Engineering focus","इन्जिनियरिङ केन्द्रित"],["View my work","मेरा काम हेर्नुहोस्"],["Technical, practical, and detail-focused.","प्राविधिक, व्यावहारिक र विवरणमा केन्द्रित."],
 ["Civil engineering student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"],
 ["I'm Bigyan Budha. I work on hydrology","म बिज्ञान हुँ। म जलविज्ञान, जलविद्युत तथा हेडवर्क्स डिजाईन, परिमाण अनुमान र GIS मा काम गर्छु।"],
@@ -472,20 +526,24 @@ async function ask(t) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Engineering calculators', 'tools.html'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Engineering calculators', 'tools.html'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+  ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
+var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
+function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }
 var pal = $('pal'), palIn = $('palInput'), palList = $('palList'), cur = CMD, sel = 0;
 function show() {
   palList.textContent = '';
-  cur.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = x[0]; if (i === sel) b.className = 'on'; b.addEventListener('click', function () { run(x); }); li.appendChild(b); palList.appendChild(li); });
+  cur.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = label(x); if (i === sel) b.className = 'on'; b.addEventListener('click', function () { run(x); }); li.appendChild(b); palList.appendChild(li); });
+  if (palList.children[sel]) palList.children[sel].scrollIntoView({ block: 'nearest' });
 }
 function run(x) {
   pal.close(); var u = x[1];
   if (u === 'chat') toggle(true); else if (u[0] === '#') { var to = document.querySelector(u); if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else location.href = './' + u; }
-  else if (/^[a-z-]+\.html$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
+  else if (/^[a-z-]+\.html(#\w+)?$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
 }
 function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); }
 $('palBtn').addEventListener('click', openPal);
-palIn.addEventListener('input', function () { var q = palIn.value.toLowerCase(); cur = CMD.filter(function (x) { return x[0].toLowerCase().indexOf(q) > -1; }); sel = 0; show(); });
+palIn.addEventListener('input', function () { var q = palIn.value.toLowerCase(); cur = CMD.filter(function (x) { return (x[0] + ' ' + (NAME[x[0]] || '')).toLowerCase().indexOf(q) > -1; }); sel = 0; show(); });
 palIn.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, cur.length - 1); show(); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); show(); e.preventDefault(); }

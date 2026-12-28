@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Civil Engineering Calculators | Bigyan Budha</title>
-<meta name="description" content="Ten free civil engineering calculators: hydropower, penstock head loss, open channel, ogee weir, runoff, catchment ratio, beam, concrete, steel and earthwork.">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="description" content="Free civil engineering calculators: hydropower, open channel, ogee weir, runoff, beam, concrete, steel, brick wall, bearing capacity, earth pressure and Nepali land units.">
 <meta name="theme-color" content="#052529">
 <link rel="canonical" href="https://bigyanbudha.com.np/tools.html">
 <meta property="og:title" content="Civil Engineering Calculators | Bigyan Budha">
-<meta property="og:description" content="Ten free civil engineering calculators: hydropower, penstock head loss, open channel, ogee weir, runoff, catchment ratio, beam, concrete, steel and earthwork.">
+<meta property="og:description" content="Free civil engineering calculators: hydropower, open channel, ogee weir, runoff, beam, concrete, steel, brick wall, bearing capacity, earth pressure and Nepali land units.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bigyan Budha">
 <meta property="og:url" content="https://bigyanbudha.com.np/tools.html">
@@ -18,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=279a520a">
+<link rel="stylesheet" href="css/site.css?v=b81185c7">
 </head>
 <body class="past">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,11 +45,11 @@
   <section class="in phead one">
     <div>
       <h1>Engineering calculators</h1>
-      <p class="lead">Ten quick checks for water, structures and quantities. Change any number and the answer and drawing update straight away.</p>
+      <p class="lead">Fourteen quick checks for water, structures, quantities, soil and land. Change any number and the answer and drawing update straight away.</p>
     </div>
   </section>
   <div class="in tlay">
-    <nav class="tnav" aria-label="Calculators"><h2>Water and hydropower</h2><ul><li><a href="#hydro">Hydropower</a></li><li><a href="#penstock">Penstock and net head</a></li><li><a href="#car">Catchment-area ratio</a></li><li><a href="#runoff">Peak runoff</a></li><li><a href="#channel">Open channel</a></li><li><a href="#weir">Ogee weir</a></li></ul><h2>Structures and quantities</h2><ul><li><a href="#beam">Simply supported beam</a></li><li><a href="#concrete">Concrete materials</a></li><li><a href="#steel">Steel bar weight</a></li><li><a href="#earth">Canal and trench earthwork</a></li></ul></nav>
+    <nav class="tnav" aria-label="Calculators"><h2>Water and hydropower</h2><ul><li><a href="#hydro">Hydropower</a></li><li><a href="#penstock">Penstock and net head</a></li><li><a href="#car">Catchment-area ratio</a></li><li><a href="#runoff">Peak runoff</a></li><li><a href="#channel">Open channel</a></li><li><a href="#weir">Ogee weir</a></li></ul><h2>Structures and quantities</h2><ul><li><a href="#beam">Simply supported beam</a></li><li><a href="#concrete">Concrete materials</a></li><li><a href="#steel">Steel bar weight</a></li><li><a href="#earth">Canal and trench earthwork</a></li><li><a href="#brick">Brick wall</a></li></ul><h2>Soil and land</h2><ul><li><a href="#bearing">Soil bearing capacity</a></li><li><a href="#wall">Earth pressure on a wall</a></li><li><a href="#land">Land area in Nepali units</a></li></ul></nav>
     <div>
       <section class="tool" id="hydro" aria-labelledby="hydroH">
         <h2 id="hydroH">Hydropower</h2>
@@ -180,6 +181,58 @@
         </div>
         <details><summary>Formula and notes</summary><p class="formula">V = (b + z × d) × d × L</p><p>The section is taken as the same along the whole length. On uneven ground, split the length into parts and add them. Bulking is how much the soil swells after digging.</p></details>
       </section>
+      <section class="tool" id="brick" aria-labelledby="brickH">
+        <h2 id="brickH">Brick wall</h2>
+        <p class="lead">Bricks, cement and sand for a wall.</p>
+        <div class="tcols">
+          <form class="calc" id="brickForm" novalidate><label>Wall length<span class="unit"><input type="number" id="wBL" value="5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Wall height<span class="unit"><input type="number" id="wBH" value="3" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Wall thickness<select id="wBT"><option value="0.11">Half brick (110 mm)</option><option value="0.23" selected>One brick (230 mm)</option><option value="0.35">One and a half brick (350 mm)</option></select></label><label>Doors and windows<span class="unit"><input type="number" id="wBO" value="2" min="0" step="any" inputmode="decimal"><i>m²</i></span></label><label>Mortar mix<select id="wBM"><option value="3">1 : 3</option><option value="4">1 : 4</option><option value="5">1 : 5</option><option value="6" selected>1 : 6</option></select></label><label>Wastage<span class="unit"><input type="number" id="wBW" value="5" min="0" step="any" inputmode="decimal"><i>%</i></span></label></form>
+          <div class="result">
+            <div id="brickOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="brickPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="brick">Copy result</button><button class="btn line" type="button" data-reset="brick">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Bricks = wall volume ÷ (0.24 × 0.12 × 0.065)</p><p>Uses a 230 × 110 × 55 mm brick with 10 mm mortar joints. Mortar is the wall volume that bricks do not fill, and its dry volume is taken as 1.33 times that. One 50 kg cement bag is taken as 0.0347 m³. Plaster is not included.</p></details>
+      </section>
+      <section class="tool" id="bearing" aria-labelledby="bearingH">
+        <h2 id="bearingH">Soil bearing capacity</h2>
+        <p class="lead">The load a shallow footing can put on the soil, from its strength.</p>
+        <div class="tcols">
+          <form class="calc" id="bearingForm" novalidate><label>Footing shape<select id="gT"><option value="s" selected>Square</option><option value="c">Long strip</option></select></label><label>Footing width<span class="unit"><input type="number" id="gB" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Footing depth<span class="unit"><input type="number" id="gD" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Soil cohesion<span class="unit"><input type="number" id="gC" value="5" min="0" step="any" inputmode="decimal"><i>kPa</i></span></label><label>Friction angle<span class="unit"><input type="number" id="gP" value="28" min="0" step="any" inputmode="decimal"><i>°</i></span></label><label>Soil unit weight<span class="unit"><input type="number" id="gG" value="18" min="0" step="any" inputmode="decimal"><i>kN/m³</i></span></label><label>Safety factor<span class="unit"><input type="number" id="gF" value="3" min="0" step="any" inputmode="decimal"><i></i></span></label></form>
+          <div class="result">
+            <div id="bearingOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="bearingPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="bearing">Copy result</button><button class="btn line" type="button" data-reset="bearing">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">q = c Nc sc + γ D Nq sq + 0.5 γ B Nγ sγ</p><p>General bearing capacity equation with Vesic factors, for a level footing with a central vertical load. The water table is taken as deep below the footing. Settlement is not checked, and it often controls the design. Use values from a soil test.</p></details>
+      </section>
+      <section class="tool" id="wall" aria-labelledby="wallH">
+        <h2 id="wallH">Earth pressure on a wall</h2>
+        <p class="lead">The sideways push of soil on a retaining wall.</p>
+        <div class="tcols">
+          <form class="calc" id="wallForm" novalidate><label>Wall height<span class="unit"><input type="number" id="kH" value="4" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Soil unit weight<span class="unit"><input type="number" id="kG" value="18" min="0" step="any" inputmode="decimal"><i>kN/m³</i></span></label><label>Friction angle<span class="unit"><input type="number" id="kP" value="30" min="0" step="any" inputmode="decimal"><i>°</i></span></label><label>Surcharge on top<span class="unit"><input type="number" id="kQ" value="10" min="0" step="any" inputmode="decimal"><i>kPa</i></span></label></form>
+          <div class="result">
+            <div id="wallOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="wallPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="wall">Copy result</button><button class="btn line" type="button" data-reset="wall">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Pa = 0.5 Ka γ H² + Ka q H<br>Ka = tan²(45° − φ ÷ 2)</p><p>Rankine active pressure for dry soil without cohesion, a vertical smooth wall and level ground behind it. Water pressure and earthquake load are not included, and both can be large. Provide drainage behind the wall.</p></details>
+      </section>
+      <section class="tool" id="land" aria-labelledby="landH">
+        <h2 id="landH">Land area in Nepali units</h2>
+        <p class="lead">Change between ropani, aana, bigha, kattha, square metres and more.</p>
+        <div class="tcols">
+          <form class="calc" id="landForm" novalidate><label>Area<span class="unit"><input type="number" id="lA" value="1" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Unit<select id="lU"><option value="508.73704704" selected>Ropani</option><option value="31.79606544">Aana</option><option value="6772.631616">Bigha</option><option value="338.6315808">Kattha</option><option value="16.93157904">Dhur</option><option value="1">Square metre</option><option value="0.09290304">Square foot</option><option value="10000">Hectare</option><option value="4046.8564224">Acre</option></select></label></form>
+          <div class="result">
+            <div id="landOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="landPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="land">Copy result</button><button class="btn line" type="button" data-reset="land">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">1 ropani = 16 aana = 5476 ft²<br>1 bigha = 20 kattha = 72900 ft²</p><p>One aana is 4 paisa and one paisa is 4 daam. One kattha is 20 dhur. Ropani is used in the hills and bigha in the Terai. For legal work, use the area written in the land ownership certificate.</p></details>
+      </section>
       <p class="fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
     </div>
   </div>
@@ -188,7 +241,7 @@
 <footer>
   <div class="in">
     <span>© <span id="year">2026</span> Bigyan Budha</span>
-    <button id="palBtn" type="button">Quick commands (Ctrl K)</button>
+    <button id="palBtn" type="button">Quick commands<span class="kbd"> (Ctrl K)</span></button>
     <span>Civil Engineering Student · Nepal</span>
   </div>
 </footer>
@@ -203,7 +256,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=227813f0"></script>
-<script src="js/tools.js?v=4854678f"></script>
+<script src="js/site.js?v=1bf602dd"></script>
+<script src="js/tools.js?v=68ca73e8"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Ten civil engineering calculators with live drawings. Results update as you type. */
+/* Civil engineering calculators with live drawings. Results update as you type. */
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
@@ -141,6 +141,41 @@ var TOOLS = {
     var A = (b + z * d) * d, V = A * L;
     return { out: [t('Digging volume', 'खन्ने आयतन'), fine(V) + ' m³'], rows: [[t('Loose soil to carry', 'बोक्नुपर्ने खुकुलो माटो'), fine(V * (1 + s)) + ' m³'], [t('Truck trips', 'ट्रकका खेप'), f(Math.ceil(V * (1 + s) / T - 1e-9), 0)], [t('Cross-section area', 'क्रस-सेक्सन क्षेत्रफल'), fine(A) + ' m²'], [t('Width at the top', 'माथिल्लो चौडाइ'), fine(b + 2 * z * d) + ' m']],
       pic: function () { return section(b, d, z, false, 'd = ' + f(d, 2) + ' m'); } };
+  },
+  brick: function () {
+    var L = get('wBL'), H = get('wBH'), th = Number($('wBT').value), hole = get('wBO', { zero: true }), m = Number($('wBM').value), w = 1 + get('wBW', { zero: true, max: 100 }) / 100;
+    if (hole >= L * H) throw new Error(t('Doors and windows must be smaller than the wall.', 'ढोका र झ्यालको क्षेत्रफल गारोभन्दा सानो हुनुपर्छ।'));
+    var A = L * H - hole, V = A * th, n = V / (0.24 * 0.12 * 0.065), mortar = V - n * 0.23 * 0.11 * 0.055, dry = mortar * 1.33 * w, bags = dry / (1 + m) / (50 / 1440);
+    return { out: [t('Bricks', 'इँटा'), f(Math.ceil(n * w - 1e-9), 0)], rows: [[t('Cement, 50 kg bags', 'सिमेन्ट, ५० केजीका बोरा'), f(bags, 1)], [t('Sand', 'बालुवा'), fine(dry * m / (1 + m)) + ' m³'], [t('Wet mortar', 'भिजेको मसला'), fine(mortar) + ' m³'], [t('Wall volume', 'गारोको आयतन'), fine(V) + ' m³']],
+      pic: function () {
+        var k = Math.min(280 / L, 100 / H), W = L * k, h = H * k, x = 160 - W / 2, y = 112 - h, o = [['rect', 'sand', x, y, W, h]], c = '', q, z, rh = 10;
+        for (q = 0; q * rh < h; q++) { c += 'M' + x + ' ' + (112 - q * rh) + 'h' + W; for (z = (q % 2 ? 11 : 22); z < W; z += 22) c += 'M' + (x + z) + ' ' + (112 - q * rh) + 'v' + -Math.min(rh, h - q * rh); }
+        o.push(['path', 'ink', c]); if (hole) { var g = Math.sqrt(hole / (L * H)); o.push(['rect', 'hole', 160 - W * g / 2, 112 - h * g, W * g, h * g]); }
+        return o.concat([['text', 'mid', 160, 138, fine(L) + ' × ' + fine(H) + ' m']]);
+      } };
+  },
+  bearing: function () {
+    var sq = $('gT').value === 's', B = get('gB'), D = get('gD', { zero: true }), c = get('gC', { zero: true }), p = get('gP', { zero: true, max: 45 }) * Math.PI / 180, g = get('gG'), F = get('gF');
+    if (!c && !p) throw new Error(t('Enter a soil cohesion or a friction angle.', 'माटोको कोहेजन वा घर्षण कोण लेख्नुहोस्।'));
+    var Nq = Math.exp(Math.PI * Math.tan(p)) * Math.pow(Math.tan(Math.PI / 4 + p / 2), 2), Nc = p ? (Nq - 1) / Math.tan(p) : Math.PI + 2, Ng = 2 * (Nq + 1) * Math.tan(p);
+    var qu = c * Nc * (sq ? 1 + Nq / Nc : 1) + g * D * Nq * (sq ? 1 + Math.tan(p) : 1) + 0.5 * g * B * Ng * (sq ? 0.6 : 1), qa = qu / F;
+    return { out: [t('Safe bearing capacity', 'सुरक्षित भार क्षमता'), f(qa, 0) + ' kPa'], rows: [[t('Ultimate capacity', 'अन्तिम क्षमता'), f(qu, 0) + ' kPa'], [sq ? t('Safe load on the footing', 'फुटिङमा सुरक्षित भार') : t('Safe load per metre', 'प्रति मिटर सुरक्षित भार'), f(qa * B * (sq ? B : 1), 0) + (sq ? ' kN' : ' kN/m')], ['Nc, Nq, Nγ', f(Nc, 1) + ', ' + f(Nq, 1) + ', ' + f(Ng, 1)]],
+      warn: F < 2.5 ? t('A safety factor of 2.5 to 3 is usual for footings.', 'फुटिङका लागि सामान्यतया २.५ देखि ३ सुरक्षा गुणाङ्क राखिन्छ।') : '',
+      pic: function () { return [['rect', 'gnd', 0, 40, 320, 110], ['rect', 'body', 148, 14, 24, 76], ['rect', 'body', 110, 82, 100, 16], ['path', 'big', 'M160 0V12'], ['path', 'dim', 'M240 40V98M234 40h12M234 98h12M110 108H210M110 103v10M210 103v10M118 134V118m-3 5 3-5 3 5M146 134V118m-3 5 3-5 3 5M174 134V118m-3 5 3-5 3 5M202 134V118m-3 5 3-5 3 5'], ['text', '', 250, 74, 'D = ' + fine(D)], ['text', '', 222, 124, 'B = ' + fine(B)]]; } };
+  },
+  wall: function () {
+    var H = get('kH'), g = get('kG'), p = get('kP', { max: 45 }) * Math.PI / 180, q = get('kQ', { zero: true });
+    var Ka = Math.pow(Math.tan(Math.PI / 4 - p / 2), 2), P1 = 0.5 * Ka * g * H * H, P2 = Ka * q * H, P = P1 + P2, M = P1 * H / 3 + P2 * H / 2;
+    return { out: [t('Push per metre of wall', 'प्रति मिटर गारोमा चाप बल'), fine(P) + ' kN/m'], rows: [[t('Pressure coefficient Ka', 'चाप गुणाङ्क Ka'), f(Ka, 3)], [t('Pressure at the base', 'फेदको चाप'), fine(Ka * (g * H + q)) + ' kPa'], [t('Acts above the base', 'फेदबाट लाग्ने उचाइ'), fine(M / P) + ' m'], [t('Overturning moment', 'पल्टाउने मोमेन्ट'), fine(M) + ' kN·m/m']],
+      pic: function () { var a = 100 * q / (g * H + q), y = 130 - 110 * (M / P) / H; return [['rect', 'gnd', 120, 20, 200, 130], ['path', 'body', 'M92 20H120V130H72Z'], ['path', 'soft', 'M124 20h' + a.toFixed(1) + 'L224 130H124Z'], ['path', 'big', 'M190 ' + y.toFixed(1) + 'H126m9-6-9 6 9 6'], ['path', 'dim', 'M56 20V130M50 20h12M50 130h12'], ['text', '', 4, 146, 'H = ' + fine(H)], ['text', '', 232, 124, f(Ka * (g * H + q), 1) + ' kPa']]; } };
+  },
+  land: function () {
+    var A = get('lA') * Number($('lU').value), split = function (unit, parts, names) {   // whole units, with the last one kept to 2 decimals
+      var small = Math.round(A / unit * 100) / 100, v = [], k; for (k = parts.length - 1; k >= 0; k--) { v.unshift(small % parts[k]); small = Math.floor(small / parts[k]); } v.unshift(small);
+      return v.map(function (x, i) { return x ? f(x, i === v.length - 1 && x % 1 ? 2 : 0) + ' ' + names[i] : ''; }).filter(Boolean).join(' ') || '0';
+    }, ft = A / 0.09290304;
+    return { out: [t('Area', 'क्षेत्रफल'), f(A, A < 100 ? 2 : 1) + ' m²'], rows: [[t('Hill units', 'पहाडी एकाइ'), split(508.73704704 / 256, [16, 4, 4], [t('ropani', 'रोपनी'), t('aana', 'आना'), t('paisa', 'पैसा'), t('daam', 'दाम')])], [t('Terai units', 'तराई एकाइ'), split(6772.631616 / 400, [20, 20], [t('bigha', 'बिघा'), t('kattha', 'कट्ठा'), t('dhur', 'धुर')])], [t('Square feet', 'वर्ग फिट'), f(ft, ft < 100 ? 2 : 0)], [t('Hectares', 'हेक्टर'), f(A / 10000, 4)], [t('Acres', 'एकर'), f(A / 4046.8564224, 4)]],
+      pic: function () { var s = Math.sqrt(A); return [['rect', 'gnd', 110, 10, 100, 100], ['path', 'dim', 'M110 120H210M110 115v10M210 115v10'], ['text', 'mid', 160, 66, f(A, 1) + ' m²'], ['text', 'mid', 160, 145, t('Same as a square ', 'बराबरको वर्ग ') + fine(s) + ' m']]; } };
   }
 };
 var netHead = null;
@@ -199,7 +234,7 @@ var tabs = [].slice.call(document.querySelectorAll('.tnav a'));
 function open(first) {
   var id = location.hash.slice(1); if (!TOOLS[id]) { if (!first) return; id = 'hydro'; }
   Object.keys(TOOLS).forEach(function (k) { $(k).hidden = k !== id; });
-  tabs.forEach(function (a) { var on = a.hash === '#' + id; if (on) { a.setAttribute('aria-current', 'true'); var box = a.closest('.tnav'); box.scrollLeft = a.offsetLeft - 20; } else a.removeAttribute('aria-current'); });
+  tabs.forEach(function (a) { var on = a.hash === '#' + id; if (on) { a.setAttribute('aria-current', 'true'); var box = a.closest('.tnav'); box.scrollLeft = a.offsetLeft - 20; if (box.scrollHeight > box.clientHeight + 4) box.scrollTop = a.offsetTop - box.clientHeight / 2; } else a.removeAttribute('aria-current'); });
   if (!first || location.hash) document.querySelector('.tlay').scrollIntoView();
 }
 addEventListener('hashchange', function () { open(false); });
