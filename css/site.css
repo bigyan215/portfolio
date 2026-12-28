@@ -227,3 +227,4 @@ html[lang=ne] body{line-height:1.75}
 @media(max-width:960px){.bcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.rows li{grid-template-columns:minmax(0,1fr)}.grid,.cols,.steps,.lists{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.fab,.fab::after,.hi{animation:none}.fab::after{content:none}.btn{transition:none}}
+@media(min-width:821px) and (max-width:960px){#links{gap:0 14px}#links a{white-space:nowrap;font-size:.95rem;padding-inline:0}}
