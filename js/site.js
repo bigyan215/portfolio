@@ -19,7 +19,7 @@ var spy = new IntersectionObserver(function (es) {
 }, { rootMargin: '-45% 0px -54% 0px' });
 links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 
-// Past the first screen the bar turns solid and, on small screens, the chat button appears.
+// Past the first screen the bar turns solid.
 new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(document.querySelector('.intro .btns'));
 
 /* ---------- contact form: sent through formsubmit.co, with an email link if that fails ---------- */
@@ -171,7 +171,7 @@ var P = [
 ["Presentations on Nepal road","नेपालको सडक दुर्घटना विश्लेषण र भवन भत्किएको केस स्टडीमा टाइमलाइन, फेलियर मेकेनिज्म र नियन्त्रणको श्रेणीबद्धता समेटिएको।"],
 ["Let's talk.","कुराकानी गरौं।"],["Message me about an internship","इन्टर्नसिप, परियोजना वा प्रश्नबारे मलाई सन्देश पठाउनुहोस्।"],
 ["Email","इमेल"],["Call","फोन"],["Your name","तपाईंको नाम"],["Your email","तपाईंको इमेल"],["Message","सन्देश"],["Send message","सन्देश पठाउनुहोस्"],["This opens your email app","यसले तपाईंको इमेल एपमा सन्देश तयार अवस्थामा खोल्छ।"],
-["Hi! 👋","नमस्ते! 👋"],["Skills","सीपहरू"],["LinkedIn","लिङ्क्डइन"],["GitHub","गिटहब"],["My skills and tools","मेरा सीप र उपकरणहरू"],["Location","स्थान"],["Nepal","नेपाल"],["Message me on WhatsApp","व्हाट्सएपमा सन्देश पठाउनुहोस्"],["Catchment & rainfall analysis","जलाधार र वर्षा विश्लेषण"],["Nepal estimation standards","नेपालको अनुमान मापदण्ड"],
+["Hi!! 👋","नमस्ते!! 👋"],["Skills","सीपहरू"],["LinkedIn","लिङ्क्डइन"],["GitHub","गिटहब"],["My skills and tools","मेरा सीप र उपकरणहरू"],["Location","स्थान"],["Nepal","नेपाल"],["Message me on WhatsApp","व्हाट्सएपमा सन्देश पठाउनुहोस्"],["Catchment & rainfall analysis","जलाधार र वर्षा विश्लेषण"],["Nepal estimation standards","नेपालको अनुमान मापदण्ड"],
 ["Civil Engineering Student · Nepal","सिभिल तथा जलस्रोत इन्जिनियरिङ · नेपाल"]
 ];
 // An exact match wins, then the longest entry (18+ characters) the text starts with.
