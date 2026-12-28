@@ -102,7 +102,7 @@ Deploy backend on `api.bigyanbudha.com.np` and update:
 ## Frontend Deployment
 
 1. **Upload static files** to web root (`/var/www/portfolio` or similar):
-   - `index.html`, `css/`, `js/`, `images/`, `fonts/`, `CNAME`
+   - `index.html`, `css/`, `js/`, `images/`, `CV - Bigyan Budha.pdf`, `CNAME`
 
 2. **Verify meta tag** in `index.html`:
    ```html

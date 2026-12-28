@@ -49,6 +49,41 @@ $('contactForm').addEventListener('submit', async function (e) {
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Education, research and field work.", "शिक्षा, अनुसन्धान र फिल्ड अनुभव।"],
+["Education", "शिक्षा"],
+["Khwopa Engineering College, Purbanchal University", "ख्वप इन्जिनियरिङ कलेज, पूर्वाञ्चल विश्वविद्यालय, भक्तपुर। मे २०२७ मा स्नातक सम्पन्न हुने अपेक्षा।"],
+["B.E. Civil Engineering", "सिभिल इन्जिनियरिङमा स्नातक (B.E.)"],
+["+2 Science, Computer Science", "+२ विज्ञान, कम्प्युटर विज्ञान"],
+["Khwopa Secondary School", "ख्वप माध्यमिक विद्यालय"],
+["Training and activities", "तालिम र गतिविधि"],
+["Survey camp", "सर्वेक्षण शिविर"],
+["13-day academic survey camp.", "१३ दिने शैक्षिक सर्वेक्षण शिविर।"],
+["AutoCAD professional training", "AutoCAD व्यावसायिक तालिम"],
+["30 hours, Khwopa Engineering College.", "३० घण्टा, ख्वप इन्जिनियरिङ कलेज।"],
+["Winner, Khwopa Quiz Contest", "विजेता, ख्वप क्विज प्रतियोगिता"],
+["Civil Engineering Department, Khwopa", "सिभिल इन्जिनियरिङ विभाग, ख्वप इन्जिनियरिङ कलेज।"],
+["Volunteer, Aarohan 2.0", "स्वयंसेवक, आरोहण २.०"],
+["Supported event management", "दुई दिने राष्ट्रिय प्रदर्शनीको व्यवस्थापनमा सहयोग।"],
+["2022 – 2027", "२०२२ – २०२७"],
+["2020 – 2022", "२०२० – २०२२"],
+["Mar 2025", "मार्च २०२५"],
+["Sep – Oct 2024", "सेप्टेम्बर – अक्टोबर २०२४"],
+["Sep 2023", "सेप्टेम्बर २०२३"],
+["Jul 2026", "जुलाई २०२६"],
+["Research · Ongoing", "अनुसन्धान · जारी"],
+["Hanumante River water quality", "हनुमन्ते नदीको पानीको गुणस्तर"],
+["Study of the physiochemical", "भक्तपुरको प्रदूषित हनुमन्ते नदीको भौतिक-रासायनिक मापदण्डको सुक्खा र वर्षा याममा गरिने अध्ययन। म ४ सदस्यीय अनुसन्धान टोलीमा छु।"],
+["What we test", "हामी के जाँच्छौं"],
+["Temperature", "तापक्रम"],
+["Nitrate", "नाइट्रेट"],
+["Phosphate", "फस्फेट"],
+["What it leads to", "यसबाट के आउँछ"],
+["GIS maps of the critical pollutants", "मुख्य प्रदूषकका GIS नक्सा, जसले ठाउँ र मौसमअनुसार प्रदूषण कसरी फैलिन्छ भन्ने देखाउँछन्।"],
+["Languages", "भाषा"],
+["Nepali (native), English", "नेपाली (मातृभाषा), अङ्ग्रेजी (व्यावसायिक), हिन्दी (बोलचाल)"],
+["Team leader, group of 5.", "५ सदस्यीय टोलीको नेतृत्व।"],
+["I coordinate milestones and documentation", "जलविज्ञान, हाइड्रोलिक्स र लेआउट डिजाइनका काम र अभिलेखको समन्वय गर्छु।"],
+["Civil 3D (learning)", "Civil 3D (सिक्दै)"],
 ["From Data to Design","तथ्याङ्कदेखि डिजाइनसम्म, डिजाइनदेखि वास्तविक कार्यान्वयनसम्म।"],
 ["Open to internships · 2027","इन्टर्नसिपका लागि खुला · २०२७"],
 ["Civil engineering student · Nepal · Expected","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल · स्नातक सम्पन्न हुने अपेक्षा मे २०२७"],
@@ -280,7 +315,7 @@ async function ask(t) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Scheme', '#scheme'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Go to Scheme', '#scheme'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
 var pal = $('pal'), palIn = $('palInput'), palList = $('palList'), cur = CMD, sel = 0;
 function show() {
   palList.textContent = '';
