@@ -128,7 +128,7 @@ var P = [
 ["Powerhouse","विद्युतगृह"],
 ["4.48 MW calculated","४.४८ MW गणना गरिएको"],
 ["Capacity calculated in our study","हाम्रो अध्ययनले गणना गरेको क्षमता"],["Capacity proposed by the Government","सरकारले प्रस्ताव गरेको क्षमता"],
-["Net head","खुद हेड"],
+["Gross head","कुल हेड"],
 ["171.08 m","१७१.०८ m"],
 ["91.06 km²","९१.०६ km²"],["1303.09 m","१३०३.०९ m"],["1132.01 m","११३२.०१ m"],["4.48 MW","४.४८ MW"],["6.5 MW","६.५ MW"],
 ["Flow-duration curve (PCAR method)","प्रवाह अवधि वक्र (PCAR विधि)"],
