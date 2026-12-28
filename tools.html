@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-ne-title="जलविद्युत र जलविज्ञान क्याल्कुलेटर | Bigyan Budha">
+<html lang="en" data-ne-title="सिभिल इन्जिनियरिङ क्याल्कुलेटर | Bigyan Budha">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hydropower and Hydrology Calculators | Bigyan Budha</title>
-<meta name="description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and ogee weir discharge.">
+<title>Civil Engineering Calculators | Bigyan Budha</title>
+<meta name="description" content="Ten free civil engineering calculators: hydropower, penstock head loss, open channel, ogee weir, runoff, catchment ratio, beam, concrete, steel and earthwork.">
 <meta name="theme-color" content="#052529">
 <link rel="canonical" href="https://bigyanbudha.com.np/tools.html">
-<meta property="og:title" content="Hydropower and Hydrology Calculators | Bigyan Budha">
-<meta property="og:description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and ogee weir discharge.">
+<meta property="og:title" content="Civil Engineering Calculators | Bigyan Budha">
+<meta property="og:description" content="Ten free civil engineering calculators: hydropower, penstock head loss, open channel, ogee weir, runoff, catchment ratio, beam, concrete, steel and earthwork.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bigyan Budha">
 <meta property="og:url" content="https://bigyanbudha.com.np/tools.html">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4c77bf41">
+<link rel="stylesheet" href="css/site.css?v=279a520a">
 </head>
 <body class="past">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,59 +44,145 @@
   <section class="in phead one">
     <div>
       <h1>Engineering calculators</h1>
-      <p class="lead">Three quick checks from the kind of work I do. Change any number and the answer updates straight away.</p>
-      <p class="jump"><a href="#hydro">Hydropower</a><a href="#car">Catchment flow</a><a href="#weir">Weir</a></p>
+      <p class="lead">Ten quick checks for water, structures and quantities. Change any number and the answer and drawing update straight away.</p>
     </div>
   </section>
-  <section class="tool" id="hydro">
-    <div class="in">
-      <h2>Hydropower</h2>
-      <p class="lead">How much power a flow and head can give, and the energy it makes in a year.</p>
-      <div class="tcols">
-        <form class="calc" id="hydroForm" novalidate>
-          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="hydroMode" value="p" checked><b>Power</b></label><label><input type="radio" name="hydroMode" value="q"><b>Flow</b></label><label><input type="radio" name="hydroMode" value="h"><b>Net head</b></label></fieldset><label data-not="p">Target power<span class="unit"><input type="number" id="hP" value="2" min="0" step="any" inputmode="decimal"><i>MW</i></span></label><label data-not="q">Flow<span class="unit"><input type="number" id="hQ" value="2" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label data-not="h">Net head<span class="unit"><input type="number" id="hH" value="100" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Overall efficiency<span class="unit"><input type="number" id="hE" value="85" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Plant factor<span class="unit"><input type="number" id="hF" value="60" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Tariff (optional)<span class="unit"><input type="number" id="hT" value="" min="0" step="any" inputmode="decimal"><i>NPR/kWh</i></span></label>
-        </form>
-        <div class="result">
-          <div id="hydroOut" role="status" aria-live="polite"></div>
-          <div class="ract"><button class="btn line" type="button" data-copy="hydro">Copy result</button><button class="btn line" type="button" data-reset="hydro">Reset</button></div>
+  <div class="in tlay">
+    <nav class="tnav" aria-label="Calculators"><h2>Water and hydropower</h2><ul><li><a href="#hydro">Hydropower</a></li><li><a href="#penstock">Penstock and net head</a></li><li><a href="#car">Catchment-area ratio</a></li><li><a href="#runoff">Peak runoff</a></li><li><a href="#channel">Open channel</a></li><li><a href="#weir">Ogee weir</a></li></ul><h2>Structures and quantities</h2><ul><li><a href="#beam">Simply supported beam</a></li><li><a href="#concrete">Concrete materials</a></li><li><a href="#steel">Steel bar weight</a></li><li><a href="#earth">Canal and trench earthwork</a></li></ul></nav>
+    <div>
+      <section class="tool" id="hydro" aria-labelledby="hydroH">
+        <h2 id="hydroH">Hydropower</h2>
+        <p class="lead">How much power a flow and head can give, and the energy it makes in a year.</p>
+        <div class="tcols">
+          <form class="calc" id="hydroForm" novalidate><fieldset class="seg"><legend>Find</legend><label><input type="radio" name="hydroMode" value="p" checked><b>Power</b></label><label><input type="radio" name="hydroMode" value="q"><b>Flow</b></label><label><input type="radio" name="hydroMode" value="h"><b>Net head</b></label></fieldset><label data-not="p">Target power<span class="unit"><input type="number" id="hP" value="2" min="0" step="any" inputmode="decimal"><i>MW</i></span></label><label data-not="q">Flow<span class="unit"><input type="number" id="hQ" value="2" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label data-not="h">Net head<span class="unit"><input type="number" id="hH" value="100" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Overall efficiency<span class="unit"><input type="number" id="hE" value="85" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Plant factor<span class="unit"><input type="number" id="hF" value="60" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Tariff (optional)<span class="unit"><input type="number" id="hT" value="" min="0" step="any" inputmode="decimal"><i>NPR/kWh</i></span></label></form>
+          <div class="result">
+            <div id="hydroOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="hydroPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="hydro">Copy result</button><button class="btn line" type="button" data-reset="hydro">Reset</button></div>
+          </div>
         </div>
-      </div>
-      <details><summary>Formula and notes</summary><p class="formula">P = 9.81 × Q × H × η</p><p>P is power in kW, Q is flow in m³/s, H is net head in m and η is the combined efficiency of turbine, generator and transformer. Annual energy = P × 8760 hours × plant factor.</p></details>
-    </div>
-  </section>
-  <section class="tool" id="car">
-    <div class="in">
-      <h2>Catchment-area ratio</h2>
-      <p class="lead">Estimate flow at a site with no gauge from a gauged river nearby.</p>
-      <div class="tcols">
-        <form class="calc" id="carForm" novalidate>
-          <label>Flow at the gauged station<span class="unit"><input type="number" id="cQ" value="5" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Catchment of the gauged station<span class="unit"><input type="number" id="cG" value="120" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Catchment of your site<span class="unit"><input type="number" id="cU" value="90" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Exponent n<span class="unit"><input type="number" id="cN" value="1" min="0" step="any" inputmode="decimal"><i></i></span></label>
-        </form>
-        <div class="result">
-          <div id="carOut" role="status" aria-live="polite"></div>
-          <div class="ract"><button class="btn line" type="button" data-copy="car">Copy result</button><button class="btn line" type="button" data-reset="car">Reset</button></div>
+        <details><summary>Formula and notes</summary><p class="formula">P = 9.81 × Q × H × η</p><p>P is power in kW, Q is flow in m³/s, H is net head in m and η is the combined efficiency of turbine, generator and transformer. Annual energy = P × 8760 hours × plant factor.</p></details>
+      </section>
+      <section class="tool" id="penstock" aria-labelledby="penstockH">
+        <h2 id="penstockH">Penstock and net head</h2>
+        <p class="lead">Take the friction and bend losses away from the gross head to get the net head.</p>
+        <div class="tcols">
+          <form class="calc" id="penstockForm" novalidate><label>Gross head<span class="unit"><input type="number" id="pG" value="120" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Flow<span class="unit"><input type="number" id="pQ" value="2" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Pipe diameter<span class="unit"><input type="number" id="pD" value="1" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Pipe length<span class="unit"><input type="number" id="pL" value="400" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Pipe material<select id="pE"><option value="0.045" selected>New welded steel (0.045 mm)</option><option value="0.3">Older steel (0.3 mm)</option><option value="0.0015">HDPE (0.0015 mm)</option><option value="0.6">Concrete (0.6 mm)</option></select></label><label>Sum of minor loss factors K<span class="unit"><input type="number" id="pK" value="1.5" min="0" step="any" inputmode="decimal"><i></i></span></label></form>
+          <div class="result">
+            <div id="penstockOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="penstockPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="penstock">Copy result</button><button class="btn line" type="button" data-reset="penstock">Reset</button><button class="btn line" type="button" id="useHead">Use in Hydropower</button></div>
+          </div>
         </div>
-      </div>
-      <details><summary>Formula and notes</summary><p class="formula">Q site = Q gauge × (A site ÷ A gauge)<sup>n</sup></p><p>Works best when the two catchments are close together and similar in rainfall, height and land cover. A common guide is to keep the area ratio between 0.5 and 1.5.</p></details>
-    </div>
-  </section>
-  <section class="tool" id="weir">
-    <div class="in">
-      <h2>Ogee weir</h2>
-      <p class="lead">Flow over an ogee crest, or the head it needs, with the effective length corrected for piers and abutments.</p>
-      <div class="tcols">
-        <form class="calc" id="weirForm" novalidate>
-          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="weirMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="weirMode" value="h"><b>Head</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="wQ" value="60" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Clear crest length<span class="unit"><input type="number" id="wL" value="20" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label data-not="h">Head over the crest<span class="unit"><input type="number" id="wH" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Discharge coefficient<span class="unit"><input type="number" id="wC" value="2.2" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Number of piers<span class="unit"><input type="number" id="wN" value="0" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Pier shape<select id="wKp"><option value="0.02">Square, rounded corners (0.02)</option><option value="0.01">Round nose (0.01)</option><option value="0">Pointed nose (0)</option></select></label><label>Abutment shape<select id="wKa"><option value="0.2">Square (0.20)</option><option value="0.1">Rounded (0.10)</option><option value="0">Streamlined (0)</option></select></label>
-        </form>
-        <div class="result">
-          <div id="weirOut" role="status" aria-live="polite"></div>
-          <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
+        <details><summary>Formula and notes</summary><p class="formula">hf = f × (L ÷ D) × V² ÷ 2g</p><p>Friction factor f comes from the Swamee-Jain equation with water at about 20 °C. Bends, valves and the entrance are added as K × V² ÷ 2g. Losses in the canal, tunnel or forebay are not included.</p></details>
+      </section>
+      <section class="tool" id="car" aria-labelledby="carH">
+        <h2 id="carH">Catchment-area ratio</h2>
+        <p class="lead">Estimate flow at a site with no gauge from a gauged river nearby.</p>
+        <div class="tcols">
+          <form class="calc" id="carForm" novalidate><label>Flow at the gauged station<span class="unit"><input type="number" id="cQ" value="5" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Catchment of the gauged station<span class="unit"><input type="number" id="cG" value="120" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Catchment of your site<span class="unit"><input type="number" id="cU" value="90" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Exponent n<span class="unit"><input type="number" id="cN" value="1" min="0" step="any" inputmode="decimal"><i></i></span></label></form>
+          <div class="result">
+            <div id="carOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="carPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="car">Copy result</button><button class="btn line" type="button" data-reset="car">Reset</button></div>
+          </div>
         </div>
-      </div>
-      <details><summary>Formula and notes</summary><p class="formula">Q = C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. C is in metric units: about 2.2 suits a high ogee weir with a vertical upstream face at its design head, and it is lower for a low weir or a smaller head. When you look for the head, the page repeats the effective length step until it settles. The crest shape is the WES curve downstream of the crest, taking H as the design head, with x and y in metres.</p></details>
+        <details><summary>Formula and notes</summary><p class="formula">Q site = Q gauge × (A site ÷ A gauge)<sup>n</sup></p><p>Works best when the two catchments are close together and similar in rainfall, height and land cover. A common guide is to keep the area ratio between 0.5 and 1.5.</p></details>
+      </section>
+      <section class="tool" id="runoff" aria-labelledby="runoffH">
+        <h2 id="runoffH">Peak runoff</h2>
+        <p class="lead">Peak flow from a small catchment, and how long its water takes to arrive.</p>
+        <div class="tcols">
+          <form class="calc" id="runoffForm" novalidate><label>Catchment area<span class="unit"><input type="number" id="rA" value="2" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Runoff coefficient<span class="unit"><input type="number" id="rC" value="0.5" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Rainfall intensity<span class="unit"><input type="number" id="rI" value="50" min="0" step="any" inputmode="decimal"><i>mm/h</i></span></label><label>Longest stream length<span class="unit"><input type="number" id="rL" value="1500" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Drop along the stream<span class="unit"><input type="number" id="rH" value="150" min="0" step="any" inputmode="decimal"><i>m</i></span></label></form>
+          <div class="result">
+            <div id="runoffOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="runoffPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="runoff">Copy result</button><button class="btn line" type="button" data-reset="runoff">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Q = 0.278 × C × i × A</p><p>This is the rational method, meant for small catchments. Time of concentration uses the Kirpich equation, 0.0195 × L<sup>0.77</sup> × S<sup>−0.385</sup> in minutes. Use a rainfall intensity for a storm that lasts about that long.</p></details>
+      </section>
+      <section class="tool" id="channel" aria-labelledby="channelH">
+        <h2 id="channelH">Open channel</h2>
+        <p class="lead">Flow in a trapezoidal, rectangular or triangular channel, or the depth it needs.</p>
+        <div class="tcols">
+          <form class="calc" id="channelForm" novalidate><fieldset class="seg"><legend>Find</legend><label><input type="radio" name="channelMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="channelMode" value="y"><b>Water depth</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="mQ" value="5" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label data-not="y">Water depth<span class="unit"><input type="number" id="mY" value="1" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Bottom width<span class="unit"><input type="number" id="mB" value="2" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Side slope, horizontal to 1 vertical<span class="unit"><input type="number" id="mZ" value="1.5" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Bed slope, 1 in<span class="unit"><input type="number" id="mS" value="1000" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Channel surface<select id="mN"><option value="0.013">Smooth concrete (0.013)</option><option value="0.017">Rough concrete (0.017)</option><option value="0.025" selected>Clean earth (0.025)</option><option value="0.03">Stone masonry or gravel (0.030)</option><option value="0.04">Natural stream (0.040)</option></select></label></form>
+          <div class="result">
+            <div id="channelOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="channelPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="channel">Copy result</button><button class="btn line" type="button" data-reset="channel">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">V = (1 ÷ n) × R<sup>2/3</sup> × S<sup>1/2</sup></p><p>Manning equation for steady, uniform flow. Set the side slope to 0 for a rectangular channel, or the bottom width to 0 for a triangular one. Add freeboard to the depth in design.</p></details>
+      </section>
+      <section class="tool" id="weir" aria-labelledby="weirH">
+        <h2 id="weirH">Ogee weir</h2>
+        <p class="lead">Flow over an ogee crest, or the head it needs, with the effective length corrected for piers and abutments.</p>
+        <div class="tcols">
+          <form class="calc" id="weirForm" novalidate><fieldset class="seg"><legend>Find</legend><label><input type="radio" name="weirMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="weirMode" value="h"><b>Head</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="wQ" value="60" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Clear crest length<span class="unit"><input type="number" id="wL" value="20" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label data-not="h">Head over the crest<span class="unit"><input type="number" id="wH" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Discharge coefficient<span class="unit"><input type="number" id="wC" value="2.2" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Number of piers<span class="unit"><input type="number" id="wN" value="0" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Pier shape<select id="wKp"><option value="0.02">Square, rounded corners (0.02)</option><option value="0.01">Round nose (0.01)</option><option value="0">Pointed nose (0)</option></select></label><label>Abutment shape<select id="wKa"><option value="0.2">Square (0.20)</option><option value="0.1">Rounded (0.10)</option><option value="0">Streamlined (0)</option></select></label></form>
+          <div class="result">
+            <div id="weirOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="weirPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Q = C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. C is in metric units: about 2.2 suits a high ogee weir with a vertical upstream face at its design head, and it is lower for a low weir or a smaller head. When you look for the head, the page repeats the effective length step until it settles. The crest shape is the WES curve downstream of the crest, taking H as the design head, with x and y in metres.</p></details>
+      </section>
+      <section class="tool" id="beam" aria-labelledby="beamH">
+        <h2 id="beamH">Simply supported beam</h2>
+        <p class="lead">Largest moment, shear and deflection for a rectangular beam.</p>
+        <div class="tcols">
+          <form class="calc" id="beamForm" novalidate><label>Span<span class="unit"><input type="number" id="bL" value="5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Uniform load<span class="unit"><input type="number" id="bW" value="10" min="0" step="any" inputmode="decimal"><i>kN/m</i></span></label><label>Point load at midspan<span class="unit"><input type="number" id="bP" value="0" min="0" step="any" inputmode="decimal"><i>kN</i></span></label><label>Elastic modulus<span class="unit"><input type="number" id="bE" value="25000" min="0" step="any" inputmode="decimal"><i>MPa</i></span></label><label>Beam width<span class="unit"><input type="number" id="bB" value="230" min="0" step="any" inputmode="decimal"><i>mm</i></span></label><label>Beam depth<span class="unit"><input type="number" id="bD" value="400" min="0" step="any" inputmode="decimal"><i>mm</i></span></label></form>
+          <div class="result">
+            <div id="beamOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="beamPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="beam">Copy result</button><button class="btn line" type="button" data-reset="beam">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">M = wL² ÷ 8 + PL ÷ 4</p><p>Deflection = 5wL⁴ ÷ 384EI + PL³ ÷ 48EI, with the full uncracked section. Long-term creep, cracking and load factors are not included. 25000 MPa is the usual short-term value for M25 concrete.</p></details>
+      </section>
+      <section class="tool" id="concrete" aria-labelledby="concreteH">
+        <h2 id="concreteH">Concrete materials</h2>
+        <p class="lead">Cement, sand, aggregate and water for a slab, footing or beam.</p>
+        <div class="tcols">
+          <form class="calc" id="concreteForm" novalidate><label>Length<span class="unit"><input type="number" id="oL" value="3" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Width<span class="unit"><input type="number" id="oB" value="3" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Thickness<span class="unit"><input type="number" id="oT" value="0.15" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Concrete mix<select id="oM"><option value="3,6">M10 (1 : 3 : 6)</option><option value="2,4">M15 (1 : 2 : 4)</option><option value="1.5,3" selected>M20 (1 : 1.5 : 3)</option><option value="1,2">M25 (1 : 1 : 2)</option></select></label><label>Wastage<span class="unit"><input type="number" id="oW" value="5" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Water-cement ratio<span class="unit"><input type="number" id="oR" value="0.5" min="0" step="any" inputmode="decimal"><i></i></span></label></form>
+          <div class="result">
+            <div id="concreteOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="concretePic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="concrete">Copy result</button><button class="btn line" type="button" data-reset="concrete">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Dry volume = wet volume × 1.54</p><p>The dry volume is shared by the mix ratio. One 50 kg cement bag is taken as 0.0347 m³. Nominal mixes are for small works; use a design mix for important structures.</p></details>
+      </section>
+      <section class="tool" id="steel" aria-labelledby="steelH">
+        <h2 id="steelH">Steel bar weight</h2>
+        <p class="lead">Weight and cost of reinforcement bars.</p>
+        <div class="tcols">
+          <form class="calc" id="steelForm" novalidate><label>Bar diameter<select id="sD"><option value="8">8 mm</option><option value="10">10 mm</option><option value="12" selected>12 mm</option><option value="16">16 mm</option><option value="20">20 mm</option><option value="25">25 mm</option><option value="28">28 mm</option><option value="32">32 mm</option></select></label><label>Number of bars<span class="unit"><input type="number" id="sN" value="20" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Length of each bar<span class="unit"><input type="number" id="sL" value="12" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Rate (optional)<span class="unit"><input type="number" id="sR" value="" min="0" step="any" inputmode="decimal"><i>NPR/kg</i></span></label></form>
+          <div class="result">
+            <div id="steelOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="steelPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="steel">Copy result</button><button class="btn line" type="button" data-reset="steel">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">Weight per metre = d² ÷ 162</p><p>d is the bar diameter in mm and the answer is in kg/m. Add laps, hooks and wastage to the bar length yourself.</p></details>
+      </section>
+      <section class="tool" id="earth" aria-labelledby="earthH">
+        <h2 id="earthH">Canal and trench earthwork</h2>
+        <p class="lead">Digging volume for a canal or trench, and the truck trips to carry it away.</p>
+        <div class="tcols">
+          <form class="calc" id="earthForm" novalidate><label>Bottom width<span class="unit"><input type="number" id="eB" value="1" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Depth<span class="unit"><input type="number" id="eD" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Side slope, horizontal to 1 vertical<span class="unit"><input type="number" id="eZ" value="0.5" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Length<span class="unit"><input type="number" id="eL" value="50" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Bulking of loose soil<span class="unit"><input type="number" id="eS" value="25" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Truck size<span class="unit"><input type="number" id="eT" value="6" min="0" step="any" inputmode="decimal"><i>m³</i></span></label></form>
+          <div class="result">
+            <div id="earthOut" role="status" aria-live="polite"></div>
+            <svg class="pic" id="earthPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
+            <div class="ract"><button class="btn line" type="button" data-copy="earth">Copy result</button><button class="btn line" type="button" data-reset="earth">Reset</button></div>
+          </div>
+        </div>
+        <details><summary>Formula and notes</summary><p class="formula">V = (b + z × d) × d × L</p><p>The section is taken as the same along the whole length. On uneven ground, split the length into parts and add them. Bulking is how much the soil swells after digging.</p></details>
+      </section>
+      <p class="fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
     </div>
-  </section>
-  <p class="in fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
+  </div>
 </main>
 
 <footer>
@@ -117,7 +203,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=4b8f6677"></script>
-<script src="js/tools.js?v=b74889a1"></script>
+<script src="js/site.js?v=227813f0"></script>
+<script src="js/tools.js?v=4854678f"></script>
 </body>
 </html>
