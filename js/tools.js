@@ -264,6 +264,9 @@ function open(first) {
 }
 addEventListener('hashchange', function () { plain(); open(false); });
 open(true);
+// On phones the robot steps aside while reading down, so it does not cover an answer. It returns on the way up.
+var fabBtn = $('chatFab'), wasY = scrollY;
+addEventListener('scroll', function () { if (Math.abs(scrollY - wasY) < 8) return; fabBtn.classList.toggle('away', scrollY > wasY && fabBtn.getAttribute('aria-expanded') !== 'true'); wasY = scrollY; }, { passive: true });
 document.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { print(); }); });
 var opened = null;
 addEventListener('beforeprint', function () {   // show the formula on paper, and where the sheet came from
