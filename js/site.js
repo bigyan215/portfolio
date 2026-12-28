@@ -1,0 +1,307 @@
+/* Page behaviour: menu, contact form, English/Nepali switch, flow-duration chart, AI chat, quick commands. */
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var calm = matchMedia('(prefers-reduced-motion: reduce)');
+$('year').textContent = new Date().getFullYear();
+
+/* ---------- menu ---------- */
+var bar = $('bar'), menuBtn = $('menuBtn');
+function menu(open) { bar.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); }
+menuBtn.addEventListener('click', function () { menu(!bar.classList.contains('open')); });
+$('links').addEventListener('click', function () { menu(false); });
+var links = [].slice.call($('links').querySelectorAll('a'));
+var spy = new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    var a = links.filter(function (l) { return l.hash === '#' + e.target.id; })[0];
+    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-45% 0px -54% 0px' });
+links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
+
+// Past the first screen the bar turns solid and, on small screens, the chat button appears.
+new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(document.querySelector('.intro .btns'));
+
+/* ---------- contact form: sent through formsubmit.co, with an email link if that fails ---------- */
+$('contactForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var form = this, button = $('contactSubmit'), status = $('contactStatus'), data = new FormData(form), word = button.firstChild, label = word.nodeValue;
+  if (data.get('_honey')) return;
+  data.append('_subject', 'New portfolio message from ' + data.get('name'));
+  button.disabled = true; word.nodeValue = tr(['Sending...', 'पठाउँदै...']);
+  status.className = 'note'; status.textContent = tr(['Sending your message...', 'तपाईंको सन्देश पठाउँदै...']);
+  try {
+    var r = await fetch('https://formsubmit.co/ajax/bigyanbudha3@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+    var res = await r.json();
+    if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'Message could not be sent.');
+    status.textContent = tr(['Thank you! Your message has been sent successfully.', 'धन्यवाद! तपाईंको सन्देश पठाइयो।']);
+    status.className = 'note done'; form.reset();
+  } catch (err) {
+    console.error('Contact form error:', err);
+    status.className = 'note done';
+    status.textContent = tr(['Sorry, the form could not send your message. ', 'माफ गर्नुहोस्, फारमले सन्देश पठाउन सकेन। ']);
+    var a = document.createElement('a');
+    a.href = 'mailto:bigyanbudha3@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + data.get('name')) + '&body=' + encodeURIComponent(data.get('message') + '\n\n— ' + data.get('name') + ' (' + data.get('email') + ')');
+    a.textContent = tr(['Click here to send it by email instead.', 'इमेलबाट पठाउन यहाँ क्लिक गर्नुहोस्।']);
+    status.appendChild(a);
+  } finally { button.disabled = false; word.nodeValue = label; }
+});
+
+/* ---------- language: [English text or how it starts, Nepali text] ---------- */
+var P = [
+["From Data to Design","तथ्याङ्कदेखि डिजाइनसम्म, डिजाइनदेखि वास्तविक कार्यान्वयनसम्म।"],
+["Open to internships · 2027","इन्टर्नसिपका लागि खुला · २०२७"],
+["Civil engineering student · Nepal · Expected","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल · स्नातक सम्पन्न हुने अपेक्षा मे २०२७"],
+["I'm Bigyan Budha, a civil engineering student","म बिज्ञान बुढा, जलविज्ञान, जलविद्युत, हेडवर्क्स डिजाइन, GIS र परिमाण अनुमानमा केन्द्रित सिभिल इन्जिनियरिङ विद्यार्थी हुँ। म फिल्ड डेटा र इन्जिनियरिङ गणनालाई स्पष्ट, व्यावहारिक र जाँच गर्न मिल्ने नतिजामा बदल्छु।"],
+["View CV","CV हेर्नुहोस्"],
+["Download CV","CV डाउनलोड गर्नुहोस्"],
+["Open CV","CV खोल्नुहोस्"],
+["View LinkedIn","लिङ्क्डइन हेर्नुहोस्"],
+["Scheme","आयोजना खाका"],
+["Resume","बायोडाटा"],
+["Catchment terrain from my DEM","मेरो DEM बाट बनाइएको जलाधारको भू-आकृति, उचाइ बढाएर देखाइएको। खोलाहरू तपाईंकै ब्राउजरमा उच्च ठाउँबाट तलतिर पछ्याइएका हुन्। घुमाउन तान्नुहोस्, पानी पार्न ट्याप गर्नुहोस्।"],
+["Make it rain","पानी पार्नुहोस्"],
+["Menu","मेनु"],
+["Ask me","सोध्नुहोस्"],
+["Skip to content","मुख्य सामग्रीमा जानुहोस्"],
+["Upper Tawa intake catchment","माथिल्लो तावा इन्टेक जलाधार"],
+["Intake catchment","इन्टेक जलाधार"],
+["Intake elevation","इन्टेकको उचाइ"],
+["Powerhouse elevation","विद्युतगृहको उचाइ"],
+["Run-of-River","रन-अफ-रिभर"],
+["Hydropower project type","जलविद्युत आयोजनाको प्रकार"],
+["GIS & watershed analysis","GIS र जलाधार विश्लेषण"],
+["Engineering data workflows","इन्जिनियरिङ डेटा प्रक्रिया"],
+["A civil engineering student building practical","जलस्रोत, पूर्वाधार, GIS र इन्जिनियरिङ गणनामा व्यावहारिक अनुभव बनाउँदै गरेको सिभिल इन्जिनियरिङ विद्यार्थी।"],
+["Engineering","इन्जिनियरिङ"],
+["Estimation & Quantity","अनुमान र परिमाण"],
+["GIS, CAD & Computation","GIS, CAD र गणना"],
+["Hydropower feasibility","जलविद्युत सम्भाव्यता"],
+["Watershed analysis","जलाधार विश्लेषण"],
+["Headworks design","हेडवर्क्स डिजाइन"],
+["Rate analysis","दर विश्लेषण"],
+["Earthwork quantities","माटोको कामको परिमाण"],
+["Surveying software","सर्वेक्षण सफ्टवेयर"],
+["Final Year Project · Pre-Feasibility","अन्तिम वर्षको परियोजना · पूर्व-सम्भाव्यता अध्ययन"],
+["A run-of-river hydropower pre-feasibility","नेपालको ताप्लेजुङमा रन-अफ-रिभर जलविद्युतको पूर्व-सम्भाव्यता अध्ययन। GIS र जलवैज्ञानिक विश्लेषण सम्पन्न भइसकेको छ, प्राविधिक र आर्थिक मूल्याङ्कन जारी छ।"],
+["Work completed","सम्पन्न काम"],
+["Technical focus","प्राविधिक केन्द्र"],
+["Catchment delineation and GIS mapping","जलाधार सीमाङ्कन र GIS नक्साङ्कन"],
+["DEM-based morphometric analysis","DEM मा आधारित आकारमितीय विश्लेषण"],
+["Rainfall and hydrological data processing","वर्षा र जलवैज्ञानिक डेटा प्रशोधन"],
+["Flow-duration analysis","प्रवाह अवधि विश्लेषण"],
+["Hydropower alternatives","जलविद्युतका विकल्पहरू"],
+["Headworks and hydraulic considerations","हेडवर्क्स र हाइड्रोलिक पक्ष"],
+["Energy generation assessment","ऊर्जा उत्पादन मूल्याङ्कन"],
+["Construction and economic analysis","निर्माण र आर्थिक विश्लेषण"],
+["Iterative effective-length","प्रभावकारी लम्बाइको पुनरावृत्ति गणना, Excel मा आधारित डिजाइन प्रक्रियाका रूपमा।"],
+["Daily discharge and rainfall","दैनिक प्रवाह र वर्षा अभिलेखलाई VBA स्वचालनसहित सूत्रमा आधारित सारांशमा रूपान्तरण।"],
+["Formula-driven revenue analysis","शुष्क मौसमको ऊर्जा अनुपालन जाँचसहितको सूत्रमा आधारित आम्दानी विश्लेषण।"],
+["BOQ, rate analysis & earthwork","BOQ, दर विश्लेषण र माटोको काम"],
+["Quantity take-offs, building","परिमाण गणना, भवन अनुमान, नहर र सडकको माटोको काम।"],
+["Collect","सङ्कलन"],
+["Process","प्रशोधन"],
+["Develop","विकास"],
+["Communicate","सञ्चार"],
+["Hydrology, rainfall, DEM, survey","जलविज्ञान, वर्षा, DEM, सर्वेक्षण र परियोजनाको डेटा।"],
+["GIS, Excel and engineering calculations","GIS, Excel र इन्जिनियरिङ गणनाले कच्चा डेटालाई प्रयोगयोग्य प्रमाण बनाउँछ।"],
+["Translate analysis into","विश्लेषणलाई हाइड्रोलिक, परिमाण र सम्भाव्यता नतिजामा बदल्ने।"],
+["Document assumptions, results","काम जाँच्न मिल्ने गरी मान्यता, नतिजा र प्रतिवेदन अभिलेख गर्ने।"],
+["Growing toward professional practice.","व्यावसायिक अभ्यासतर्फ बढ्दै।"],
+["Building deeper capability","जलविद्युत योजना, हाइड्रोलिक विश्लेषण, GIS प्रक्रिया र इन्जिनियरिङ स्वचालनमा क्षमता बढाउँदै।"],
+["Measure → Analyze → Design","नाप → विश्लेषण → डिजाइन → जाँच → सञ्चार"],
+["Hydropower planning and headworks design","जलविद्युत योजना र हेडवर्क्स डिजाइन"],
+["Advanced watershed and rainfall","उन्नत जलाधार र वर्षा विश्लेषण"],
+["HEC-RAS and hydraulic modelling","HEC-RAS र हाइड्रोलिक मोडलिङ"],
+["Python and Excel/VBA engineering","Python र Excel/VBA इन्जिनियरिङ स्वचालन"],
+["Civil engineering internships","सिभिल इन्जिनियरिङ इन्टर्नसिप"],
+["Hydropower and hydrology projects","जलविद्युत र जलविज्ञान परियोजना"],
+["GIS and engineering data work","GIS र इन्जिनियरिङ डेटाको काम"],
+["Drafting, estimation and technical","ड्राफ्टिङ, अनुमान र प्राविधिक सहकार्य"],
+["How water becomes power.","पानी कसरी बिजुली बन्छ।"],
+["A generic run-of-river layout","मेरो माथिल्लो तावा खोला पूर्व-सम्भाव्यता अध्ययनका अङ्क राखिएको सामान्य रन-अफ-रिभर खाका। रेखाचित्र मात्र, नापअनुसार होइन।"],
+["Intake / headworks","इन्टेक / हेडवर्क्स"],
+["91.06 km² catchment","९१.०६ km² जलाधार"],
+["Waterway","जलमार्ग"],
+["Design Q = 3.72 m³/s","डिजाइन Q = ३.७२ m³/s"],
+["Penstock","पेनस्टक"],
+["Powerhouse","विद्युतगृह"],
+["4.48 MW proposed scheme","४.४८ MW प्रस्तावित आयोजना"],
+["Net head","खुद हेड"],
+["140.10 m","१४०.१० m"],
+["Flow-duration curve (PCAR method)","प्रवाह अवधि वक्र (PCAR विधि)"],
+["Adopted flow follows station","लिइएको प्रवाह स्टेसन 602 (सभाया खोला) अनुसार हो। डेटा मेरो माथिल्लो तावा खोला पूर्व-सम्भाव्यता विश्लेषणबाट; ०% अधिकता चित्रमा राखिएको छैन।"],
+["Move over the curve to read values.","मान हेर्न वक्रमाथि सार्नुहोस्।"],
+["Show the numbers","अङ्कहरू हेर्नुहोस्"],
+["My CV.","मेरो CV।"],
+["Preview my current Civil","मेरो हालको सिभिल इन्जिनियरिङ इन्टर्नसिप CV हेर्नुहोस्, वा PDF डाउनलोड गर्नुहोस्।"],
+["Phones cannot show a PDF","फोनमा वेब पृष्ठभित्र PDF देखाउन मिल्दैन, त्यसैले आफ्नो PDF एपमा हेर्न CV खोल्नुहोस् थिच्नुहोस्।"],
+["Your message will be sent directly","तपाईंको सन्देश यही फारमबाट सिधै पठाइनेछ।"],
+["Bhaktapur, Nepal","भक्तपुर, नेपाल"],
+["Quick commands (Ctrl K)","छिटो आदेश (Ctrl K)"],
+["About","परिचय"],["Projects","परियोजनाहरू"],["Contact","सम्पर्क"],["Development","विकास"],["Currently developing","हाल विकास गर्दै"],["Open to","अवसरका लागि खुला"],["Engineering focus","इन्जिनियरिङ केन्द्रित"],["View my work","मेरा काम हेर्नुहोस्"],["Technical, practical, and detail-focused.","प्राविधिक, व्यावहारिक र विवरणमा केन्द्रित."],
+["Civil engineering student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"],
+["I'm Bigyan Budha. I work on hydrology","म बिज्ञान हुँ। म जलविज्ञान, जलविद्युत तथा हेडवर्क्स डिजाईन, परिमाण अनुमान र GIS मा काम गर्छु।"],
+["See my work","मेरा काम हेर्नुहोस्"],["Get in touch","सम्पर्क गर्नुहोस्"],
+["Hydropower","जलविद्युत"],["Final Year Project","अन्तिम वर्षको परियोजना"],["Formula-driven deliverables","सूत्रमा आधारित वितरणहरू"],
+["Curious, careful, and hands-on.","जिज्ञासु, सतर्क र व्यावहारिक।"],
+["A civil engineering student who enjoys","पानी र पूर्वाधार परियोजनाका प्राविधिक पक्षमा रमाउने सिभिल इन्जिनियरिङ विद्यार्थी।"],
+["I'm studying civil engineering","म नेपालमा सिभिल इन्जिनियरिङ पढ्दै छु, र जलस्रोततर्फ मेरो विशेष झुकाव छ: जलाधार विश्लेषण, प्रवाह अवधि अध्ययन, डाइभर्सन वियर डिजाईन र जलविद्युत सम्भाव्यता।"],
+["Alongside design work","डिजाइनसँगै, काम छिटो र कम त्रुटिपूर्ण बनाउने उपकरण पनि बनाउँछु: Excel वर्कबुक, VBA म्याक्रो र Python ले भारी डाटा प्रशोधन र विश्लेषण गर्छन्।"],
+["I'm open to internships","इन्टर्नसिप, सहकार्य तथा ड्राफ्टिङ, अनुमान वा डेटा प्रशोधनको फ्रिल्यान्स कार्यको लागि खुला छु।"],
+["Water & hydrology","जल तथा जलविज्ञान"],["Estimation","अनुमान"],["Software","सफ्टवेयर"],
+["Watershed parameters","जलाधार मापदण्ड"],["Flow duration curves","प्रवाह अवधि वक्र"],["Rainfall analysis","वर्षा विश्लेषण"],["Diversion weir design","डाइभर्सन वियर डिजाईन"],
+["Selected work","छानिएका कामहरू"],["Coursework, final year project","कक्षा कार्य, अन्तिम वर्षको परियोजना र व्यक्तिगत निर्माणहरू।"],
+["Upper Tawa Khola Hydropower Project","माथिल्लो तावा खोला जलविद्युत आयोजना"],
+["Hydrological study for the","आयोजनाको जलाधारको जलवैज्ञानिक अध्ययन: DEM र शेपफाइलबाट आकारमितीय गुणहरू (उचाइ, बेसिन र नदी लम्बाइ, ड्रेनेज घनत्व, Kirpich सूत्रबाट समयसम्बन्ध), साथ वर्षा-प्रवाह अनुमान र प्रवाह अवधि विश्लेषण।"],
+["Hydrology","जलविज्ञान"],["Flow duration","प्रवाह अवधि"],
+["Hydraulic design","हाइड्रोलिक डिजाइन"],["Broad-crested diversion weir","ब्रोड-क्रेस्टेड डाइभर्सन वियर"],
+["Weir design with iterative","प्रभावकारी लम्बाइको पुनरावृत्ति गणनासहितको वियर डिजाइन, Excel फाइलमा बनाइएको र मानक जलविद्युत डिजाइन ग्रन्थमा आधारित।"],
+["Data processing","डेटा प्रशोधन"],["Hydrological records to workbooks","जलवैज्ञानिक अभिलेखबाट वर्कबुक"],
+["Turned decades of daily","दशकौंका दैनिक प्रवाह र वर्षा अभिलेखलाई लाइभ Min/Mean/Max सूत्र, हराएका डेटा ह्यान्डलिङ, र VBA म्याक्रोद्वारा मासिक सारांशमा रूपान्तरण गरियो।"],
+["Energy economics","ऊर्जा अर्थशास्त्र"],["Run-of-river revenue model","रन-अफ-रिभर आम्दानी मोडल"],
+["A formula-driven revenue table","NEA को महसुल संरचना प्रयोग गरी रन-अफ-रिभर आयोजनाको सूत्रमा आधारित तालिका, साथै शुष्क मौसमको ऊर्जा अनुपालन जाँच।"],
+["BOQ & rate analysis","BOQ र दर विश्लेषण"],
+["Quantity take-offs and rate","भवन आयोजनाहरूका परिमाण गणना र दर विश्लेषण: इँटाको काम र सेप्टिक ट्याङ्क (सेन्टरलाइन विधि) देखि G+3 भवनको RCC, फार्मवर्क, प्लास्टर, काठको काम र फिनिश सम्म।"],
+["Quantity calculation","परिमाण गणना"],["Earthwork for channels & roads","नहर तथा सडकको माटोको काम"],
+["Formula-driven earthwork","सिँचाइ नहर र सडक अलाइनमेन्टका लागि सूत्रमा आधारित माटोको काम परिमाण कार्यपुस्तिका।"],
+["Safety engineering","सुरक्षा इन्जिनियरिङ"],["Case studies & presentations","केस स्टडी र प्रस्तुतिहरू"],
+["Presentations on Nepal road","नेपालको सडक दुर्घटना विश्लेषण र भवन भत्किएको केस स्टडीमा टाइमलाइन, फेलियर मेकेनिज्म र नियन्त्रणको श्रेणीबद्धता समेटिएको।"],
+["Let's talk.","कुराकानी गरौं।"],["Message me about an internship","इन्टर्नसिप, परियोजना वा प्रश्नबारे मलाई सन्देश पठाउनुहोस्।"],
+["Email","इमेल"],["Call","फोन"],["Your name","तपाईंको नाम"],["Your email","तपाईंको इमेल"],["Message","सन्देश"],["Send message","सन्देश पठाउनुहोस्"],["This opens your email app","यसले तपाईंको इमेल एपमा सन्देश तयार अवस्थामा खोल्छ।"],
+["Hi! 👋","नमस्ते! 👋"],["Skills","सीपहरू"],["LinkedIn","लिङ्क्डइन"],["GitHub","गिटहब"],["My skills and tools","मेरा सीप र उपकरणहरू"],["Location","स्थान"],["Nepal","नेपाल"],["Message me on WhatsApp","व्हाट्सएपमा सन्देश पठाउनुहोस्"],["Catchment & rainfall analysis","जलाधार र वर्षा विश्लेषण"],["Nepal estimation standards","नेपालको अनुमान मापदण्ड"],
+["Civil Engineering Student · Nepal","सिभिल तथा जलस्रोत इन्जिनियरिङ · नेपाल"]
+];
+// An exact match wins, then the longest entry (18+ characters) the text starts with.
+function ne(text) {
+  var t = text.trim().replace(/\s+/g, ' '), best = null;
+  for (var i = 0; i < P.length; i++) {
+    var p = P[i][0];
+    if (p === t) return P[i][1];
+    if (p.length >= 18 && t.indexOf(p) === 0 && (!best || p.length > best[0].length)) best = P[i];
+  }
+  return best && best[1];
+}
+var nodes = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+while ((n = w.nextNode())) {
+  if (n.parentNode.nodeName === 'SCRIPT' || n.parentNode.closest('#langBtn,#chat,#pal') || !n.nodeValue.trim()) continue;
+  var v = ne(n.nodeValue);
+  if (v) nodes.push([n, n.nodeValue, v]);
+}
+var enTitle = document.title, langBtn = $('langBtn'), lang = 'en';
+function tr(p) { return p[lang === 'ne' ? 1 : 0]; }
+function apply(l) {
+  lang = l; var np = l === 'ne';
+  nodes.forEach(function (x) { x[0].nodeValue = np ? x[2] : x[1]; });
+  document.documentElement.lang = l;
+  document.title = np ? 'Bigyan Budha — सिभिल तथा जलस्रोत इन्जिनियरिङ' : enTitle;
+  langBtn.textContent = np ? 'English' : 'नेपाली';
+  langBtn.lang = np ? 'en' : 'ne';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  chatLang(); chart();
+}
+langBtn.addEventListener('click', function () { apply(lang === 'ne' ? 'en' : 'ne'); });
+
+/* ---------- flow-duration chart (PCAR method): exceedance % -> discharge m3/s ---------- */
+var EX=[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100];
+var SER = [
+  { id: '602', n: '602 Sabhaya Khola (adopted)', c: '#1fb5a6', w: 3.5, v: [14.86,11.60,9.88,8.34,7.08,5.82,4.73,3.72,2.96,2.50,2.12,1.81,1.61,1.43,1.32,1.19,1.09,0.99,0.88,0.46] },
+  { id: '602.5', n: '602.5 Hinwa Khola', c: '#f2703a', w: 2, v: [24.91,19.02,16.08,13.93,12.23,10.64,8.98,7.36,5.84,4.63,3.76,3.17,2.74,2.29,2.09,1.88,1.66,1.42,1.10,0.48] },
+  { id: '684', n: '684 Tamur River', c: '#8d8ff0', w: 2, v: [23.40,18.68,15.04,12.50,9.78,7.83,6.07,4.45,3.58,2.95,2.50,2.20,1.98,1.75,1.56,1.44,1.32,1.21,1.08,0.73] }
+];
+var NS = 'http://www.w3.org/2000/svg', fdc = $('fdc'), tip = $('fdcTip'), hover = null, geo;
+function el(tag, at, text) { var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); if (text != null) e.textContent = text; fdc.appendChild(e); return e; }
+function chart() {
+  var W = fdc.clientWidth, H = fdc.clientHeight; if (!W) return;
+  var L = 46, R = W - 10, T = 14, B = H - 52, X = function (e) { return L + e / 100 * (R - L); }, Y = function (q) { return B - q / 26 * (B - T); };
+  geo = { L: L, R: R, T: T, B: B, X: X, Y: Y };
+  fdc.setAttribute('viewBox', '0 0 ' + W + ' ' + H); fdc.textContent = ''; hover = null;
+  for (var q = 0; q <= 25; q += 5) { el('line', { x1: L, x2: R, y1: Y(q), y2: Y(q), 'class': q ? 'gl' : 'gl base' }); el('text', { x: L - 10, y: Y(q) + 5, 'text-anchor': 'end' }, q); }
+  for (var e = 0; e <= 100; e += 20) el('text', { x: X(e), y: B + 20, 'text-anchor': e === 100 ? 'end' : 'middle' }, e + '%');
+  el('text', { x: (L + R) / 2, y: B + 44, 'text-anchor': 'middle' }, tr(['Probability of exceedance', 'अधिकताको सम्भाव्यता']));
+  el('text', { x: L + 6, y: T + 1 }, tr(['Discharge, m³/s', 'प्रवाह, m³/s']));
+  el('path', { d: 'M' + X(40) + ' ' + Y(12.4) + 'V' + B + 'M' + L + ' ' + Y(3.72) + 'H' + X(40), 'class': 'adopt' });
+  SER.slice().reverse().forEach(function (s) { el('path', { d: s.v.map(function (v, i) { return (i ? 'L' : 'M') + X(EX[i]).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(''), 'class': 'sr', stroke: s.c, 'stroke-width': s.w }); });
+  el('circle', { cx: X(40), cy: Y(3.72), r: 6, fill: SER[0].c, 'class': 'ring' });
+  el('text', { x: X(40) + 8, y: Y(12.4) + 5, 'class': 'strong' }, '40% → 3.72 m³/s');
+  el('text', { x: X(40) + 8, y: Y(12.4) + 25 }, tr(['adopted design flow', 'लिइएको डिजाइन प्रवाह']));
+}
+function read(i) {
+  if (!geo) return;
+  fdc.querySelectorAll('.hv').forEach(function (e) { e.remove(); });
+  hover = i;
+  if (i === null) { tip.textContent = tr(['Move over the curve to read values.', 'मान हेर्न वक्रमाथि सार्नुहोस्।']); return; }
+  el('line', { x1: geo.X(EX[i]), x2: geo.X(EX[i]), y1: geo.T, y2: geo.B, 'class': 'hv cross' });
+  SER.forEach(function (s) { el('circle', { cx: geo.X(EX[i]), cy: geo.Y(s.v[i]), r: 5, fill: s.c, 'class': 'hv ring' }); });
+  tip.textContent = EX[i] + '% → ' + SER.map(function (s) { return s.id + ': ' + s.v[i].toFixed(2); }).join(', ') + ' m³/s';
+}
+fdc.addEventListener('pointermove', function (e) { var r = fdc.getBoundingClientRect(); read(Math.max(0, Math.min(EX.length - 1, Math.round((e.clientX - r.left - geo.L) / (geo.R - geo.L) * 20) - 1))); });
+fdc.addEventListener('pointerleave', function () { read(null); });
+fdc.addEventListener('blur', function () { read(null); });
+fdc.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); read(hover === null ? 7 : Math.max(0, Math.min(EX.length - 1, hover + d))); } });
+SER.forEach(function (s) { var li = document.createElement('li'), i = document.createElement('i'); i.style.background = s.c; li.append(i, s.n); $('fdcKey').appendChild(li); });
+(function () {
+  var t = $('fdcTable'), row = function (cells, tag) { var tr = t.insertRow(); cells.forEach(function (c) { var x = document.createElement(tag); x.textContent = c; tr.appendChild(x); }); };
+  row(['Exceedance %'].concat(SER.map(function (s) { return s.n; })), 'th');
+  EX.forEach(function (e, i) { row([e].concat(SER.map(function (s) { return s.v[i].toFixed(2); })), 'td'); });
+})();
+new ResizeObserver(chart).observe(fdc);
+
+/* ---------- AI chat ---------- */
+var WORKER_URL = 'https://portfolio-chat.bigyanbudha3.workers.dev';
+var ASK = [[['Projects', 'परियोजनाहरू'], ['What projects has Bigyan worked on?', 'Bigyan ले कुन कुन परियोजनामा काम गरेका छन्?']], [['Skills', 'सीपहरू'], ['What skills does Bigyan have?', 'Bigyan का सीपहरू के के हुन्?']], [['Internship', 'इन्टर्नसिप'], ['Is Bigyan open to internships?', 'Bigyan इन्टर्नसिपका लागि खुला छन्?']]];
+var box = $('chat'), log = $('chatLog'), form = $('chatForm'), input = $('chatInput'), fab = $('chatFab'), asks = $('asks'), hist = [], busy = false;
+function chatLang() {
+  $('chatTitle').textContent = tr(["Ask Bigyan's AI", 'Bigyan को AI लाई सोध्नुहोस्']);
+  input.placeholder = tr(['Ask about my projects or skills', 'परियोजना वा सीपबारे सोध्नुहोस्']);
+  form.querySelector('button').textContent = tr(['Send', 'पठाउनुहोस्']);
+  [].forEach.call(asks.children, function (b, i) { b.textContent = tr(ASK[i][0]); });
+}
+function add(t, c) { var d = document.createElement('p'); d.className = c; d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function toggle(open) {
+  box.hidden = !open; fab.setAttribute('aria-expanded', open);
+  if (open) { if (!log.children.length) add(tr(["Hi! I'm Bigyan's AI assistant. Ask me about his projects, skills or how to contact him.", 'नमस्ते! म Bigyan को AI सहायक हुँ। परियोजना, सीप वा सम्पर्कबारे सोध्नुहोस्।']), 'bot'); input.focus(); } else fab.focus();
+}
+ASK.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', function () { ask(tr(x[1])); }); asks.appendChild(b); });
+fab.addEventListener('click', function () { toggle(box.hidden); });
+$('chatClose').addEventListener('click', function () { toggle(false); });
+form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t || busy) return; input.value = ''; ask(t); });
+async function ask(t) {
+  if (busy) return;
+  add(t, 'me'); hist.push({ role: 'user', content: t }); busy = true; var out = add('…', 'bot');
+  try {
+    var r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }) });
+    var d = await r.json(); out.textContent = d.reply || 'Sorry, something went wrong. Please try again.';
+    if (d.reply) hist.push({ role: 'assistant', content: d.reply }); else hist.pop();
+  } catch (x) { out.textContent = tr(['Connection problem. Please use the Email or WhatsApp contact links on this page.', 'जडानमा समस्या भयो। कृपया यस पृष्ठको इमेल वा व्हाट्सएप प्रयोग गर्नुहोस्।']); hist.pop(); }
+  busy = false; log.scrollTop = log.scrollHeight;
+}
+
+/* ---------- quick commands: Ctrl+K ---------- */
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Scheme', '#scheme'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
+var pal = $('pal'), palIn = $('palInput'), palList = $('palList'), cur = CMD, sel = 0;
+function show() {
+  palList.textContent = '';
+  cur.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = x[0]; if (i === sel) b.className = 'on'; b.addEventListener('click', function () { run(x); }); li.appendChild(b); palList.appendChild(li); });
+}
+function run(x) {
+  pal.close(); var u = x[1];
+  if (u === 'chat') toggle(true); else if (u[0] === '#') document.querySelector(u).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else window.open(u, '_blank', 'noopener');
+}
+function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); }
+$('palBtn').addEventListener('click', openPal);
+palIn.addEventListener('input', function () { var q = palIn.value.toLowerCase(); cur = CMD.filter(function (x) { return x[0].toLowerCase().indexOf(q) > -1; }); sel = 0; show(); });
+palIn.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, cur.length - 1); show(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); show(); e.preventDefault(); }
+  else if (e.key === 'Enter' && cur[sel]) { e.preventDefault(); run(cur[sel]); }
+});
+pal.addEventListener('click', function (e) { if (e.target === pal) pal.close(); });
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); }
+  else if (e.key === 'Escape') { if (!box.hidden && !pal.open) toggle(false); menu(false); }
+});
+
+var saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+apply(saved === 'ne' ? 'ne' : 'en');
+})();
