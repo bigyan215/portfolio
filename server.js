@@ -22,8 +22,13 @@ app.use(cors(corsOptions));
 // Handle preflight requests
 app.options('*', cors(corsOptions));
 
-// Serve static frontend files from repo root
-app.use(express.static(path.join(__dirname, '/')));
+// Serve only the public site files. Never serve the repo root: it holds
+// contact submissions (data/), server code and config.
+['css', 'js', 'images', 'fonts'].forEach(dir => {
+  app.use('/' + dir, express.static(path.join(__dirname, dir)));
+});
+app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/CV%20-%20Bigyan%20Budha.pdf', (req, res) => res.sendFile(path.join(__dirname, 'CV - Bigyan Budha.pdf')));
 
 const submissionsFile = path.join(__dirname, 'data', 'submissions.json');
 
