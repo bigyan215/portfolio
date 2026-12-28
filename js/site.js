@@ -22,18 +22,21 @@ links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 // Past the first screen the bar turns solid.
 new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(document.querySelector('.intro .btns'));
 
-/* ---------- contact form: sent through formsubmit.co, with WhatsApp and email buttons if that fails ---------- */
+/* ---------- contact form: sent through web3forms.com (the access key is public by design), with WhatsApp and email buttons if that fails ---------- */
 $('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   var form = this, button = $('contactSubmit'), status = $('contactStatus'), data = new FormData(form), word = button.firstChild, label = word.nodeValue;
   if (data.get('_honey')) return;
   // The form service sometimes never answers, so stop waiting after 12 seconds.
   var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 12000);
-  data.append('_subject', 'New portfolio message from ' + data.get('name'));
+  data.delete('_honey');
+  data.append('access_key', '37047a74-2b2f-463e-b204-fa181c8c36e2');
+  data.append('subject', 'New portfolio message from ' + data.get('name'));
+  data.append('from_name', 'Portfolio contact form');
   button.disabled = true; word.nodeValue = tr(['Sending...', 'पठाउँदै...']);
   status.className = 'note'; status.textContent = tr(['Sending your message...', 'तपाईंको सन्देश पठाउँदै...']);
   try {
-    var r = await fetch('https://formsubmit.co/ajax/bigyanbudha3@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: stop.signal });
+    var r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: stop.signal });
     var res = await r.json();
     if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'Message could not be sent.');
     status.textContent = tr(['Thank you! Your message has been sent successfully.', 'धन्यवाद! तपाईंको सन्देश पठाइयो।']);
