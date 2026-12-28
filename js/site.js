@@ -375,7 +375,7 @@ var P = [
 ["91.06 km²","९१.०६ km²"],["1303.09 m","१३०३.०९ m"],["1132.01 m","११३२.०१ m"],["4.48 MW","४.४८ MW"],["6.5 MW","६.५ MW"],
 ["Flow-duration curve (PCAR method)","प्रवाह अवधि वक्र (PCAR विधि)"],
 ["Adopted flow follows station","लिइएको प्रवाह स्टेसन 602 (सभाया खोला) अनुसार हो। डेटा मेरो माथिल्लो तावा खोला पूर्व-सम्भाव्यता विश्लेषणबाट; ०% अधिकता चित्रमा राखिएको छैन।"],
-["Move over the curve to read values.","मान हेर्न वक्रमाथि सार्नुहोस्।"],
+["Touch or move over the curve to read values.","मान हेर्न वक्रमा छुनुहोस् वा माउस सार्नुहोस्।"],["Copy link","लिङ्क कपी गर्नुहोस्"],["Print","प्रिन्ट गर्नुहोस्"],
 ["Show the numbers","अङ्कहरू हेर्नुहोस्"],
 ["My CV.","मेरो CV।"],
 ["Preview my current Civil","मेरो हालको सिभिल इन्जिनियरिङ इन्टर्नसिप CV हेर्नुहोस्, वा PDF डाउनलोड गर्नुहोस्।"],
@@ -383,7 +383,7 @@ var P = [
 ["Your message will be sent directly","तपाईंको सन्देश यही फारमबाट सिधै पठाइनेछ।"],
 ["Bhaktapur, Nepal","भक्तपुर, नेपाल"],
 ["Quick commands","छिटो आदेश"],
-["About","परिचय"],["Projects","परियोजनाहरू"],["Contact","सम्पर्क"],["Development","विकास"],["Currently developing","हाल विकास गर्दै"],["Open to","अवसरका लागि खुला"],["Engineering focus","इन्जिनियरिङ केन्द्रित"],["View my work","मेरा काम हेर्नुहोस्"],["Technical, practical, and detail-focused.","प्राविधिक, व्यावहारिक र विवरणमा केन्द्रित."],
+["About","परिचय"],["Projects","परियोजनाहरू"],["Contact","सम्पर्क"],["Development","विकास"],["Currently developing","हाल विकास गर्दै"],["Open to","अवसरका लागि खुला"],["Engineering focus","इन्जिनियरिङ केन्द्रित"],["View my work","मेरा काम हेर्नुहोस्"],["Technical, practical, and detail-focused.","प्राविधिक, व्यावहारिक र विवरणमा केन्द्रित।"],
 ["Civil engineering student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"],
 ["I'm Bigyan Budha. I work on hydrology","म बिज्ञान हुँ। म जलविज्ञान, जलविद्युत तथा हेडवर्क्स डिजाईन, परिमाण अनुमान र GIS मा काम गर्छु।"],
 ["See my work","मेरा काम हेर्नुहोस्"],["Get in touch","सम्पर्क गर्नुहोस्"],
@@ -414,7 +414,7 @@ var P = [
 ["Let's talk.","कुराकानी गरौं।"],["Message me about an internship","इन्टर्नसिप, परियोजना वा प्रश्नबारे मलाई सन्देश पठाउनुहोस्।"],
 ["Email","इमेल"],["Call","फोन"],["Your name","तपाईंको नाम"],["Your email","तपाईंको इमेल"],["Message","सन्देश"],["Send message","सन्देश पठाउनुहोस्"],["This opens your email app","यसले तपाईंको इमेल एपमा सन्देश तयार अवस्थामा खोल्छ।"],
 ["Hi!! 👋","नमस्ते!! 👋"],["Skills","सीपहरू"],["LinkedIn","लिङ्क्डइन"],["GitHub","गिटहब"],["My skills and tools","मेरा सीप र उपकरणहरू"],["Location","स्थान"],["Nepal","नेपाल"],["Message me on WhatsApp","व्हाट्सएपमा सन्देश पठाउनुहोस्"],["Catchment & rainfall analysis","जलाधार र वर्षा विश्लेषण"],["Nepal estimation standards","नेपालको अनुमान मापदण्ड"],
-["Civil Engineering Student · Nepal","सिभिल तथा जलस्रोत इन्जिनियरिङ · नेपाल"]
+["Civil Engineering Student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"]
 ];
 // An exact match wins, then the longest entry (18+ characters) the text starts with.
 function ne(text) {
@@ -438,7 +438,7 @@ function apply(l) {
   lang = l; var np = l === 'ne';
   nodes.forEach(function (x) { x[0].nodeValue = np ? x[2] : x[1]; });
   document.documentElement.lang = l;
-  document.title = np ? document.documentElement.dataset.neTitle || 'Bigyan Budha — सिभिल तथा जलस्रोत इन्जिनियरिङ' : enTitle;
+  document.title = np ? document.documentElement.dataset.neTitle || 'Bigyan Budha | सिभिल इन्जिनियरिङ विद्यार्थी' : enTitle;
   langBtn.textContent = np ? 'English' : 'नेपाली';
   langBtn.lang = np ? 'en' : 'ne';
   try { localStorage.setItem('lang', l); } catch (e) {}
@@ -450,9 +450,9 @@ langBtn.addEventListener('click', function () { apply(lang === 'ne' ? 'en' : 'ne
 /* ---------- flow-duration chart (PCAR method): exceedance % -> discharge m3/s ---------- */
 var EX=[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100];
 var SER = [
-  { id: '602', n: '602 Sabhaya Khola (adopted)', c: '#1fb5a6', w: 3.5, v: [14.86,11.60,9.88,8.34,7.08,5.82,4.73,3.72,2.96,2.50,2.12,1.81,1.61,1.43,1.32,1.19,1.09,0.99,0.88,0.46] },
-  { id: '602.5', n: '602.5 Hinwa Khola', c: '#f2703a', w: 2, v: [24.91,19.02,16.08,13.93,12.23,10.64,8.98,7.36,5.84,4.63,3.76,3.17,2.74,2.29,2.09,1.88,1.66,1.42,1.10,0.48] },
-  { id: '684', n: '684 Tamur River', c: '#8d8ff0', w: 2, v: [23.40,18.68,15.04,12.50,9.78,7.83,6.07,4.45,3.58,2.95,2.50,2.20,1.98,1.75,1.56,1.44,1.32,1.21,1.08,0.73] }
+  { id: '602', n: '602 Sabhaya Khola (adopted)', ne: '602 सभाया खोला (लिइएको)', c: '#1fb5a6', w: 3.5, v: [14.86,11.60,9.88,8.34,7.08,5.82,4.73,3.72,2.96,2.50,2.12,1.81,1.61,1.43,1.32,1.19,1.09,0.99,0.88,0.46] },
+  { id: '602.5', n: '602.5 Hinwa Khola', ne: '602.5 हिन्वा खोला', c: '#f2703a', w: 2, v: [24.91,19.02,16.08,13.93,12.23,10.64,8.98,7.36,5.84,4.63,3.76,3.17,2.74,2.29,2.09,1.88,1.66,1.42,1.10,0.48] },
+  { id: '684', n: '684 Tamur River', ne: '684 तमोर नदी', c: '#8d8ff0', w: 2, v: [23.40,18.68,15.04,12.50,9.78,7.83,6.07,4.45,3.58,2.95,2.50,2.20,1.98,1.75,1.56,1.44,1.32,1.21,1.08,0.73] }
 ];
 var NS = 'http://www.w3.org/2000/svg', fdc = $('fdc'), tip = $('fdcTip'), hover = null, geo;
 function el(tag, at, text) { var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); if (text != null) e.textContent = text; fdc.appendChild(e); return e; }
@@ -476,7 +476,7 @@ function read(i) {
   if (!geo) return;
   fdc.querySelectorAll('.hv').forEach(function (e) { e.remove(); });
   hover = i;
-  if (i === null) { tip.textContent = tr(['Move over the curve to read values.', 'मान हेर्न वक्रमाथि सार्नुहोस्।']); return; }
+  if (i === null) { tip.textContent = tr(['Touch or move over the curve to read values.', 'मान हेर्न वक्रमा छुनुहोस् वा माउस सार्नुहोस्।']); return; }
   el('line', { x1: geo.X(EX[i]), x2: geo.X(EX[i]), y1: geo.T, y2: geo.B, 'class': 'hv cross' });
   SER.forEach(function (s) { el('circle', { cx: geo.X(EX[i]), cy: geo.Y(s.v[i]), r: 5, fill: s.c, 'class': 'hv ring' }); });
   tip.textContent = EX[i] + '% → ' + SER.map(function (s) { return s.id + ': ' + s.v[i].toFixed(2); }).join(', ') + ' m³/s';
@@ -486,12 +486,14 @@ fdc.addEventListener('pointermove', function (e) { var r = fdc.getBoundingClient
 fdc.addEventListener('pointerleave', function () { read(null); });
 fdc.addEventListener('blur', function () { read(null); });
 fdc.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); read(hover === null ? 7 : Math.max(0, Math.min(EX.length - 1, hover + d))); } });
-SER.forEach(function (s) { var li = document.createElement('li'), i = document.createElement('i'); i.style.background = s.c; li.append(i, s.n); $('fdcKey').appendChild(li); });
+SER.forEach(function (s) { var li = document.createElement('li'), i = document.createElement('i'); i.style.background = s.c; var w = document.createElement('span'); w.dataset.s = s.id; li.append(i, w); $('fdcKey').appendChild(li); });
 (function () {
   var t = $('fdcTable'), row = function (cells, tag) { var tr = t.insertRow(); cells.forEach(function (c) { var x = document.createElement(tag); x.textContent = c; tr.appendChild(x); }); };
-  row(['Exceedance %'].concat(SER.map(function (s) { return s.n; })), 'th');
+  row(['', '', '', ''], 'th'); [].forEach.call(t.rows[0].cells, function (c, i) { c.dataset.s = i ? SER[i - 1].id : 'x'; });
   EX.forEach(function (e, i) { row([e].concat(SER.map(function (s) { return s.v[i].toFixed(2); })), 'td'); });
 })();
+function names() { document.querySelectorAll('#fdcKey [data-s],#fdcTable [data-s]').forEach(function (e) { var s = SER.filter(function (x) { return x.id === e.dataset.s; })[0]; e.textContent = s ? tr([s.n, s.ne]) : tr(['Exceedance %', 'अधिकता %']); }); }
+names(); document.addEventListener('langchange', names);
 new ResizeObserver(chart).observe(fdc);
 }
 

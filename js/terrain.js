@@ -189,7 +189,7 @@ function step(dt) {
 }
 
 /* ---------- camera ---------- */
-var yaw = .5, spin = 0, lift = 0, M = new Float32Array(16), W = 1, H = 1, dpr = 1;
+var yaw = .5, spin = 0, lift = 0, ease = 0, M = new Float32Array(16), W = 1, H = 1, dpr = 1;
 function camera() {
   var wide = W / H > 1.05, dist = wide ? 2.95 : 3.15, pitch = .62 + lift * .5, F = 1 / Math.tan(.36), as = W / H;
   if (!wide) F *= Math.max(.62, Math.min(1, as * 1.45));
@@ -205,7 +205,7 @@ function camera() {
   }
 }
 function resize() {
-  dpr = Math.min(devicePixelRatio || 1, small ? 2 : 1.6); W = canvas.clientWidth; H = canvas.clientHeight;
+  dpr = Math.min(devicePixelRatio || 1, small ? 2 : 1.6) * Math.pow(.8, ease); W = canvas.clientWidth; H = canvas.clientHeight;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
 }
 function draw(T) {
@@ -227,10 +227,11 @@ function draw(T) {
 land.M = land.u('M'); land.T = land.u('T'); drop.M = drop.u('M'); drop.S = drop.u('S'); ring.M = ring.u('M'); ring.S = ring.u('S'); streak.M = streak.u('M'); streak.S = streak.u('S');
 
 /* ---------- loop: only runs while the hero is on screen ---------- */
-var raf = 0, last = 0, clock = 4.4, visible = true, lost = false;
+var raf = 0, pace = .016, seen = 0, last = 0, clock = 4.4, visible = true, lost = false;
 function frame(now) {
   raf = 0;
-  var dt = Math.min(.05, (now - last) / 1000 || .016); last = now; clock += dt;
+  var gap = (now - last) / 1000 || .016, dt = Math.min(.05, gap); last = now; clock += dt;
+  if (gap < .3) { pace += (gap - pace) * .05; if (++seen > 60 && pace > .042 && ease < 3) { ease++; seen = 0; pace = .016; N = Math.round(N * .6); resize(); } }   // slow device: less rain, fewer pixels
   yaw += spin + (dragging ? 0 : dt * .045 * Math.cos(clock * .12)); spin *= .93;
   lift += (Math.min(1, scrollY / (H || 1)) - lift) * .12;
   step(dt); fall(dt); draw(clock); wake();

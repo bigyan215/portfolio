@@ -216,16 +216,41 @@ function inputs(id) {
   return [].slice.call($(id + 'Form').querySelectorAll('input[type=number],select')).filter(function (e) { return !e.closest('[hidden]'); })
     .map(function (e) { var u = e.parentNode.querySelector('i'); return e.closest('label').firstChild.nodeValue.trim() + ': ' + (e.tagName === 'SELECT' ? e.selectedOptions[0].text : e.value ? e.value + (u && u.textContent ? ' ' + u.textContent : '') : '-'); }).join('\n');
 }
+function copyText(b, text, usable) {
+  if (b.dataset.busy) return; b.dataset.busy = 1;
+  var w = b.textContent, done = function (ok) { b.textContent = ok ? t('Copied', 'कपी भयो') : t('Could not copy', 'कपी भएन'); b.disabled = true; setTimeout(function () { b.textContent = w; b.disabled = !usable(); delete b.dataset.busy; }, 1500); };
+  if (!navigator.clipboard) return done(false);
+  navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+}
+// A link that opens a calculator with the same numbers. Only changed fields go in it.
+function link(id) {
+  var q = new URLSearchParams();
+  $(id + 'Form').querySelectorAll('input,select').forEach(function (e) {
+    if (e.type === 'radio') { if (e.checked && !e.defaultChecked) q.set(e.name, e.value); }
+    else if (e.tagName === 'SELECT') { var d = e.querySelector('option[selected]') || e.options[0]; if (e.value !== d.value) q.set(e.id, e.value); }
+    else if (e.value !== e.defaultValue) q.set(e.id, e.value);
+  });
+  return location.origin + location.pathname + (String(q) ? '?' + q : '') + '#' + id;
+}
+function plain() { if (location.search) history.replaceState(null, '', location.pathname + location.hash); }
+(function () {   // fill in the numbers from a shared link
+  var form = TOOLS[location.hash.slice(1)] && $(location.hash.slice(1) + 'Form'); if (!form) return;
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    [].forEach.call(form.elements, function (e) {
+      if (e.type === 'radio') { if (e.name === k && e.value === v) e.checked = true; }
+      else if (e.id !== k) return;
+      else if (e.tagName === 'SELECT') { if ([].some.call(e.options, function (o) { return o.value === v; })) e.value = v; }
+      else e.value = v;
+    });
+  });
+})();
 Object.keys(TOOLS).forEach(function (id) {
   var form = $(id + 'Form');
   form.addEventListener('input', function () { draw(id); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
-  document.querySelector('[data-reset=' + id + ']').addEventListener('click', function () { form.reset(); draw(id); });
-  document.querySelector('[data-copy=' + id + ']').addEventListener('click', function () {
-    var b = this, done = function (ok) { var w = b.textContent; b.textContent = ok ? t('Copied', 'कपी भयो') : t('Could not copy', 'कपी भएन'); b.disabled = true; setTimeout(function () { b.textContent = w; b.disabled = !last[id]; }, 1500); };
-    if (!navigator.clipboard) return done(false);
-    navigator.clipboard.writeText(inputs(id) + '\n\n' + last[id]).then(function () { done(true); }, function () { done(false); });
-  });
+  document.querySelector('[data-reset=' + id + ']').addEventListener('click', function () { form.reset(); draw(id); plain(); });
+  document.querySelector('[data-link=' + id + ']').addEventListener('click', function () { copyText(this, link(id), function () { return true; }); });
+  document.querySelector('[data-copy=' + id + ']').addEventListener('click', function () { copyText(this, inputs(id) + '\n\n' + last[id], function () { return last[id]; }); });
   draw(id);
 });
 
@@ -237,8 +262,15 @@ function open(first) {
   tabs.forEach(function (a) { var on = a.hash === '#' + id; if (on) { a.setAttribute('aria-current', 'true'); var box = a.closest('.tnav'); box.scrollLeft = a.offsetLeft - 20; if (box.scrollHeight > box.clientHeight + 4) box.scrollTop = a.offsetTop - box.clientHeight / 2; } else a.removeAttribute('aria-current'); });
   if (!first || location.hash) document.querySelector('.tlay').scrollIntoView();
 }
-addEventListener('hashchange', function () { open(false); });
+addEventListener('hashchange', function () { plain(); open(false); });
 open(true);
+document.querySelectorAll('[data-print]').forEach(function (b) { b.addEventListener('click', function () { print(); }); });
+var opened = null;
+addEventListener('beforeprint', function () {   // show the formula on paper, and where the sheet came from
+  var d = document.querySelector('.tool:not([hidden]) details'); opened = d.open ? null : d; d.open = true;
+  $('psheet').textContent = 'bigyanbudha.com.np/tools.html · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + t('For study and early checks only.', 'अध्ययन र प्रारम्भिक जाँचका लागि मात्र।');
+});
+addEventListener('afterprint', function () { if (opened) opened.open = false; });
 $('useHead').addEventListener('click', function () {
   if (!last.penstock) return;
   document.querySelector('input[name=hydroMode][value=p]').checked = true;

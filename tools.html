@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=b81185c7">
+<link rel="stylesheet" href="css/site.css?v=7d7d2f3a">
 </head>
 <body class="past">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
           <div class="result">
             <div id="hydroOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="hydroPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="hydro">Copy result</button><button class="btn line" type="button" data-reset="hydro">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="hydro">Copy result</button><button class="btn line" type="button" data-link="hydro">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="hydro">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">P = 9.81 × Q × H × η</p><p>P is power in kW, Q is flow in m³/s, H is net head in m and η is the combined efficiency of turbine, generator and transformer. Annual energy = P × 8760 hours × plant factor.</p></details>
@@ -72,7 +72,7 @@
           <div class="result">
             <div id="penstockOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="penstockPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="penstock">Copy result</button><button class="btn line" type="button" data-reset="penstock">Reset</button><button class="btn line" type="button" id="useHead">Use in Hydropower</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="penstock">Copy result</button><button class="btn line" type="button" data-link="penstock">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="penstock">Reset</button><button class="btn line" type="button" id="useHead">Use in Hydropower</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">hf = f × (L ÷ D) × V² ÷ 2g</p><p>Friction factor f comes from the Swamee-Jain equation with water at about 20 °C. Bends, valves and the entrance are added as K × V² ÷ 2g. Losses in the canal, tunnel or forebay are not included.</p></details>
@@ -85,7 +85,7 @@
           <div class="result">
             <div id="carOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="carPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="car">Copy result</button><button class="btn line" type="button" data-reset="car">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="car">Copy result</button><button class="btn line" type="button" data-link="car">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="car">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Q site = Q gauge × (A site ÷ A gauge)<sup>n</sup></p><p>Works best when the two catchments are close together and similar in rainfall, height and land cover. A common guide is to keep the area ratio between 0.5 and 1.5.</p></details>
@@ -98,7 +98,7 @@
           <div class="result">
             <div id="runoffOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="runoffPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="runoff">Copy result</button><button class="btn line" type="button" data-reset="runoff">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="runoff">Copy result</button><button class="btn line" type="button" data-link="runoff">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="runoff">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Q = 0.278 × C × i × A</p><p>This is the rational method, meant for small catchments. Time of concentration uses the Kirpich equation, 0.0195 × L<sup>0.77</sup> × S<sup>−0.385</sup> in minutes. Use a rainfall intensity for a storm that lasts about that long.</p></details>
@@ -111,7 +111,7 @@
           <div class="result">
             <div id="channelOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="channelPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="channel">Copy result</button><button class="btn line" type="button" data-reset="channel">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="channel">Copy result</button><button class="btn line" type="button" data-link="channel">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="channel">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">V = (1 ÷ n) × R<sup>2/3</sup> × S<sup>1/2</sup></p><p>Manning equation for steady, uniform flow. Set the side slope to 0 for a rectangular channel, or the bottom width to 0 for a triangular one. Add freeboard to the depth in design.</p></details>
@@ -124,7 +124,7 @@
           <div class="result">
             <div id="weirOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="weirPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-link="weir">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Q = C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. C is in metric units: about 2.2 suits a high ogee weir with a vertical upstream face at its design head, and it is lower for a low weir or a smaller head. When you look for the head, the page repeats the effective length step until it settles. The crest shape is the WES curve downstream of the crest, taking H as the design head, with x and y in metres.</p></details>
@@ -137,7 +137,7 @@
           <div class="result">
             <div id="beamOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="beamPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="beam">Copy result</button><button class="btn line" type="button" data-reset="beam">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="beam">Copy result</button><button class="btn line" type="button" data-link="beam">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="beam">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">M = wL² ÷ 8 + PL ÷ 4</p><p>Deflection = 5wL⁴ ÷ 384EI + PL³ ÷ 48EI, with the full uncracked section. Long-term creep, cracking and load factors are not included. 25000 MPa is the usual short-term value for M25 concrete.</p></details>
@@ -150,7 +150,7 @@
           <div class="result">
             <div id="concreteOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="concretePic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="concrete">Copy result</button><button class="btn line" type="button" data-reset="concrete">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="concrete">Copy result</button><button class="btn line" type="button" data-link="concrete">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="concrete">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Dry volume = wet volume × 1.54</p><p>The dry volume is shared by the mix ratio. One 50 kg cement bag is taken as 0.0347 m³. Nominal mixes are for small works; use a design mix for important structures.</p></details>
@@ -163,7 +163,7 @@
           <div class="result">
             <div id="steelOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="steelPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="steel">Copy result</button><button class="btn line" type="button" data-reset="steel">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="steel">Copy result</button><button class="btn line" type="button" data-link="steel">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="steel">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Weight per metre = d² ÷ 162</p><p>d is the bar diameter in mm and the answer is in kg/m. Add laps, hooks and wastage to the bar length yourself.</p></details>
@@ -176,7 +176,7 @@
           <div class="result">
             <div id="earthOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="earthPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="earth">Copy result</button><button class="btn line" type="button" data-reset="earth">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="earth">Copy result</button><button class="btn line" type="button" data-link="earth">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="earth">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">V = (b + z × d) × d × L</p><p>The section is taken as the same along the whole length. On uneven ground, split the length into parts and add them. Bulking is how much the soil swells after digging.</p></details>
@@ -189,7 +189,7 @@
           <div class="result">
             <div id="brickOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="brickPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="brick">Copy result</button><button class="btn line" type="button" data-reset="brick">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="brick">Copy result</button><button class="btn line" type="button" data-link="brick">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="brick">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Bricks = wall volume ÷ (0.24 × 0.12 × 0.065)</p><p>Uses a 230 × 110 × 55 mm brick with 10 mm mortar joints. Mortar is the wall volume that bricks do not fill, and its dry volume is taken as 1.33 times that. One 50 kg cement bag is taken as 0.0347 m³. Plaster is not included.</p></details>
@@ -202,7 +202,7 @@
           <div class="result">
             <div id="bearingOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="bearingPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="bearing">Copy result</button><button class="btn line" type="button" data-reset="bearing">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="bearing">Copy result</button><button class="btn line" type="button" data-link="bearing">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="bearing">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">q = c Nc sc + γ D Nq sq + 0.5 γ B Nγ sγ</p><p>General bearing capacity equation with Vesic factors, for a level footing with a central vertical load. The water table is taken as deep below the footing. Settlement is not checked, and it often controls the design. Use values from a soil test.</p></details>
@@ -215,7 +215,7 @@
           <div class="result">
             <div id="wallOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="wallPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="wall">Copy result</button><button class="btn line" type="button" data-reset="wall">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="wall">Copy result</button><button class="btn line" type="button" data-link="wall">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="wall">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">Pa = 0.5 Ka γ H² + Ka q H<br>Ka = tan²(45° − φ ÷ 2)</p><p>Rankine active pressure for dry soil without cohesion, a vertical smooth wall and level ground behind it. Water pressure and earthquake load are not included, and both can be large. Provide drainage behind the wall.</p></details>
@@ -228,11 +228,12 @@
           <div class="result">
             <div id="landOut" role="status" aria-live="polite"></div>
             <svg class="pic" id="landPic" viewBox="0 0 320 150" aria-hidden="true"></svg>
-            <div class="ract"><button class="btn line" type="button" data-copy="land">Copy result</button><button class="btn line" type="button" data-reset="land">Reset</button></div>
+            <div class="ract"><button class="btn line" type="button" data-copy="land">Copy result</button><button class="btn line" type="button" data-link="land">Copy link</button><button class="btn line" type="button" data-print>Print</button><button class="btn line" type="button" data-reset="land">Reset</button></div>
           </div>
         </div>
         <details><summary>Formula and notes</summary><p class="formula">1 ropani = 16 aana = 5476 ft²<br>1 bigha = 20 kattha = 72900 ft²</p><p>One aana is 4 paisa and one paisa is 4 daam. One kattha is 20 dhur. Ropani is used in the hills and bigha in the Terai. For legal work, use the area written in the land ownership certificate.</p></details>
       </section>
+      <p class="psheet" id="psheet"></p>
       <p class="fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
     </div>
   </div>
@@ -256,7 +257,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=1bf602dd"></script>
-<script src="js/tools.js?v=68ca73e8"></script>
+<script src="js/site.js?v=2fa5a7ea"></script>
+<script src="js/tools.js?v=a02ad781"></script>
 </body>
 </html>

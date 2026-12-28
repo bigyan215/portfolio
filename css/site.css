@@ -306,3 +306,20 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(
 @media(max-width:350px){.tool .calc{grid-template-columns:minmax(0,1fr)}}
 @media(hover:none){.kbd{display:none}}
 @media(min-width:821px){.tnav{max-height:calc(100vh - 170px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}.tnav a{min-height:38px}}
+.tall{display:none}
+@media(max-width:620px){.pan{display:none}.tall{display:block;width:100%;height:auto;margin-top:24px}.tall text{font-size:16px}.tall .pipe{stroke-width:11}.tall .flow{stroke-width:5}
+  .hi{animation:float 3.6s ease-in-out -1.2s infinite,peek 14s ease-in-out infinite}
+}
+@keyframes peek{0%,38%{opacity:1;visibility:visible}43%,95%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.hi{animation:none}}
+.psheet{display:none}
+@media print{
+  body:has(.tlay){background:#fff;color:#111}
+  body:has(.tlay) :is(header,footer,.phead,.tnav,.fab,#chat,dialog,.skip,.ract,.tlay .fnote){display:none!important}
+  .tlay{display:block;padding:0}.tcols{grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .tool *{color:#111!important}.tool .result{background:none;border:1px solid #888;clip-path:none}
+  .tool input,.tool select{border:1px solid #999}.tool .seg label:not(:has(:checked)){display:none}
+  .pic{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pic text{fill:#111;stroke:#fff}.pic .dim,.pic .pipe{stroke:#222}.pic .gnd{fill:#8fb3b5}.pic .hole{fill:#fff}
+  .psheet{display:block;margin-top:24px;padding-top:10px;border-top:1px solid #888;font-size:.9rem}
+}
+@page{margin:15mm}
