@@ -54,6 +54,9 @@ $('contactForm').addEventListener('submit', async function (e) {
       ways.appendChild(a);
     });
     status.appendChild(ways);
+    var why = document.createElement('small'); why.className = 'why';
+    why.textContent = tr(['Reason: ', 'कारण: ']) + (err.name === 'AbortError' ? 'no answer after 12 seconds' : err.message);
+    status.appendChild(why);
   } finally { clearTimeout(timer); button.disabled = false; word.nodeValue = label; }
 });
 

@@ -122,3 +122,7 @@ Deploy backend on `api.bigyanbudha.com.np` and update:
 - **SMTP errors**: Check Gmail App Password and SMTP settings
 - **Check logs**: `pm2 logs portfolio-api` or `journalctl -u your-service`
 
+
+## After changing CSS or JavaScript
+
+Change the `?v=` value on that file's link in `index.html`. Otherwise returning visitors can keep running the old saved copy.
