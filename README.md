@@ -33,8 +33,12 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. The terrain
 | `js/site.js` | Nepali text, menu, chart, form, chat and quick commands |
 | `server.js` | Optional local server. The live site does not use it. |
 
-To run it on your computer, start any static server in this folder, then open http://localhost:8000:
+To run it on your computer with Node 20 or newer, use these commands, then open http://localhost:3000:
 
 ```bash
-python3 -m http.server 8000
+npm install
+```
+
+```bash
+npm start
 ```
