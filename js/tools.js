@@ -1,8 +1,8 @@
-/* Calculators: hydropower, catchment-area ratio, broad-crested weir. Results update as you type. */
+/* Calculators: hydropower, catchment-area ratio, ogee weir. Results update as you type. */
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var G = 9.81, WEIR = Math.pow(2 / 3, 1.5) * Math.sqrt(G);   // 1.705 in metric units
+var G = 9.81;
 function np() { return document.documentElement.lang === 'ne'; }
 function t(en, ne) { return np() ? ne : en; }
 function f(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -44,23 +44,23 @@ var TOOLS = {
       warn: r < 0.5 || r > 1.5 ? t('The area ratio is outside 0.5 to 1.5, so treat this result with care.', 'क्षेत्रफल अनुपात ०.५ देखि १.५ भन्दा बाहिर छ, त्यसैले यो नतिजा सावधानीपूर्वक प्रयोग गर्नुहोस्।') : '' };
   },
   weir: function () {
-    var m = mode('weirMode'), L = get('wL'), C = get('wC', { max: 1.5 }), N = get('wN', { zero: true, whole: true }), k = 2 * (N * Number($('wKp').value) + Number($('wKa').value));
-    var flow = function (h) { return WEIR * C * (L - k * h) * Math.pow(h, 1.5); }, H, Q, steps = 0;
+    var m = mode('weirMode'), L = get('wL'), C = get('wC', { max: 3 }), N = get('wN', { zero: true, whole: true }), k = 2 * (N * Number($('wKp').value) + Number($('wKa').value));
+    var flow = function (h) { return C * (L - k * h) * Math.pow(h, 1.5); }, H, Q, steps = 0;
     var top = k ? 0.6 * L / k : Infinity;   // beyond this head the shrinking length would cut the flow
     if (m === 'q') {
       H = get('wH');
       if (H > top) throw new Error(t('The head is too large for this crest length.', 'यो क्रेस्ट लम्बाइका लागि हेड धेरै ठूलो भयो।'));
       Q = flow(H);
     } else {
-      Q = get('wQ'); 
+      Q = get('wQ');
       if (k && Q > flow(top)) throw new Error(t('This crest is too short for that flow. Make it longer.', 'यो प्रवाहका लागि क्रेस्ट छोटो भयो। लम्बाइ बढाउनुहोस्।'));
-      var lo = 0, hi = k ? top : Math.pow(Q / (WEIR * C * L), 2 / 3) * 2;
+      var lo = 0, hi = k ? top : Math.pow(Q / (C * L), 2 / 3) * 2;
       for (; steps < 200 && hi - lo > 1e-9 * hi; steps++) { H = (lo + hi) / 2; if (flow(H) < Q) lo = H; else hi = H; }
       H = (lo + hi) / 2;
     }
     var Le = L - k * H;
     return { out: m === 'q' ? [t('Flow over the weir', 'वियरमाथिको प्रवाह'), fine(Q) + ' m³/s'] : [t('Head needed', 'चाहिने हेड'), f(H, 3) + ' m'],
-      rows: [[t('Effective length', 'प्रभावकारी लम्बाइ'), f(Le, 2) + ' m'], [t('Flow per metre of crest', 'प्रति मिटर क्रेस्ट प्रवाह'), fine(Q / Le) + ' m²/s'], [t('Critical depth', 'क्रिटिकल गहिराइ'), f(Math.pow(Q * Q / (Le * Le * G), 1 / 3), 2) + ' m']] };
+      rows: [[t('Effective length', 'प्रभावकारी लम्बाइ'), f(Le, 2) + ' m'], [t('Flow per metre of crest', 'प्रति मिटर क्रेस्ट प्रवाह'), fine(Q / Le) + ' m²/s'], [t('Crest shape (WES)', 'क्रेस्टको आकार (WES)'), 'y = ' + f(0.5 / Math.pow(H, 0.85), 3) + ' x^1.85']] };
   }
 };
 var last = {};

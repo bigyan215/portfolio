@@ -114,7 +114,16 @@ var land = program(
   ' o=vec4(c,1.); }');
 var drop = program(
   'in vec3 p; in vec3 n; uniform mat4 M; uniform float S; out float k; out float f; void main(){ gl_Position=M*vec4(p,1.); f=1.-smoothstep(.78,.97,' + EDGE.replace(/X/g, 'p') + '); k=n.y; gl_PointSize=S*n.x/gl_Position.w; }',
-  'in float k; in float f; out vec4 o; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=(1.-smoothstep(.2,1.,d))*f; o=vec4(mix(vec3(.80,1.,.97),vec3(1.,.62,.36),k)*a,a); }');
+  'in float k; in float f; out vec4 o; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=(1.-smoothstep(.2,1.,d))*f; o=vec4(vec3(.80,1.,.97)*a,a); }');
+
+// Rain: each streak is a thin ribbon from the drop back along its path. Splash: a small ring that grows and fades.
+var streak = program(
+  'in vec3 p; in vec3 n; uniform mat4 M; uniform vec2 S; out float v; out float al; void main(){ vec4 a=M*vec4(p,1.), b=M*vec4(p+vec3(.13,1.,.03)*n.x,1.); float e=float(gl_VertexID/2), s=float(gl_VertexID%2)*2.-1.;' +
+  ' vec2 q=normalize((b.xy/b.w-a.xy/a.w)*S+vec2(0.,1e-5)); vec4 c=mix(a,b,e); c.xy+=vec2(-q.y,q.x)*s*n.z/S*c.w; gl_Position=c; v=e; al=n.y; }',
+  'in float v; in float al; out vec4 o; void main(){ float a=al*(1.-v)*(1.-v*.4); o=vec4(vec3(.88,.98,1.)*a,a); }');
+var ring = program(
+  'in vec3 p; in vec3 n; uniform mat4 M; uniform float S; out float k; void main(){ gl_Position=M*vec4(p,1.); k=n.x; gl_PointSize=max(2.,S*(.35+n.x)/gl_Position.w); }',
+  'in float k; out vec4 o; void main(){ vec2 c=(gl_PointCoord-.5)*vec2(2.,3.4); float d=length(c); float a=smoothstep(.45,.75,d)*(1.-smoothstep(.75,1.,d))*(1.-k)*.75; o=vec4(vec3(.86,.97,.98)*a,a); }');
 
 function vao(data, usage) {
   var v = gl.createVertexArray(), b = gl.createBuffer();
@@ -128,28 +137,54 @@ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bufferData(gl.ELEMENT_ARRAY_BUFFE
 /* ---------- water ---------- */
 var FLOW = small ? 500 : 1000, RAIN = 500, D = new Float32Array((FLOW + RAIN) * 8), drops = [], nextRain = 0;
 function start(d) { d.c = (Math.random() * C) | 0; d.t = Math.random(); }
-for (k = 0; k < FLOW + RAIN; k++) { var o = { c: -1, t: 0, air: 0, rain: k >= FLOW }; if (!o.rain) { start(o); for (i = (Math.random() * 90) | 0; i-- && down[o.c] >= 0;) o.c = down[o.c]; } drops.push(o); }
+for (k = 0; k < FLOW + RAIN; k++) { var o = { c: -1, t: 0, rain: k >= FLOW }; if (!o.rain) { start(o); for (i = (Math.random() * 90) | 0; i-- && down[o.c] >= 0;) o.c = down[o.c]; } drops.push(o); }
 var dropV = vao(D, gl.DYNAMIC_DRAW);
-function rainAt(c) {
-  var cx = c % NX, cy = (c / NX) | 0, R = NX * .05;
-  for (var q = 0; q < 110; q++) {
-    var a = Math.random() * 6.283, s = Math.sqrt(Math.random()) * R;
-    var x = Math.round(cx + Math.cos(a) * s), y = Math.round(cy + Math.sin(a) * s);
-    if (x < 0 || y < 0 || x >= NX || y >= NZ) continue;
-    var d = drops[FLOW + nextRain]; nextRain = (nextRain + 1) % RAIN;
-    d.c = y * NX + x; d.t = 0; d.air = .35 + Math.random() * .7;
+// Endless rain: a fixed set of streaks that start again at the top each time they land.
+var N = small ? 1000 : 2400, SP = small ? 300 : 700, TOP = 1.75, FALL = 2.5, SD = new Float32Array(N * 8), RD = new Float32Array(SP * 8), sky = [], rings = [], nextRing = 0, nextSky = 0;
+var raining = !still.matches;
+function fresh(d) { d.x = (Math.random() * 2 - 1) * 1.95 + .2; d.z = (Math.random() * 2 - 1) * 1.15; d.y = TOP + Math.random() * .5; d.on = true; d.v = FALL * (.85 + Math.random() * .3); d.l = .09 + Math.random() * .12; d.a = .32 + Math.random() * .45; }
+for (k = 0; k < N; k++) { o = {}; fresh(o); o.y = Math.random() * (TOP + .4); o.on = raining; sky.push(o); }
+for (k = 0; k < SP; k++) rings.push({ t: 1, c: 0 });
+var skyV = vao(SD, gl.DYNAMIC_DRAW), ringV = vao(RD, gl.DYNAMIC_DRAW);
+gl.bindVertexArray(skyV.v); gl.vertexAttribDivisor(0, 1); gl.vertexAttribDivisor(1, 1); gl.vertexAttribDivisor(2, 1);
+function under(x, z) {   // terrain cell below a point, or -1 past the faded edge
+  if (Math.abs(x) > EX * .9 || Math.abs(z) > EZ * .9) return -1;
+  return Math.round((z / EZ + 1) / 2 * (NZ - 1)) * NX + Math.round((x / EX + 1) / 2 * (NX - 1));
+}
+function land1(c) {   // a drop reaches the ground: splash, and some of it joins the streams
+  var s = rings[nextRing]; nextRing = (nextRing + 1) % SP; s.t = 0; s.c = c;
+  if (Math.random() < .12) { var d = drops[FLOW + nextRain]; nextRain = (nextRain + 1) % RAIN; d.c = c; d.t = 0; }
+}
+function rainAt(c) {   // a short heavier shower where the visitor taps
+  for (var q = 0; q < (small ? 130 : 260); q++) {
+    var d = sky[nextSky], a = Math.random() * 6.283, s = Math.sqrt(Math.random()) * .16; nextSky = (nextSky + 1) % N;
+    fresh(d); d.x = V[c * 8] + Math.cos(a) * s + .13; d.z = V[c * 8 + 2] + Math.sin(a) * s + .03; d.y = V[c * 8 + 1] + .6 + Math.random() * 1.1; d.a = .9;
+  }
+}
+function fall(dt) {
+  for (var q = 0; q < N; q++) {
+    var d = sky[q], at = q * 8;
+    if (!d.on) { if (raining) { fresh(d); d.y += Math.random() * 1.6; } else { SD[at + 4] = 0; continue; } }
+    d.y -= d.v * dt; d.x -= d.v * dt * .13; d.z -= d.v * dt * .03;
+    var c = d.y < .8 ? under(d.x, d.z) : -1;
+    if (c >= 0 && d.y <= V[c * 8 + 1]) { land1(c); d.on = false; if (raining) fresh(d); }
+    else if (d.y < -.35) { d.on = false; if (raining) fresh(d); }
+    SD[at] = d.x; SD[at + 1] = d.y; SD[at + 2] = d.z; SD[at + 3] = d.l; SD[at + 4] = d.on ? d.a : 0; SD[at + 5] = (small ? .6 : .75) * dpr;
+  }
+  for (q = 0; q < SP; q++) {
+    var r = rings[q]; at = q * 8; r.t = Math.min(1, r.t + dt * 3.2);
+    RD[at] = V[r.c * 8]; RD[at + 1] = V[r.c * 8 + 1] + .008; RD[at + 2] = V[r.c * 8 + 2]; RD[at + 3] = r.t;
   }
 }
 function step(dt) {
   for (var q = 0; q < drops.length; q++) {
     var d = drops[q], at = q * 8;
     if (d.c < 0) { D[at + 3] = 0; continue; }
-    if (d.air > 0) d.air -= dt * 1.1;
-    else { d.t += dt * (small ? 7 : 10) * (.5 + 1.6 * V[d.c * 8 + 6]); while (d.t >= 1 && d.c >= 0) { d.t -= 1; d.c = down[d.c]; } }
+    { d.t += dt * (small ? 7 : 10) * (.5 + 1.6 * V[d.c * 8 + 6]); while (d.t >= 1 && d.c >= 0) { d.t -= 1; d.c = down[d.c]; } }
     if (d.c < 0) { if (d.rain) { D[at + 3] = 0; continue; } start(d); }
-    var a = d.c * 8, e = down[d.c] < 0 ? a : down[d.c] * 8, f = d.air > 0 ? 0 : Math.min(1, d.t);
-    D[at] = V[a] + (V[e] - V[a]) * f; D[at + 1] = V[a + 1] + (V[e + 1] - V[a + 1]) * f + .006 + Math.max(0, d.air); D[at + 2] = V[a + 2] + (V[e + 2] - V[a + 2]) * f;
-    D[at + 3] = d.rain ? 1.35 : .45 + V[a + 6]; D[at + 4] = d.rain ? 1 : 0;
+    var a = d.c * 8, e = down[d.c] < 0 ? a : down[d.c] * 8, f = Math.min(1, d.t);
+    D[at] = V[a] + (V[e] - V[a]) * f; D[at + 1] = V[a + 1] + (V[e + 1] - V[a + 1]) * f + .006; D[at + 2] = V[a + 2] + (V[e + 2] - V[a + 2]) * f;
+    D[at + 3] = (d.rain ? .3 : .45) + V[a + 6];
   }
 }
 
@@ -184,8 +219,12 @@ function draw(T) {
   gl.useProgram(drop.p); gl.uniformMatrix4fv(drop.M, false, M); gl.uniform1f(drop.S, (small ? 11 : 15) * dpr);
   gl.bindVertexArray(dropV.v); gl.bindBuffer(gl.ARRAY_BUFFER, dropV.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D);
   gl.drawArrays(gl.POINTS, 0, drops.length);
+  gl.useProgram(ring.p); gl.uniformMatrix4fv(ring.M, false, M); gl.uniform1f(ring.S, (small ? 20 : 26) * dpr);
+  gl.bindVertexArray(ringV.v); gl.bindBuffer(gl.ARRAY_BUFFER, ringV.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, RD); gl.drawArrays(gl.POINTS, 0, SP);
+  gl.useProgram(streak.p); gl.uniformMatrix4fv(streak.M, false, M); gl.uniform2f(streak.S, canvas.width / 2, canvas.height / 2);
+  gl.bindVertexArray(skyV.v); gl.bindBuffer(gl.ARRAY_BUFFER, skyV.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, SD); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
 }
-land.M = land.u('M'); land.T = land.u('T'); drop.M = drop.u('M'); drop.S = drop.u('S');
+land.M = land.u('M'); land.T = land.u('T'); drop.M = drop.u('M'); drop.S = drop.u('S'); ring.M = ring.u('M'); ring.S = ring.u('S'); streak.M = streak.u('M'); streak.S = streak.u('S');
 
 /* ---------- loop: only runs while the hero is on screen ---------- */
 var raf = 0, last = 0, clock = 4.4, visible = true, lost = false;
@@ -194,13 +233,13 @@ function frame(now) {
   var dt = Math.min(.05, (now - last) / 1000 || .016); last = now; clock += dt;
   yaw += spin + (dragging ? 0 : dt * .045 * Math.cos(clock * .12)); spin *= .93;
   lift += (Math.min(1, scrollY / (H || 1)) - lift) * .12;
-  step(dt); draw(clock); wake();
+  step(dt); fall(dt); draw(clock); wake();
 }
 function wake() { if (!raf && visible && !lost && !still.matches && !document.hidden) raf = requestAnimationFrame(frame); }
 function once() { if (still.matches && !lost) draw(6.2); else wake(); }
 new IntersectionObserver(function (en) { visible = en[0].isIntersecting; last = performance.now(); wake(); }).observe(canvas);
 document.addEventListener('visibilitychange', wake);
-still.addEventListener('change', once);
+still.addEventListener('change', function () { if (btn) btn.hidden = still.matches; once(); });
 new ResizeObserver(function () { resize(); if (!lost) draw(still.matches ? 6.2 : clock); }).observe(canvas);
 canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; hero.classList.add('no-gl'); });
 
@@ -220,7 +259,7 @@ canvas.addEventListener('pointerup', function (e) {
   if (hit >= 0) rainAt(hit);
 });
 var btn = document.getElementById('rainBtn');
-if (btn) { btn.hidden = still.matches; btn.addEventListener('click', function () { for (var q = 0; q < 4; q++) rainAt(((.15 + Math.random() * .7) * NZ | 0) * NX + ((.15 + Math.random() * .7) * NX | 0)); }); }
+if (btn) { btn.hidden = still.matches; btn.dataset.rain = raining ? 'on' : 'off'; btn.addEventListener('click', function () { raining = !raining; btn.dataset.rain = raining ? 'on' : 'off'; }); }
 resize(); step(.016); draw(clock); wake();
 }
 })();

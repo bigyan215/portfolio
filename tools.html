@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hydropower and Hydrology Calculators | Bigyan Budha</title>
-<meta name="description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and broad-crested weir discharge.">
+<meta name="description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and ogee weir discharge.">
 <meta name="theme-color" content="#052529">
 <link rel="canonical" href="https://bigyanbudha.com.np/tools.html">
 <meta property="og:title" content="Hydropower and Hydrology Calculators | Bigyan Budha">
-<meta property="og:description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and broad-crested weir discharge.">
+<meta property="og:description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and ogee weir discharge.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bigyan Budha">
 <meta property="og:url" content="https://bigyanbudha.com.np/tools.html">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=77b4558b">
+<link rel="stylesheet" href="css/site.css?v=4c77bf41">
 </head>
 <body class="past">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,18 +82,18 @@
   </section>
   <section class="tool" id="weir">
     <div class="in">
-      <h2>Broad-crested weir</h2>
-      <p class="lead">Flow over a weir, or the head it needs, with the effective length corrected for piers and abutments.</p>
+      <h2>Ogee weir</h2>
+      <p class="lead">Flow over an ogee crest, or the head it needs, with the effective length corrected for piers and abutments.</p>
       <div class="tcols">
         <form class="calc" id="weirForm" novalidate>
-          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="weirMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="weirMode" value="h"><b>Head</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="wQ" value="60" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Clear crest length<span class="unit"><input type="number" id="wL" value="20" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label data-not="h">Head over the crest<span class="unit"><input type="number" id="wH" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Discharge coefficient<span class="unit"><input type="number" id="wC" value="0.9" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Number of piers<span class="unit"><input type="number" id="wN" value="0" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Pier shape<select id="wKp"><option value="0.02">Square, rounded corners (0.02)</option><option value="0.01">Round nose (0.01)</option><option value="0">Pointed nose (0)</option></select></label><label>Abutment shape<select id="wKa"><option value="0.2">Square (0.20)</option><option value="0.1">Rounded (0.10)</option><option value="0">Streamlined (0)</option></select></label>
+          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="weirMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="weirMode" value="h"><b>Head</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="wQ" value="60" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Clear crest length<span class="unit"><input type="number" id="wL" value="20" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label data-not="h">Head over the crest<span class="unit"><input type="number" id="wH" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Discharge coefficient<span class="unit"><input type="number" id="wC" value="2.2" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Number of piers<span class="unit"><input type="number" id="wN" value="0" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Pier shape<select id="wKp"><option value="0.02">Square, rounded corners (0.02)</option><option value="0.01">Round nose (0.01)</option><option value="0">Pointed nose (0)</option></select></label><label>Abutment shape<select id="wKa"><option value="0.2">Square (0.20)</option><option value="0.1">Rounded (0.10)</option><option value="0">Streamlined (0)</option></select></label>
         </form>
         <div class="result">
           <div id="weirOut" role="status" aria-live="polite"></div>
           <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
         </div>
       </div>
-      <details><summary>Formula and notes</summary><p class="formula">Q = 1.705 × C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. 1.705 is the ideal value in metric units and C lowers it for real losses. When you look for the head, the page repeats the effective length step until it settles.</p></details>
+      <details><summary>Formula and notes</summary><p class="formula">Q = C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. C is in metric units: about 2.2 suits a high ogee weir with a vertical upstream face at its design head, and it is lower for a low weir or a smaller head. When you look for the head, the page repeats the effective length step until it settles. The crest shape is the WES curve downstream of the crest, taking H as the design head, with x and y in metres.</p></details>
     </div>
   </section>
   <p class="in fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
@@ -117,7 +117,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=ab50c46c"></script>
-<script src="js/tools.js?v=0df58937"></script>
+<script src="js/site.js?v=4b8f6677"></script>
+<script src="js/tools.js?v=b74889a1"></script>
 </body>
 </html>
