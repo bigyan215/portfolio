@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-ne-title="जलविद्युत र जलविज्ञान क्याल्कुलेटर | Bigyan Budha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydropower and Hydrology Calculators | Bigyan Budha</title>
+<meta name="description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and broad-crested weir discharge.">
+<meta name="theme-color" content="#052529">
+<link rel="canonical" href="https://bigyanbudha.com.np/tools.html">
+<meta property="og:title" content="Hydropower and Hydrology Calculators | Bigyan Budha">
+<meta property="og:description" content="Free calculators for hydropower capacity and annual energy, catchment-area ratio flow transfer, and broad-crested weir discharge.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bigyan Budha">
+<meta property="og:url" content="https://bigyanbudha.com.np/tools.html">
+<meta property="og:image" content="https://bigyanbudha.com.np/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=77b4558b">
+</head>
+<body class="past">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="bar">
+  <nav class="in" aria-label="Main">
+    <a class="brand" href="./">Bigyan Budha</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#skills">Skills</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="./#background">Education</a></li>
+      <li><a href="tools.html" aria-current="page">Tools</a></li>
+      <li><a href="./#resume">Resume</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="in phead one">
+    <div>
+      <h1>Engineering calculators</h1>
+      <p class="lead">Three quick checks from the kind of work I do. Change any number and the answer updates straight away.</p>
+      <p class="jump"><a href="#hydro">Hydropower</a><a href="#car">Catchment flow</a><a href="#weir">Weir</a></p>
+    </div>
+  </section>
+  <section class="tool" id="hydro">
+    <div class="in">
+      <h2>Hydropower</h2>
+      <p class="lead">How much power a flow and head can give, and the energy it makes in a year.</p>
+      <div class="tcols">
+        <form class="calc" id="hydroForm" novalidate>
+          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="hydroMode" value="p" checked><b>Power</b></label><label><input type="radio" name="hydroMode" value="q"><b>Flow</b></label><label><input type="radio" name="hydroMode" value="h"><b>Net head</b></label></fieldset><label data-not="p">Target power<span class="unit"><input type="number" id="hP" value="2" min="0" step="any" inputmode="decimal"><i>MW</i></span></label><label data-not="q">Flow<span class="unit"><input type="number" id="hQ" value="2" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label data-not="h">Net head<span class="unit"><input type="number" id="hH" value="100" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Overall efficiency<span class="unit"><input type="number" id="hE" value="85" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Plant factor<span class="unit"><input type="number" id="hF" value="60" min="0" step="any" inputmode="decimal"><i>%</i></span></label><label>Tariff (optional)<span class="unit"><input type="number" id="hT" value="" min="0" step="any" inputmode="decimal"><i>NPR/kWh</i></span></label>
+        </form>
+        <div class="result">
+          <div id="hydroOut" role="status" aria-live="polite"></div>
+          <div class="ract"><button class="btn line" type="button" data-copy="hydro">Copy result</button><button class="btn line" type="button" data-reset="hydro">Reset</button></div>
+        </div>
+      </div>
+      <details><summary>Formula and notes</summary><p class="formula">P = 9.81 × Q × H × η</p><p>P is power in kW, Q is flow in m³/s, H is net head in m and η is the combined efficiency of turbine, generator and transformer. Annual energy = P × 8760 hours × plant factor.</p></details>
+    </div>
+  </section>
+  <section class="tool" id="car">
+    <div class="in">
+      <h2>Catchment-area ratio</h2>
+      <p class="lead">Estimate flow at a site with no gauge from a gauged river nearby.</p>
+      <div class="tcols">
+        <form class="calc" id="carForm" novalidate>
+          <label>Flow at the gauged station<span class="unit"><input type="number" id="cQ" value="5" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Catchment of the gauged station<span class="unit"><input type="number" id="cG" value="120" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Catchment of your site<span class="unit"><input type="number" id="cU" value="90" min="0" step="any" inputmode="decimal"><i>km²</i></span></label><label>Exponent n<span class="unit"><input type="number" id="cN" value="1" min="0" step="any" inputmode="decimal"><i></i></span></label>
+        </form>
+        <div class="result">
+          <div id="carOut" role="status" aria-live="polite"></div>
+          <div class="ract"><button class="btn line" type="button" data-copy="car">Copy result</button><button class="btn line" type="button" data-reset="car">Reset</button></div>
+        </div>
+      </div>
+      <details><summary>Formula and notes</summary><p class="formula">Q site = Q gauge × (A site ÷ A gauge)<sup>n</sup></p><p>Works best when the two catchments are close together and similar in rainfall, height and land cover. A common guide is to keep the area ratio between 0.5 and 1.5.</p></details>
+    </div>
+  </section>
+  <section class="tool" id="weir">
+    <div class="in">
+      <h2>Broad-crested weir</h2>
+      <p class="lead">Flow over a weir, or the head it needs, with the effective length corrected for piers and abutments.</p>
+      <div class="tcols">
+        <form class="calc" id="weirForm" novalidate>
+          <fieldset class="seg"><legend>Find</legend><label><input type="radio" name="weirMode" value="q" checked><b>Flow</b></label><label><input type="radio" name="weirMode" value="h"><b>Head</b></label></fieldset><label data-not="q">Design flow<span class="unit"><input type="number" id="wQ" value="60" min="0" step="any" inputmode="decimal"><i>m³/s</i></span></label><label>Clear crest length<span class="unit"><input type="number" id="wL" value="20" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label data-not="h">Head over the crest<span class="unit"><input type="number" id="wH" value="1.5" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Discharge coefficient<span class="unit"><input type="number" id="wC" value="0.9" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Number of piers<span class="unit"><input type="number" id="wN" value="0" min="0" step="any" inputmode="decimal"><i></i></span></label><label>Pier shape<select id="wKp"><option value="0.02">Square, rounded corners (0.02)</option><option value="0.01">Round nose (0.01)</option><option value="0">Pointed nose (0)</option></select></label><label>Abutment shape<select id="wKa"><option value="0.2">Square (0.20)</option><option value="0.1">Rounded (0.10)</option><option value="0">Streamlined (0)</option></select></label>
+        </form>
+        <div class="result">
+          <div id="weirOut" role="status" aria-live="polite"></div>
+          <div class="ract"><button class="btn line" type="button" data-copy="weir">Copy result</button><button class="btn line" type="button" data-reset="weir">Reset</button></div>
+        </div>
+      </div>
+      <details><summary>Formula and notes</summary><p class="formula">Q = 1.705 × C × Le × H<sup>1.5</sup><br>Le = L − 2 × (N × Kp + Ka) × H</p><p>H is the total head over the crest, including approach velocity. L is the clear length without pier widths. 1.705 is the ideal value in metric units and C lowers it for real losses. When you look for the head, the page repeats the effective length step until it settles.</p></details>
+    </div>
+  </section>
+  <p class="in fnote">For study and early checks only. Confirm final designs with full calculations and the relevant standards.</p>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="year">2026</span> Bigyan Budha</span>
+    <button id="palBtn" type="button">Quick commands (Ctrl K)</button>
+    <span>Civil Engineering Student · Nepal</span>
+  </div>
+</footer>
+
+<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><span class="hi" aria-hidden="true">Hi!! 👋</span><img src="images/chatbot.webp" alt="Chat with Bigyan's AI assistant" width="68" height="68"></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="asks" id="asks"></div>
+  <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
+
+<script src="js/site.js?v=ab50c46c"></script>
+<script src="js/tools.js?v=0df58937"></script>
+</body>
+</html>

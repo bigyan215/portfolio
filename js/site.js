@@ -10,7 +10,7 @@ var bar = $('bar'), menuBtn = $('menuBtn');
 function menu(open) { bar.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); }
 menuBtn.addEventListener('click', function () { menu(!bar.classList.contains('open')); });
 $('links').addEventListener('click', function () { menu(false); });
-var links = [].slice.call($('links').querySelectorAll('a'));
+var links = [].slice.call($('links').querySelectorAll('a[href^="#"]'));
 var spy = new IntersectionObserver(function (es) {
   es.forEach(function (e) {
     var a = links.filter(function (l) { return l.hash === '#' + e.target.id; })[0];
@@ -19,11 +19,12 @@ var spy = new IntersectionObserver(function (es) {
 }, { rootMargin: '-45% 0px -54% 0px' });
 links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 
-// Past the first screen the bar turns solid.
-new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(document.querySelector('.intro .btns'));
+// Past the first screen the bar turns solid. The project and tools pages are always solid.
+var heroEnd = document.querySelector('.intro .btns');
+if (heroEnd) new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(heroEnd);
 
 /* ---------- contact form: sent through web3forms.com (the access key is public by design), with WhatsApp and email buttons if that fails ---------- */
-$('contactForm').addEventListener('submit', async function (e) {
+if ($('contactForm')) $('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   var form = this, button = $('contactSubmit'), status = $('contactStatus'), data = new FormData(form), word = button.firstChild, label = word.nodeValue;
   if (data.get('_honey')) return;
@@ -62,6 +63,77 @@ $('contactForm').addEventListener('submit', async function (e) {
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Tools", "उपकरण"],
+["Final year project", "अन्तिम वर्षको परियोजना"],
+["Upper Tawa Khola hydropower study", "माथिल्लो तावा खोला जलविद्युत अध्ययन"],
+["Engineering calculators", "इन्जिनियरिङ क्याल्कुलेटर"],
+["Hydropower, catchment flow and weir", "जलविद्युत, जलाधार प्रवाह र वियर"],
+["Research", "अनुसन्धान"],
+["CV", "बायोडाटा (CV)"],
+["Read it here or download the PDF", "यहीँ हेर्नुहोस् वा PDF डाउनलोड गर्नुहोस्"],
+["A run-of-river hydropower study in Taplejung", "ताप्लेजुङमा रन-अफ-रिभर जलविद्युत अध्ययन। म पाँच जनाको टोलीको नेतृत्व गर्छु।"],
+["See the full project", "पूरा परियोजना हेर्नुहोस्"],
+["Project figures", "परियोजनाका मुख्य तथ्याङ्क"],
+["3.72 m³/s", "३.७२ m³/s"],
+["Design flow, 40% exceedance", "डिजाइन प्रवाह, ४०% अधिकता"],
+["Gross head is the intake elevation minus", "कुल हेड भनेको इन्टेकको उचाइबाट विद्युतगृहको उचाइ घटाउँदा आउने मान हो। खुद हेड अझै गणना गरिएको छैन।"],
+["How we studied it", "हामीले कसरी अध्ययन गऱ्यौँ"],
+["Catchment", "जलाधार"],
+["Delineated from a DEM in ArcGIS Pro", "ArcGIS Pro मा DEM बाट सीमाङ्कन"],
+["We measured basin length", "हामीले बेसिनको लम्बाइ, नदीको लम्बाइ, ड्रेनेज घनत्व र सङ्केन्द्रण समय निकाल्यौँ।"],
+["Flow-duration curves from 4 reference stations", "४ सन्दर्भ स्टेसनबाट प्रवाह अवधि वक्र"],
+["Stations 602, 602.5, 684 and 730.", "स्टेसन 602, 602.5, 684 र 730। PCAR र CAR विधि तुलना गरी ३.७२ m³/s लियौँ।"],
+["Hydraulics", "हाइड्रोलिक्स"],
+["Modelled in HEC-RAS", "HEC-RAS मा मोडलिङ"],
+["Net head and head losses are still", "खुद हेड र हेड क्षति निकाल्न बाँकी छ।"],
+["Layout", "लेआउट"],
+["Drawn in AutoCAD", "AutoCAD मा तयार"],
+["A layout of the 4.48 MW scheme.", "४.४८ MW योजनाको लेआउट।"],
+["A generic run-of-river layout labelled with figures from our study", "हाम्रो अध्ययनका तथ्याङ्क राखिएको सामान्य रन-अफ-रिभर लेआउट। सांकेतिक चित्र, नापअनुसार होइन।"],
+["Try the numbers yourself.", "आफैँ हिसाब गरी हेर्नुहोस्।"],
+["Open the calculators", "क्याल्कुलेटर खोल्नुहोस्"],
+["Ask about this project", "यस परियोजनाबारे सोध्नुहोस्"],
+["Three quick checks from the kind of work I do", "म गर्ने कामसँग सम्बन्धित तीन छिटो हिसाब। कुनै पनि मान बदल्नुहोस्, नतिजा तुरुन्तै आउँछ।"],
+["Catchment flow", "जलाधार प्रवाह"],
+["Weir", "वियर"],
+["How much power a flow and head can give", "प्रवाह र हेडबाट कति बिजुली निस्कन्छ र वर्षमा कति ऊर्जा बन्छ।"],
+["Find", "के निकाल्ने"],
+["Power", "विद्युत क्षमता"],
+["Flow", "प्रवाह"],
+["Net head", "खुद हेड"],
+["Head", "हेड"],
+["Target power", "लक्षित क्षमता"],
+["Overall efficiency", "समग्र दक्षता"],
+["Plant factor", "प्लान्ट फ्याक्टर"],
+["Tariff (optional)", "बिजुलीको दर (ऐच्छिक)"],
+["Copy result", "नतिजा कपी गर्नुहोस्"],
+["Reset", "सुरुको मान"],
+["Formula and notes", "सूत्र र टिप्पणी"],
+["P is power in kW, Q is flow", "P क्षमता (kW), Q प्रवाह (m³/s), H खुद हेड (m) र η टर्बाइन, जेनेरेटर र ट्रान्सफर्मरको संयुक्त दक्षता हो। वार्षिक ऊर्जा = P × ८७६० घण्टा × प्लान्ट फ्याक्टर।"],
+["Catchment-area ratio", "जलाधार क्षेत्रफल अनुपात"],
+["Estimate flow at a site with no gauge", "नजिकको मापन गरिएको नदीबाट मापन नभएको स्थानको प्रवाह अनुमान गर्नुहोस्।"],
+["Flow at the gauged station", "मापन स्टेसनको प्रवाह"],
+["Catchment of the gauged station", "मापन स्टेसनको जलाधार"],
+["Catchment of your site", "तपाईंको स्थानको जलाधार"],
+["Exponent n", "घाताङ्क n"],
+["Works best when the two catchments", "दुवै जलाधार नजिक भएमा र वर्षा, उचाइ र भू-आवरण मिल्दोजुल्दो भएमा राम्रो काम गर्छ। सामान्यतया क्षेत्रफल अनुपात ०.५ देखि १.५ भित्र राखिन्छ।"],
+["Broad-crested weir", "ब्रोड-क्रेस्टेड वियर"],
+["Flow over a weir, or the head it needs", "वियरमाथिको प्रवाह वा चाहिने हेड, पियर र अबटमेन्टअनुसार मिलाइएको प्रभावकारी लम्बाइसहित।"],
+["Design flow", "डिजाइन प्रवाह"],
+["Clear crest length", "क्रेस्टको खुद लम्बाइ"],
+["Head over the crest", "क्रेस्टमाथिको हेड"],
+["Discharge coefficient", "डिस्चार्ज गुणाङ्क"],
+["Number of piers", "पियर सङ्ख्या"],
+["Pier shape", "पियरको आकार"],
+["Square, rounded corners (0.02)", "चारपाटे, गोलो कुना (0.02)"],
+["Round nose (0.01)", "गोलो नोज (0.01)"],
+["Pointed nose (0)", "चुच्चो नोज (0)"],
+["Abutment shape", "अबटमेन्टको आकार"],
+["Square (0.20)", "चारपाटे (0.20)"],
+["Rounded (0.10)", "गोलाकार (0.10)"],
+["Streamlined (0)", "धारारेखित (0)"],
+["H is the total head over the crest", "H प्रवाहको वेगसहितको क्रेस्टमाथिको कुल हेड हो। L पियरको चौडाइ बाहेकको खुद लम्बाइ हो। १.७०५ मेट्रिक एकाइको आदर्श मान हो र C ले वास्तविक क्षतिअनुसार घटाउँछ। हेड निकाल्दा प्रभावकारी लम्बाइको हिसाब नमिलेसम्म दोहोऱ्याइन्छ।"],
+["For study and early checks only", "अध्ययन र प्रारम्भिक जाँचका लागि मात्र। अन्तिम डिजाइन पूर्ण गणना र सम्बन्धित मापदण्डबाट पुष्टि गर्नुहोस्।"],
 ["Education, research and field work.", "शिक्षा, अनुसन्धान र फिल्ड अनुभव।"],
 ["Education", "शिक्षा"],
 ["Khwopa Engineering College, Purbanchal University", "ख्वप इन्जिनियरिङ कलेज, पूर्वाञ्चल विश्वविद्यालय, भक्तपुर। मे २०२७ मा स्नातक सम्पन्न हुने अपेक्षा।"],
@@ -244,11 +316,12 @@ function apply(l) {
   lang = l; var np = l === 'ne';
   nodes.forEach(function (x) { x[0].nodeValue = np ? x[2] : x[1]; });
   document.documentElement.lang = l;
-  document.title = np ? 'Bigyan Budha — सिभिल तथा जलस्रोत इन्जिनियरिङ' : enTitle;
+  document.title = np ? document.documentElement.dataset.neTitle || 'Bigyan Budha — सिभिल तथा जलस्रोत इन्जिनियरिङ' : enTitle;
   langBtn.textContent = np ? 'English' : 'नेपाली';
   langBtn.lang = np ? 'en' : 'ne';
   try { localStorage.setItem('lang', l); } catch (e) {}
   chatLang(); chart();
+  document.dispatchEvent(new Event('langchange'));
 }
 langBtn.addEventListener('click', function () { apply(lang === 'ne' ? 'en' : 'ne'); });
 
@@ -262,6 +335,7 @@ var SER = [
 var NS = 'http://www.w3.org/2000/svg', fdc = $('fdc'), tip = $('fdcTip'), hover = null, geo;
 function el(tag, at, text) { var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); if (text != null) e.textContent = text; fdc.appendChild(e); return e; }
 function chart() {
+  if (!fdc) return;
   var W = fdc.clientWidth, H = fdc.clientHeight; if (!W) return;
   var L = 46, R = W - 10, T = 14, B = H - 52, X = function (e) { return L + e / 100 * (R - L); }, Y = function (q) { return B - q / 26 * (B - T); };
   geo = { L: L, R: R, T: T, B: B, X: X, Y: Y };
@@ -285,6 +359,7 @@ function read(i) {
   SER.forEach(function (s) { el('circle', { cx: geo.X(EX[i]), cy: geo.Y(s.v[i]), r: 5, fill: s.c, 'class': 'hv ring' }); });
   tip.textContent = EX[i] + '% → ' + SER.map(function (s) { return s.id + ': ' + s.v[i].toFixed(2); }).join(', ') + ' m³/s';
 }
+if (fdc) {
 fdc.addEventListener('pointermove', function (e) { var r = fdc.getBoundingClientRect(); read(Math.max(0, Math.min(EX.length - 1, Math.round((e.clientX - r.left - geo.L) / (geo.R - geo.L) * 20) - 1))); });
 fdc.addEventListener('pointerleave', function () { read(null); });
 fdc.addEventListener('blur', function () { read(null); });
@@ -296,6 +371,7 @@ SER.forEach(function (s) { var li = document.createElement('li'), i = document.c
   EX.forEach(function (e, i) { row([e].concat(SER.map(function (s) { return s.v[i].toFixed(2); })), 'td'); });
 })();
 new ResizeObserver(chart).observe(fdc);
+}
 
 /* ---------- AI chat ---------- */
 var WORKER_URL = 'https://portfolio-chat.bigyanbudha3.workers.dev';
@@ -328,7 +404,7 @@ async function ask(t) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Go to Scheme', '#scheme'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Engineering calculators', 'tools.html'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat']];
 var pal = $('pal'), palIn = $('palInput'), palList = $('palList'), cur = CMD, sel = 0;
 function show() {
   palList.textContent = '';
@@ -336,7 +412,8 @@ function show() {
 }
 function run(x) {
   pal.close(); var u = x[1];
-  if (u === 'chat') toggle(true); else if (u[0] === '#') document.querySelector(u).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else window.open(u, '_blank', 'noopener');
+  if (u === 'chat') toggle(true); else if (u[0] === '#') { var to = document.querySelector(u); if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else location.href = './' + u; }
+  else if (/^[a-z-]+\.html$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
 }
 function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); }
 $('palBtn').addEventListener('click', openPal);
