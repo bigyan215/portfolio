@@ -154,7 +154,7 @@ details{grid-column:1/-1}summary{cursor:pointer;min-height:44px;display:list-ite
 .ways a:hover b{text-decoration:underline;text-underline-offset:4px}
 #contactForm{display:flex;flex-direction:column;align-self:start}
 #contactForm label{font-weight:600;margin-bottom:6px}
-input,textarea{font:inherit;color:var(--deep);background:#fff;border:0;border-radius:0;padding:13px 14px;width:100%}
+input,textarea{color-scheme:light;font:inherit;color:var(--deep);background:#fff;border:0;border-radius:0;padding:13px 14px;width:100%}
 #contactForm input,textarea{margin-bottom:20px}
 textarea{min-height:150px;resize:vertical}
 .contact .btn{background:var(--deep);border-color:var(--deep);color:var(--ice);align-self:start}
@@ -229,3 +229,5 @@ html[lang=ne] body{line-height:1.75}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.fab,.fab::after,.hi{animation:none}.fab::after{content:none}.btn{transition:none}}
 @media(min-width:821px) and (max-width:960px){#links{gap:0 14px}#links a{white-space:nowrap;font-size:.95rem;padding-inline:0}}
 .resend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--deep);box-shadow:inset 0 0 0 99px #fff}
+.why{display:block;margin-top:12px;font-weight:400}
