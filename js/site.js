@@ -22,16 +22,18 @@ links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 // Past the first screen the bar turns solid.
 new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(document.querySelector('.intro .btns'));
 
-/* ---------- contact form: sent through formsubmit.co, with an email link if that fails ---------- */
+/* ---------- contact form: sent through formsubmit.co, with WhatsApp and email buttons if that fails ---------- */
 $('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   var form = this, button = $('contactSubmit'), status = $('contactStatus'), data = new FormData(form), word = button.firstChild, label = word.nodeValue;
   if (data.get('_honey')) return;
+  // The form service sometimes never answers, so stop waiting after 12 seconds.
+  var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 12000);
   data.append('_subject', 'New portfolio message from ' + data.get('name'));
   button.disabled = true; word.nodeValue = tr(['Sending...', 'पठाउँदै...']);
   status.className = 'note'; status.textContent = tr(['Sending your message...', 'तपाईंको सन्देश पठाउँदै...']);
   try {
-    var r = await fetch('https://formsubmit.co/ajax/bigyanbudha3@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+    var r = await fetch('https://formsubmit.co/ajax/bigyanbudha3@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: stop.signal });
     var res = await r.json();
     if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'Message could not be sent.');
     status.textContent = tr(['Thank you! Your message has been sent successfully.', 'धन्यवाद! तपाईंको सन्देश पठाइयो।']);
@@ -39,12 +41,17 @@ $('contactForm').addEventListener('submit', async function (e) {
   } catch (err) {
     console.error('Contact form error:', err);
     status.className = 'note done';
-    status.textContent = tr(['Sorry, the form could not send your message. ', 'माफ गर्नुहोस्, फारमले सन्देश पठाउन सकेन। ']);
-    var a = document.createElement('a');
-    a.href = 'mailto:bigyanbudha3@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + data.get('name')) + '&body=' + encodeURIComponent(data.get('message') + '\n\n— ' + data.get('name') + ' (' + data.get('email') + ')');
-    a.textContent = tr(['Click here to send it by email instead.', 'इमेलबाट पठाउन यहाँ क्लिक गर्नुहोस्।']);
-    status.appendChild(a);
-  } finally { button.disabled = false; word.nodeValue = label; }
+    status.textContent = tr(['The form could not confirm that your message was sent. Your text is still here. Send it another way:', 'तपाईंको सन्देश पुगेको पुष्टि हुन सकेन। तपाईंले लेखेको सन्देश यहीँ छ। अर्को तरिकाबाट पठाउनुहोस्:']);
+    var text = data.get('message') + '\n\n— ' + data.get('name') + ' (' + data.get('email') + ')', ways = document.createElement('span');
+    ways.className = 'resend';
+    [[['Send by WhatsApp', 'व्हाट्सएपबाट पठाउनुहोस्'], 'https://api.whatsapp.com/send?phone=9779765411661&text=' + encodeURIComponent(text)],
+     [['Send by email', 'इमेलबाट पठाउनुहोस्'], 'mailto:bigyanbudha3@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + data.get('name')) + '&body=' + encodeURIComponent(text)]].forEach(function (w, i) {
+      var a = document.createElement('a'); a.className = 'btn'; a.href = w[1]; a.textContent = tr(w[0]);
+      if (!i) { a.target = '_blank'; a.rel = 'noopener'; }
+      ways.appendChild(a);
+    });
+    status.appendChild(ways);
+  } finally { clearTimeout(timer); button.disabled = false; word.nodeValue = label; }
 });
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
