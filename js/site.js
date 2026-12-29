@@ -63,6 +63,17 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Beyond the drawings.", "नक्साभन्दा बाहिर।"],
+["Pause", "रोक्नुहोस्"],
+["Play", "चलाउनुहोस्"],
+["In the hills", "पहाडमा"],
+["Paddleboarding on a lake", "तालमा प्याडलबोर्डिङ"],
+["Together in the hills", "पहाडमा सँगै"],
+["Snow on the high mountains", "अग्ला हिमालमा हिउँ"],
+["In front of the mountains", "हिमालको अगाडि"],
+["A boat ride", "डुङ्गा यात्रा"],
+["In formal dress", "औपचारिक पोशाकमा"],
+["A sunny day", "घमाइलो दिन"],
 ["Project layout", "आयोजनाको लेआउट"],
 ["Site photos", "स्थलका तस्बिरहरू"],
 ["25.64 m long", "25.64 m लामो"],
@@ -642,6 +653,30 @@ if (shot) {
   $('shotPrev').addEventListener('click', function () { flip(nth - 1); }); $('shotNext').addEventListener('click', function () { flip(nth + 1); }); $('shotClose').addEventListener('click', function () { shot.close(); });
   shot.addEventListener('click', function (e) { if (e.target === shot) shot.close(); });
   shot.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') flip(nth + 1); if (e.key === 'ArrowLeft') flip(nth - 1); });
+}
+
+/* ---------- moving photos: a plain swipeable strip that also moves by itself ---------- */
+var strip = $('strip');
+if (strip) {
+  var figs = strip.children, play = $('momPlay'), going = !calm.matches, held = false, seen = false, rest = 0;
+  var move = function (d) {
+    var at = 0, best = 1e9, end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    for (var i = 0; i < figs.length; i++) { var gap = Math.abs(figs[i].offsetLeft - figs[0].offsetLeft - strip.scrollLeft); if (gap < best) { best = gap; at = i; } }
+    var to = d > 0 ? (end ? 0 : at + 1) : (at ? at - 1 : figs.length - 1);
+    strip.scrollTo({ left: figs[to].offsetLeft - figs[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  var label = function () { var ne = document.documentElement.lang === 'ne'; play.textContent = going ? (ne ? 'रोक्नुहोस्' : 'Pause') : (ne ? 'चलाउनुहोस्' : 'Play'); };
+  var wait = function () { rest = Date.now() + 8000; };
+  $('momPrev').addEventListener('click', function () { wait(); move(-1); });
+  $('momNext').addEventListener('click', function () { wait(); move(1); });
+  play.addEventListener('click', function () { going = !going; rest = 0; label(); });
+  strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+  strip.addEventListener('pointerleave', function () { held = false; });
+  ['pointerdown', 'touchmove', 'wheel', 'keydown'].forEach(function (n) { strip.addEventListener(n, wait, { passive: true }); });
+  document.addEventListener('langchange', label);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .4 }).observe(strip);
+  setInterval(function () { if (going && seen && !held && !document.hidden && Date.now() > rest && document.activeElement !== strip) move(1); }, 4000);
+  label();
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
