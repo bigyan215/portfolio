@@ -63,6 +63,60 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Project layout", "आयोजनाको लेआउट"],
+["Site photos", "स्थलका तस्बिरहरू"],
+["25.64 m long", "25.64 m लामो"],
+["Settling basin", "सेटलिङ बेसिन"],
+["38 m long", "38 m लामो"],
+["Surge pipe", "सर्ज पाइप"],
+["28 m high", "28 m अग्लो"],
+["Pipe route and tailrace", "पाइपको मार्ग र टेलरेस"],
+["Structures", "संरचनाहरू"],
+["River", "नदी"],
+["The structures and the pipe route come from our AutoCAD layout, drawn on the surveyed ground. The model is simplified and is not for design use.", "संरचना र पाइपको मार्ग हाम्रो AutoCAD लेआउटबाट लिई नापिएको जमिनमाथि देखाइएको हो। यो सरल बनाइएको मोडेल हो, डिजाइनका लागि होइन।"],
+["3D site", "3D स्थल"],
+["Flood", "बाढी"],
+["Maps", "नक्सा"],
+["Photos", "तस्बिर"],
+["What we designed.", "हामीले गरेको डिजाइन।"],
+["The headworks plan and main dimensions from our AutoCAD layout. River water enters at the right.", "हाम्रो AutoCAD लेआउटबाट हेडवर्क्सको प्लान र मुख्य नापहरू। नदीको पानी दायाँबाट आउँछ।"],
+["Headworks", "हेडवर्क्स"],
+["To the powerhouse", "विद्युतगृहसम्म"],
+["Undersluice", "अन्डरस्लुइस"],
+["2 openings, 1.5 × 2.7 m", "2 वटा ढोका, 1.5 × 2.7 m"],
+["Intake", "इन्टेक"],
+["2 openings, 1.5 × 1.5 m", "2 वटा ढोका, 1.5 × 1.5 m"],
+["Gravel trap", "ग्राभेल ट्र्याप"],
+["Approach culvert", "एप्रोच कल्भर्ट"],
+["1.8 × 1.77 m, 14 m long", "1.8 × 1.77 m, 14 m लामो"],
+["2 bays, 5.0 m wide and 38 m long", "2 खण्ड, 5.0 m चौडा र 38 m लामो"],
+["Headpond", "हेडपोन्ड"],
+["Headrace pipe", "हेडरेस पाइप"],
+["1.7 m diameter, 2768 m long", "1.7 m व्यास, 2768 m लामो"],
+["Stilling basin", "स्टिलिङ बेसिन"],
+["USBR Type III, 10.14 m long", "USBR Type III, 10.14 m लामो"],
+["2.5 m diameter, 28 m high", "2.5 m व्यास, 28 m अग्लो"],
+["1.4 m diameter, 389 m long", "1.4 m व्यास, 389 m लामो"],
+["Tailrace canal", "टेलरेस नहर"],
+["2.38 × 1.69 m, 70 m long", "2.38 × 1.69 m, 70 m लामो"],
+["Testing the 100-year flood.", "१०० वर्षे बाढीको परीक्षण।"],
+["We modelled the river in HEC-RAS at both ends of the scheme. Blue shows how deep the water gets in the Q100 flood, on a scale from 0 to 15 m. Green lines are the river cross-sections.", "आयोजनाका दुवै छेउमा नदीलाई हामीले HEC-RAS मा मोडेल गर्‍यौं। निलो रङले Q100 बाढीमा पानी कति गहिरो हुन्छ भन्ने देखाउँछ, 0 देखि 15 m सम्म। हरिया रेखा नदीका क्रस-सेक्सन हुन्।"],
+["At the intake", "इन्टेकमा"],
+["At the powerhouse", "विद्युतगृहमा"],
+["On site.", "आयोजना स्थलमा।"],
+["Photographs from our site visits.", "हाम्रो स्थलगत भ्रमणका तस्बिरहरू।"],
+["Previous", "अघिल्लो"],
+["Next", "अर्को"],
+["Close", "बन्द गर्नुहोस्"],
+["The river between boulders and a rock wall", "नदी, ठूला ढुङ्गा र चट्टानको भित्ता"],
+["Boulder riverbed with farm terraces beside it", "ढुङ्गे नदीतल र छेउका खेतका गरा"],
+["Field vehicles in the riverbed below a suspension bridge", "झोलुङ्गे पुलमुनि नदीतलमा फिल्ड गाडीहरू"],
+["A river bend beside a suspension bridge", "झोलुङ्गे पुल नजिकैको नदीको घुम्ती"],
+["Rice terraces above the river", "नदीमाथिका धानका गरा"],
+["Newly planted rice fields and a house", "भर्खर रोपेको धानखेत र घर"],
+["A suspension bridge over a side stream", "खोल्सीमाथिको झोलुङ्गे पुल"],
+["Exposed rock along the bank", "किनारमा देखिएको चट्टान"],
+["A track down to the riverbed", "नदीतलसम्म झर्ने कच्ची बाटो"],
 ["Tamur River (684)", "तमोर नदी (684)"],
 ["Rain and river stations", "वर्षा र नदी मापन स्टेशन"],
 ["Station map", "स्टेशन नक्सा"],
@@ -91,8 +145,6 @@ var P = [
 ["Everything that drains to the powerhouse site, including the 91.06 km² intake catchment.", "विद्युतगृहसम्म बग्ने सबै क्षेत्र, 91.06 km² को इन्टेक जलाधारसहित।"],
 ["Walk the project site in 3D.", "आयोजना स्थल 3D मा हेर्नुहोस्।"],
 ["Made from the topographic survey map of our site: 36,854 surveyed points along the Tawa River. Heights are true to scale.", "हाम्रो आयोजना स्थलको टोपोग्राफिक सर्भे नक्साबाट बनाइएको: तावा नदी वरपर ३६,८५४ नापिएका बिन्दुहरू। उचाइ वास्तविक अनुपातमै छ।"],
-["Intake level", "इन्टेकको सतह"],
-["Powerhouse level", "विद्युतगृहको सतह"],
 ["Whole site", "पूरै क्षेत्र"],
 ["Intake end", "इन्टेकतिर"],
 ["Powerhouse end", "विद्युतगृहतिर"],
@@ -100,7 +152,6 @@ var P = [
 ["Walk down the river", "नदीसँगै तल जानुहोस्"],
 ["River profile", "नदीको प्रोफाइल"],
 ["Valley cross-section, looking downstream", "उपत्यकाको क्रस-सेक्सन, तलतिर हेर्दा"],
-["The two labels show where the surveyed river reaches our intake and powerhouse elevations. They are not the exact positions of the structures. The model is simplified and is not for design use.", "यी दुई चिन्हले नापिएको नदी हाम्रो इन्टेक र विद्युतगृहको उचाइमा पुग्ने ठाउँ देखाउँछन्। ती संरचनाको ठ्याक्कै स्थान होइनन्। यो सरल बनाइएको मोडेल हो, डिजाइनका लागि होइन।"],
 ["Go to About", "मेरो बारेमा"],
 ["Go to Skills", "सीपहरूमा जानुहोस्"],
 ["Go to Projects", "परियोजनामा जानुहोस्"],
@@ -583,8 +634,18 @@ function mapAlt() { if (pic) pic.alt = tr(['Catchment map: ', 'जलाधा�
 });
 document.addEventListener('langchange', mapAlt); if (lang === 'ne') mapAlt();
 
+/* ---------- pictures open larger; without this the links open the file itself ---------- */
+var shot = $('shot'), shots = [].slice.call(document.querySelectorAll('[data-pic]')), nth = 0;
+function flip(i) { nth = (i + shots.length) % shots.length; var a = shots[nth], t = a.parentNode.querySelector('figcaption').textContent; $('shotPic').src = a.href; $('shotPic').alt = t; $('shotText').textContent = t; }
+shots.forEach(function (a, i) { a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); flip(i); shot.showModal(); }); });
+if (shot) {
+  $('shotPrev').addEventListener('click', function () { flip(nth - 1); }); $('shotNext').addEventListener('click', function () { flip(nth + 1); }); $('shotClose').addEventListener('click', function () { shot.close(); });
+  shot.addEventListener('click', function (e) { if (e.target === shot) shot.close(); });
+  shot.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') flip(nth + 1); if (e.key === 'ArrowLeft') flip(nth - 1); });
+}
+
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }

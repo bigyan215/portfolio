@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=fcefee72">
+<link rel="stylesheet" href="css/site.css?v=aa286cb2">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -51,8 +51,9 @@
       <p class="lead-role"><strong>Team leader, group of 5.</strong> <span>I coordinate milestones and documentation across hydrology, hydraulics and layout design.</span></p>
       <ul class="tags"><li>ArcGIS Pro</li><li>Excel</li><li>HEC-RAS</li><li>AutoCAD</li><li>Civil 3D</li><li>Hydrology</li><li>Hydropower</li></ul>
     </div>
-    <img src="images/terrain.webp" alt="3D view of the catchment terrain with its streams and the project's water route" width="1200" height="630">
+    <img class="wide" src="images/site/bridge.webp" alt="The river valley at the project site, with a road bridge and two field vehicles" width="1600" height="901">
   </section>
+  <nav class="in jump" aria-label="On this page"><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#maps">Maps</a><a href="#photos">Photos</a></nav>
   <section class="in facts">
     <h2>Project figures</h2>
     <div class="fcols">
@@ -68,12 +69,15 @@
       <div class="stage">
         <canvas id="siteMap" tabindex="0" role="img" aria-label="3D model of the surveyed valley, falling from the intake at the right to the powerhouse at the left. Use the arrow keys to turn and tilt, plus and minus to zoom."></canvas>
         <img class="still" src="images/tawa-site.webp" alt="3D view of the surveyed valley and the Tawa River" width="1200" height="560" loading="lazy">
-        <p class="pin" id="pinIntake"><span>Intake level</span> <b>1303.09 m</b></p>
-        <p class="pin" id="pinHouse"><span>Powerhouse level</span> <b>1132.01 m</b></p>
+        <p class="pin" id="pinWeir"><span>Ogee weir</span> <b>25.64 m long</b></p>
+        <p class="pin" id="pinBasin"><span>Settling basin</span> <b>38 m long</b></p>
+        <p class="pin" id="pinSurge"><span>Surge pipe</span> <b>28 m high</b></p>
+        <p class="pin" id="pinHouse"><span>Powerhouse</span> <b>33.05 × 9.80 m</b></p>
         <i class="dot" id="siteDot"></i>
         <div class="zoom"><button type="button" id="siteIn" aria-label="Zoom in">+</button><button type="button" id="siteOut" aria-label="Zoom out">−</button></div>
       </div>
       <div class="looks"><button type="button" data-look="all">Whole site</button><button type="button" data-look="in">Intake end</button><button type="button" data-look="out">Powerhouse end</button><span>Drag to turn the model.</span></div>
+      <ul class="mkey"><li><i class="k1"></i>Pipe route and tailrace</li><li><i class="k2"></i>Structures</li><li><i class="k3"></i>River</li></ul>
       <div class="walk">
         <label for="siteWalk">Walk down the river</label>
         <input type="range" id="siteWalk" min="0" max="4320" step="10" value="630">
@@ -84,7 +88,26 @@
         <figure><figcaption>Valley cross-section, looking downstream</figcaption><svg id="siteSection" role="img" aria-label="Shape of the valley across the river at the chosen point"></svg></figure>
       </div>
     </div>
-    <p class="fnote">The two labels show where the surveyed river reaches our intake and powerhouse elevations. They are not the exact positions of the structures. The model is simplified and is not for design use.</p>
+    <p class="fnote">The structures and the pipe route come from our AutoCAD layout, drawn on the surveyed ground. The model is simplified and is not for design use.</p>
+  </section>
+  <section id="layout" class="in layout">
+    <h2>What we designed.</h2>
+    <p class="lead">The headworks plan and main dimensions from our AutoCAD layout. River water enters at the right.</p>
+    <div class="plan" tabindex="0" role="group" aria-label="Headworks plan"><svg viewBox="0 0 1152 672" role="img" aria-label="Plan of the headworks traced from our AutoCAD drawing. The numbers match the list of parts."><path class="fl" d="M358.7 239.5 256.0 368.0 0.0 436.0"/><path class="ho" d="M646.7 168.4 347.3 221.1M645.3 160.5 345.9 213.3M638.4 121.1 339.0 173.9M637.0 113.2 337.6 166.0"/><path class="cr" d="M904.8 513.2 841.6 318.1M902.5 514.0 839.3 318.8M900.2 514.7 837.0 319.6M907.8 512.2 844.7 317.1M910.9 511.2 847.7 316.1M898.7 515.2 835.5 320.1M897.2 515.7 834.0 320.5M895.6 516.2 832.5 321.0M894.9 516.4 831.7 321.3M894.1 516.7 831.0 321.5M893.4 516.9 830.2 321.8M914.7 510.0 851.5 314.9M919.2 508.5 856.1 313.4M924.6 506.8 861.4 311.7"/><path class="wa" d="M838.7 320.2 838.6 320.3M1060.4 462.8 784.5 552.2M1060.6 467.0 785.7 556.0M859.3 272.0 709.5 320.5M859.3 272.0 863.0 283.4M865.2 290.3 868.9 301.7M829.2 322.1 892.4 517.2M833.2 313.2 829.6 301.8M827.3 295.0 823.6 283.5M865.1 302.9 861.4 291.5M859.2 284.7 855.5 273.2M929.1 505.3 866.0 310.2M905.4 236.1 945.1 239.8M904.5 232.0 944.7 235.7M945.1 239.8 984.3 227.7M944.7 235.7 983.0 223.9M984.2 227.7 1027.8 180.8M983.0 223.9 1025.2 178.5M1027.8 180.8 1025.2 178.4M860.6 527.5 797.4 332.4M784.5 552.2 709.5 320.5M1060.4 462.8 1124.0 476.4M1060.6 467.0 1123.2 480.3M646.5 307.1 647.3 303.7M709.5 320.5 646.5 307.1M708.3 316.7 647.3 303.7M945.8 389.2 1063.4 351.1M947.4 394.1 1065.0 356.0M945.8 389.2 946.4 385.2M946.4 385.2 936.0 395.3M947.4 394.1 950.0 396.1M950.0 396.1 936.0 395.3M1063.4 351.1 1066.4 346.3M1066.4 346.3 1073.8 342.4M1073.8 342.4 1070.3 351.3M1065.0 356.0 1070.5 357.4M1070.5 357.4 1078.6 355.1M1078.6 355.1 1070.3 351.3M823.0 203.7 867.5 260.8M826.1 201.3 873.0 261.3M867.3 234.6 882.4 254.0M877.9 241.6 885.6 251.5M848.2 184.1 895.0 244.1M862.1 253.9 877.9 241.6M865.2 251.4 880.1 251.0M870.6 258.4 874.7 244.0M883.3 248.5 887.3 234.2M892.7 241.2 877.9 241.6M874.7 244.0 867.3 234.6M877.9 241.6 870.5 232.1M821.3 181.7 826.1 201.3M818.1 184.1 823.0 203.7M858.0 268.2 904.5 232.0M877.9 241.6 890.5 231.8M857.9 242.0 867.3 234.6M821.3 181.7 812.3 170.1M818.1 184.1 809.1 172.6M829.0 175.9 819.9 164.2M832.0 173.3 823.0 161.8M806.9 174.3 814.7 168.3M816.5 166.8 824.2 160.8M816.5 168.4 816.5 166.8M814.7 166.7 816.5 168.4M814.7 168.3 814.7 166.7M867.3 234.6 883.1 222.3M838.4 217.0 860.5 199.8M738.0 258.4 663.0 316.8M737.0 257.1 661.0 316.4M668.1 317.9 736.7 264.5M670.2 318.4 737.7 265.7M865.9 206.8 865.9 206.8M851.6 227.4 857.9 242.0M867.3 234.6 854.7 224.9M870.5 232.1 870.5 232.1M870.5 232.1 864.2 217.6M879.9 224.8 867.3 215.1M826.1 201.3 848.2 184.1M848.2 184.1 829.0 175.9M832.0 173.3 851.4 181.6M864.2 217.6 854.2 204.7M859.3 272.0 905.4 236.1M867.5 260.8 869.8 263.8M895.9 238.7 898.2 241.7M765.6 240.7 768.5 245.5M767.7 239.4 770.6 244.2M765.6 240.7 767.7 239.4M768.5 245.5 770.6 244.2M765.6 240.7 770.6 244.2M767.7 239.4 768.5 245.5M866.5 304.6 863.8 288.6M861.5 289.4 868.7 303.8M860.5 286.3 857.9 270.3M855.6 271.1 862.8 285.6M1124.0 476.4 1123.2 480.3M741.4 599.9 743.9 602.3M784.5 552.2 741.4 599.9M785.7 556.0 744.0 602.2M858.0 268.2 708.3 316.7M868.9 301.7 934.3 503.7M738.0 258.4 840.9 195.6 842.4 194.9 843.9 194.4 845.5 194.2 847.1 194.2 848.7 194.5 850.2 195.0 851.7 195.8 852.9 196.8 854.0 198.0 867.3 215.1M810.2 219.0 843.0 199.0 843.9 198.6 844.8 198.3 845.8 198.2 846.7 198.2 847.7 198.4 848.6 198.7 849.4 199.1 850.2 199.7 850.9 200.5 864.2 217.6M775.1 240.6 831.4 214.1 832.8 213.6 834.2 213.3 835.7 213.2 837.2 213.3 838.7 213.7 840.0 214.2 841.3 215.0 842.5 215.9 843.5 217.0 851.6 227.4M775.1 240.6 831.4 214.1 832.8 213.6 834.2 213.3 835.7 213.2 837.2 213.3 838.7 213.7 840.0 214.2 841.3 215.0 842.5 215.9 843.5 217.0 851.6 227.4M810.5 219.5 829.7 210.5 831.6 209.8 833.7 209.3 835.7 209.2 837.8 209.4 839.9 209.9 841.8 210.6 843.6 211.7 845.2 213.0 846.7 214.6 854.7 224.9M823.5 204.4 737.0 257.1M819.7 221.4 775.8 242.0M885.2 276.2 793.8 305.8 796.0 312.7 887.4 283.1 885.2 276.2M868.7 303.8 863.8 288.6 861.5 289.4 866.5 304.6 868.7 303.8M862.8 285.6 857.9 270.3 855.6 271.1 860.5 286.3 862.8 285.6M879.4 497.7 870.3 500.7 872.8 508.3 881.9 505.3 879.4 497.7M870.8 471.1 861.7 474.0 864.2 481.6 873.3 478.7 870.8 471.1M862.2 444.4 853.1 447.4 855.5 455.0 864.7 452.0 862.2 444.4M853.6 417.8 844.4 420.8 846.9 428.4 856.0 425.4 853.6 417.8M844.9 391.2 835.8 394.1 838.3 401.7 847.4 398.8 844.9 391.2M836.3 364.5 827.2 367.5 829.7 375.1 838.8 372.1 836.3 364.5M827.7 337.9 818.6 340.8 821.0 348.4 830.2 345.5 827.7 337.9M917.1 293.7 783.9 336.8 781.7 329.9 914.8 286.8 917.1 293.7M809.5 172.0 793.8 151.9 789.7 147.3 785.2 143.1 780.3 139.5 775.0 136.4 769.4 133.9 763.5 132.0 757.5 130.7 751.4 130.1 745.3 130.2 739.2 131.0 721.9 134.0M807.0 174.0 791.3 153.9 787.4 149.5 783.2 145.6 778.5 142.1 773.5 139.2 768.2 136.8 762.7 135.1 757.0 133.9 751.3 133.3 745.5 133.4 739.7 134.1 722.4 137.1M820.9 163.2 805.1 143.0 800.1 137.2 794.4 132.0 788.2 127.4 781.6 123.6 774.5 120.4 767.2 118.1 759.7 116.5 752.0 115.8 744.3 115.9 736.6 116.8 719.4 119.8M823.4 161.2 807.6 141.1 802.4 135.0 796.4 129.6 790.0 124.8 783.0 120.7 775.7 117.4 768.0 115.0 760.1 113.3 752.1 112.6 744.1 112.7 736.1 113.6 718.8 116.7M722.4 137.1 650.2 188.1 350.8 240.8 290.8 223.0M721.9 134.0 649.5 184.1 350.1 236.9 290.1 219.1M718.8 116.7 633.5 93.5 334.1 146.3 283.8 183.6M719.4 119.8 634.2 97.5 334.8 150.2 284.5 187.5M700.9 130.4 642.5 144.7 343.2 197.5 326.7 196.4 341.8 189.6 641.1 136.8 700.9 130.4M295.0 246.6 271.5 250.8 256.2 164.1 279.7 160.0 295.0 246.6M128.0 360.0 152.0 360.0 152.0 336.0 128.0 336.0 128.0 360.0M895.9 238.7 891.4 233.0 887.0 227.3 882.6 221.6M883.7 223.0 872.9 209.2 862.1 195.4 851.4 181.6M832.8 216.3 829.7 216.8 826.7 217.9 822.4 219.9 820.8 220.8 819.8 221.3M775.1 240.6 739.1 262.3 738.0 263.5 736.7 264.5M776.0 241.9 769.1 246.1 763.5 249.5 749.8 257.8 744.7 261.0 740.0 264.1 739.1 264.7 738.1 265.4 738.0 265.5 737.7 265.7"/><path class="pp" d="M263.8 207.4 140.0 348.0"/><g class="no"><circle cx="856.0" cy="456.0" r="17"/><text x="856.0" y="463.0">1</text></g><g class="no"><circle cx="848.0" cy="300.0" r="17"/><text x="848.0" y="307.0">2</text></g><g class="no"><circle cx="888.0" cy="224.0" r="17"/><text x="888.0" y="231.0">3</text></g><g class="no"><circle cx="832.0" cy="168.0" r="17"/><text x="832.0" y="175.0">4</text></g><g class="no"><circle cx="768.0" cy="92.0" r="17"/><text x="768.0" y="99.0">5</text></g><g class="no"><circle cx="496.0" cy="166.4" r="17"/><text x="496.0" y="173.4">6</text></g><g class="no"><circle cx="248.0" cy="176.0" r="17"/><text x="248.0" y="183.0">7</text></g><g class="no"><circle cx="128.0" cy="388.0" r="17"/><text x="128.0" y="395.0">8</text></g><g class="no"><circle cx="744.0" cy="440.0" r="17"/><text x="744.0" y="447.0">9</text></g><path class="sc" d="M30 640V650H190V640"/><text class="tx" x="110" y="632">20 m</text><path class="sc" d="M60 90V34M48 52 60 34 72 52"/><text class="tx" x="60" y="112">N</text></svg></div>
+    <div class="parts">
+      <div><h3>Headworks</h3><ol><li><b>Ogee weir</b><span>25.64 m long</span></li><li><b>Undersluice</b><span>2 openings, 1.5 × 2.7 m</span></li><li><b>Intake</b><span>2 openings, 1.5 × 1.5 m</span></li><li><b>Gravel trap</b><span>8.6 × 4.0 × 2.0 m</span></li><li><b>Approach culvert</b><span>1.8 × 1.77 m, 14 m long</span></li><li><b>Settling basin</b><span>2 bays, 5.0 m wide and 38 m long</span></li><li><b>Headpond</b><span>10 × 2.98 × 7.5 m</span></li><li><b>Headrace pipe</b><span>1.7 m diameter, 2768 m long</span></li><li><b>Stilling basin</b><span>USBR Type III, 10.14 m long</span></li></ol></div>
+      <div><h3>To the powerhouse</h3><ul><li><b>Surge pipe</b><span>2.5 m diameter, 28 m high</span></li><li><b>Penstock</b><span>1.4 m diameter, 389 m long</span></li><li><b>Powerhouse</b><span>33.05 × 9.80 m</span></li><li><b>Tailrace canal</b><span>2.38 × 1.69 m, 70 m long</span></li></ul></div>
+    </div>
+  </section>
+  <section id="flood" class="flood">
+    <div class="in">
+      <h2>Testing the 100-year flood.</h2>
+      <p class="lead">We modelled the river in HEC-RAS at both ends of the scheme. Blue shows how deep the water gets in the Q100 flood, on a scale from 0 to 15 m. Green lines are the river cross-sections.</p>
+      <div class="two">
+        <figure><a href="images/site/flood-intake.webp" data-pic aria-labelledby="c-flood-intake"><img src="images/site/flood-intake.webp" alt="HEC-RAS flood depth map at the intake" width="1323" height="918" loading="lazy"></a><figcaption id="c-flood-intake">At the intake</figcaption></figure>
+        <figure><a href="images/site/flood-powerhouse.webp" data-pic aria-labelledby="c-flood-powerhouse"><img src="images/site/flood-powerhouse.webp" alt="HEC-RAS flood depth map at the powerhouse" width="1323" height="917" loading="lazy"></a><figcaption id="c-flood-powerhouse">At the powerhouse</figcaption></figure>
+      </div>
+    </div>
   </section>
   <section class="how">
     <div class="in">
@@ -172,6 +195,21 @@
       </figure>
     </div>
   </section>
+  <section id="photos" class="in photos">
+    <h2>On site.</h2>
+    <p class="lead">Photographs from our site visits.</p>
+    <div class="shots">
+      <figure><a href="images/site/river.webp" data-pic aria-labelledby="c-river"><img src="images/site/river-s.webp" alt="" width="720" height="406" loading="lazy"></a><figcaption id="c-river">The river between boulders and a rock wall</figcaption></figure>
+      <figure><a href="images/site/valley.webp" data-pic aria-labelledby="c-valley"><img src="images/site/valley-s.webp" alt="" width="720" height="378" loading="lazy"></a><figcaption id="c-valley">Boulder riverbed with farm terraces beside it</figcaption></figure>
+      <figure><a href="images/site/riverbed.webp" data-pic aria-labelledby="c-riverbed"><img src="images/site/riverbed-s.webp" alt="" width="720" height="478" loading="lazy"></a><figcaption id="c-riverbed">Field vehicles in the riverbed below a suspension bridge</figcaption></figure>
+      <figure><a href="images/site/crossing.webp" data-pic aria-labelledby="c-crossing"><img src="images/site/crossing-s.webp" alt="" width="720" height="319" loading="lazy"></a><figcaption id="c-crossing">A river bend beside a suspension bridge</figcaption></figure>
+      <figure><a href="images/site/terraces.webp" data-pic aria-labelledby="c-terraces"><img src="images/site/terraces-s.webp" alt="" width="720" height="405" loading="lazy"></a><figcaption id="c-terraces">Rice terraces above the river</figcaption></figure>
+      <figure><a href="images/site/paddy.webp" data-pic aria-labelledby="c-paddy"><img src="images/site/paddy-s.webp" alt="" width="720" height="319" loading="lazy"></a><figcaption id="c-paddy">Newly planted rice fields and a house</figcaption></figure>
+      <figure><a href="images/site/footbridge.webp" data-pic aria-labelledby="c-footbridge"><img src="images/site/footbridge-s.webp" alt="" width="720" height="319" loading="lazy"></a><figcaption id="c-footbridge">A suspension bridge over a side stream</figcaption></figure>
+      <figure><a href="images/site/rock.webp" data-pic aria-labelledby="c-rock"><img src="images/site/rock-s.webp" alt="" width="720" height="405" loading="lazy"></a><figcaption id="c-rock">Exposed rock along the bank</figcaption></figure>
+      <figure><a href="images/site/track.webp" data-pic aria-labelledby="c-track"><img src="images/site/track-s.webp" alt="" width="720" height="405" loading="lazy"></a><figcaption id="c-track">A track down to the riverbed</figcaption></figure>
+    </div>
+  </section>
   <section class="next">
     <div class="in">
       <h2>Try the numbers yourself.</h2>
@@ -196,9 +234,11 @@
   <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
 </div>
 
+<dialog id="shot" aria-label="Picture"><img id="shotPic" src="data:," alt=""><p id="shotText"></p><div><button type="button" id="shotPrev">Previous</button><button type="button" id="shotNext">Next</button><button type="button" id="shotClose">Close</button></div></dialog>
+
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=6ad51d91"></script>
-<script src="js/site3d.js?v=cd9da633"></script>
+<script src="js/site.js?v=47cf9cc0"></script>
+<script src="js/site3d.js?v=eedea576"></script>
 </body>
 </html>

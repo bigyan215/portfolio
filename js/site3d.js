@@ -7,8 +7,10 @@ var box = document.getElementById('site3d');
 if (!box) return;
 var CELL = 6, LO = 1099, STEP = 40, INTAKE = 637, HOUSE = 3536;
 var RIVER = [[561.2,89.6,1337.8],[554.6,89.7,1336.5],[548.6,86.9,1334.4],[542.9,83.5,1332.0],[536.4,82.0,1330.2],[529.7,81.9,1328.1],[523.4,80.0,1325.8],[517.3,77.5,1324.2],[510.6,77.5,1322.4],[504.8,80.7,1320.1],[499.7,85.0,1317.7],[495.0,89.7,1315.2],[490.3,94.4,1312.7],[485.6,99.1,1309.9],[480.8,103.8,1306.6],[475.0,106.9,1304.4],[468.8,109.2,1303.0],[462.5,110.7,1301.3],[455.8,110.7,1299.0],[449.2,111.3,1297.0],[442.7,113.1,1295.4],[436.6,115.7,1293.3],[430.2,117.5,1290.6],[424.1,120.1,1287.6],[417.9,122.6,1284.4],[412.4,126.3,1281.7],[407.7,131.0,1279.5],[402.4,135.0,1276.8],[396.3,137.7,1274.0],[390.4,140.7,1270.8],[385.5,145.2,1266.6],[380.1,149.0,1262.6],[373.6,150.3,1259.0],[367.6,153.2,1255.7],[362.0,156.8,1253.6],[356.2,160.1,1252.1],[350.4,163.4,1250.4],[345.5,167.9,1248.6],[339.1,169.6,1246.7],[332.6,171.0,1245.2],[326.7,174.0,1243.9],[320.2,175.3,1242.0],[313.6,174.7,1239.4],[307.8,171.5,1236.3],[302.5,167.5,1233.3],[297.6,162.9,1230.4],[292.8,158.3,1227.5],[286.8,156.0,1224.7],[280.1,156.0,1221.9],[273.4,156.0,1218.5],[266.8,156.2,1214.7],[261.2,159.5,1211.4],[256.1,163.8,1208.9],[250.8,167.9,1206.9],[246.1,172.6,1205.1],[241.4,177.3,1202.8],[237.2,182.5,1200.6],[234.3,188.4,1198.8],[234.0,195.1,1196.7],[234.0,201.8,1193.9],[234.0,208.4,1191.2],[234.0,215.1,1188.3],[233.0,221.6,1186.0],[228.7,226.7,1184.9],[224.0,231.4,1183.6],[219.2,236.0,1180.8],[213.2,238.6,1177.0],[206.6,238.7,1173.4],[199.9,238.6,1170.0],[193.7,236.4,1167.4],[187.7,233.5,1165.5],[181.1,233.3,1163.2],[174.4,233.7,1161.0],[167.8,234.0,1159.1],[161.3,232.8,1157.4],[155.1,230.3,1156.0],[148.9,227.9,1154.6],[142.3,227.3,1152.6],[135.6,227.5,1150.6],[129.7,230.5,1149.2],[124.9,235.1,1147.9],[120.2,239.8,1146.5],[115.5,244.6,1145.2],[111.6,250.0,1143.3],[107.5,255.2,1140.8],[107.7,261.6,1138.2],[111.9,266.8,1136.0],[114.9,272.7,1134.1],[115.1,279.3,1132.6],[112.8,285.5,1131.1],[108.3,290.4,1129.4],[103.6,295.1,1127.6],[98.0,298.6,1126.0],[91.6,300.6,1124.5],[85.8,303.6,1123.3],[80.5,307.7,1122.1],[75.3,311.9,1120.8],[68.8,312.1,1119.2],[63.2,308.6,1117.2],[57.1,306.1,1115.1],[50.5,306.7,1113.2],[44.2,308.5,1111.5],[37.5,308.7,1109.5],[30.8,308.7,1107.6],[24.2,309.4,1105.8],[17.6,310.4,1103.9],[11.2,312.3,1102.4]];
+// The scheme, traced from the project's AutoCAD layout: grid column, grid row
+var SCHEME = {"pipe":[[461.44,102.56],[458.86,105.49],[449.69,107.99],[437.19,107.99],[432.19,106.32],[429.69,109.65],[424.69,112.15],[415.53,112.99],[407.19,116.32],[403.86,115.49],[393.86,123.82],[392.19,132.15],[387.19,134.65],[378.86,133.82],[368.03,137.15],[362.19,143.82],[360.53,149.65],[358.03,152.15],[341.36,144.65],[334.69,138.82],[325.53,133.82],[314.69,133.82],[306.36,131.32],[300.53,132.15],[278.03,130.49],[273.03,132.99],[259.69,132.99],[249.69,139.65],[238.86,150.49],[228.86,145.49],[223.03,146.32],[219.69,144.65],[186.36,163.82],[182.19,170.49],[180.53,174.65],[183.03,179.65],[188.03,182.15],[189.69,186.32],[186.36,193.82],[186.36,198.82],[179.69,211.32],[171.36,214.65],[164.69,211.32],[160.53,205.49],[154.69,210.49],[149.69,207.15],[138.86,212.99],[126.36,212.99],[113.86,218.82],[107.19,218.82],[103.03,217.15]],"penstock":[[103.03,217.15],[95.94,247.57],[103.78,269.9],[103.78,272.94]],"tail":[[106.26,272.2],[109.94,275.07],[115.78,279.07]],"walls":[[[470.99,101.09],[469.49,102.16],[463.25,103.26],[462.0,102.88]],[[470.93,100.73],[469.16,100.27],[462.92,101.37],[461.87,102.14]],[[462.09,103.38],[461.6,103.46],[461.28,101.66],[461.77,101.57],[462.09,103.38]],[[104.63,276.15],[106.26,276.15],[106.26,270.65],[104.63,270.65],[104.63,276.15]]],"weir":[[473.21,104.8],[474.54,108.9]],"pins":{"weir":[473.88,106.85],"basin":[466.28,101.74],"surge":[103.03,217.15],"house":[105.44,273.4]}};
 var $ = function (id) { return document.getElementById(id); };
-var canvas = $('siteMap'), walk = $('siteWalk'), read = $('siteRead'), dot = $('siteDot'), pins = [[$('pinIntake'), INTAKE], [$('pinHouse'), HOUSE]];
+var canvas = $('siteMap'), walk = $('siteWalk'), read = $('siteRead'), dot = $('siteDot');
 var still = matchMedia('(prefers-reduced-motion: reduce)'), END = (RIVER.length - 1) * STEP;
 function tr(en, ne) { return document.documentElement.lang === 'ne' ? ne : en; }
 function on(d) {   // point on the river, d metres below the upstream end
@@ -129,7 +131,19 @@ function vao(data, usage) {
   [[0, 3, 0], [1, 3, 12], [2, 1, 24]].forEach(function (s) { gl.enableVertexAttribArray(s[0]); gl.vertexAttribPointer(s[0], s[1], gl.FLOAT, false, 28, s[2]); }); return [v, b];
 }
 V = new Float32Array(V); var landV = vao(V, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW);
-var DROPS = 90, F = new Float32Array(DROPS * 7), flowV = vao(F, gl.DYNAMIC_DRAW), flow = 0;
+// Scheme lines: laid on the ground, a few pixels wide at any zoom
+function onLand(q, up) { return place(q[0], q[1], (height(q[0], q[1]) || LO) + up); }
+function drape(line) {
+  var o = [], a, b, m, u; for (var q = 1; q < line.length; q++) { a = line[q - 1]; b = line[q]; m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]))); for (u = q > 1 ? 1 : 0; u <= m; u++) o.push(onLand([a[0] + (b[0] - a[0]) * u / m, a[1] + (b[1] - a[1]) * u / m], 5)); }
+  return o;
+}
+function ribbon(lists, w) { var o = []; lists.forEach(function (l) { for (var q = 1; q < l.length; q++) { var a = l[q - 1], b = l[q]; [[a, b, w], [a, b, -w], [b, a, -w], [b, a, -w], [a, b, -w], [b, a, w]].forEach(function (v) { o.push(v[0][0], v[0][1], v[0][2], v[1][0], v[1][1], v[1][2], v[2]); }); } }); return [vao(new Float32Array(o), gl.STATIC_DRAW)[0], o.length / 7]; }
+var pipe = drape(SCHEME.pipe), way = pipe.concat(drape(SCHEME.penstock), drape(SCHEME.tail)), sp = SCHEME.pins.surge;
+var LINES = [[ribbon([way], 2.2), [1, .48, .24]], [ribbon(SCHEME.walls.concat([SCHEME.weir]).map(drape).concat([[place(sp[0], sp[1], 1298.11), place(sp[0], sp[1], 1326.11)]]), 1.8), [.94, 1, .98]]];
+var wire = program('in vec3 p; in vec3 n; in float a; uniform mat4 M; uniform vec2 S; void main(){ vec4 g=M*vec4(p,1.), h=M*vec4(n,1.); vec2 d=normalize((h.xy/h.w-g.xy/g.w)*S+1e-6); g.xy+=vec2(-d.y,d.x)*a/S*g.w; g.z-=.0008*g.w; gl_Position=g; }', 'uniform vec3 K; out vec4 o; void main(){ o=vec4(K,1.); }');
+var wM = gl.getUniformLocation(wire, 'M'), wS = gl.getUniformLocation(wire, 'S'), wK = gl.getUniformLocation(wire, 'K');
+var pins = [['pinWeir', 'weir', 9], ['pinBasin', 'basin', 2.2, 1], ['pinSurge', 'surge', 9, 1], ['pinHouse', 'house', 9]].map(function (x) { return [$(x[0]), onLand(SCHEME.pins[x[1]], 0), x[2], x[3]]; });
+var DROPS = 90, PD = 70, F = new Float32Array((DROPS + PD) * 7), flowV = vao(F, gl.DYNAMIC_DRAW), flow = 0;
 var uM = gl.getUniformLocation(land, 'M'), uZ = gl.getUniformLocation(land, 'Z'), dM = gl.getUniformLocation(drop, 'M'), dS = gl.getUniformLocation(drop, 'S');
 
 /* ---------- camera ---------- */
@@ -149,18 +163,20 @@ function look(which) {
       var u = c.far / FOC * 2 / H, mx = (x0 + x1 - W) / 2 * u, my = (y0 + y1 - H) / 2 * u / Math.sin(c.pitch); c.x += mx * Math.cos(c.yaw) - my * Math.sin(c.yaw); c.z += mx * Math.sin(c.yaw) + my * Math.cos(c.yaw);
       c.far *= Math.max((x1 - x0) / (W * .92), (y1 - y0) / (H * .78));
     }
-  } else { p = on(which === 'in' ? INTAKE : HOUSE); p = place(p[0], p[1], p[2]); c = { x: p[0], y: p[1] + .03, z: p[2], yaw: which === 'in' ? .3 : .55, pitch: .62, far: W / H > 1.1 ? 1.35 : 1.7 }; }
+  } else { p = which === 'in' ? pins[0][1] : pins[3][1]; c = { x: p[0], y: p[1] + .03, z: p[2], yaw: which === 'in' ? .3 : .55, pitch: .62, far: W / H > 1.1 ? 1.35 : 1.7 }; }
   goal = c; if (!cam || still.matches) cam = Object.assign({}, c); wake();
 }
 function resize() { dpr = Math.min(devicePixelRatio || 1, 2) * Math.pow(.75, ease); W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
-function pin(e, d) { var p = on(d), s = screen(place(p[0], p[1], p[2])), out = s[0] < 0 || s[0] > W || s[1] < 30 || s[1] > H; e.style.visibility = out ? 'hidden' : 'visible'; e.style.transform = 'translate(' + s[0].toFixed(1) + 'px,' + s[1].toFixed(1) + 'px)'; if (e !== dot) e.classList.toggle('left', s[0] > W - e.offsetWidth - 8); }
+function pin(e, at, far, left) { var s = screen(at), out = cam.far > far || s[0] < 0 || s[0] > W || s[1] < 30 || s[1] > H; e.style.visibility = out ? 'hidden' : 'visible'; e.style.transform = 'translate(' + s[0].toFixed(1) + 'px,' + s[1].toFixed(1) + 'px)'; if (e !== dot) e.classList.toggle('left', left && s[0] > e.offsetWidth + 4 || s[0] > W - e.offsetWidth - 8); }
 function draw() {
   matrix(cam); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   gl.useProgram(land); gl.uniformMatrix4fv(uM, false, M); gl.uniform1f(uZ, Math.max(1.2, cam.far * 1.1)); gl.bindVertexArray(landV[0]); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_INT, 0);
   for (var q = 0; q < DROPS; q++) { var g = on((q / DROPS * END + flow) % END), p = place(g[0], g[1], g[2] + 3); F[q * 7] = p[0]; F[q * 7 + 1] = p[1]; F[q * 7 + 2] = p[2]; }
+  for (q = 0; q < PD; q++) { var f = (q / PD * (way.length - 1) + flow * .35) % (way.length - 1), v = f | 0; f -= v; for (var u = 0; u < 3; u++) F[(DROPS + q) * 7 + u] = way[v][u] + (way[v + 1][u] - way[v][u]) * f + (u === 1 ? .003 : 0); }
+  gl.useProgram(wire); gl.uniformMatrix4fv(wM, false, M); gl.uniform2f(wS, canvas.width / 2 / dpr, canvas.height / 2 / dpr); LINES.forEach(function (l) { gl.uniform3fv(wK, l[1]); gl.bindVertexArray(l[0][0]); gl.drawArrays(gl.TRIANGLES, 0, l[0][1]); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.useProgram(drop); gl.uniformMatrix4fv(dM, false, M); gl.uniform1f(dS, 10 * dpr);
-  gl.bindVertexArray(flowV[0]); gl.bindBuffer(gl.ARRAY_BUFFER, flowV[1]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, F); gl.drawArrays(gl.POINTS, 0, DROPS);
-  pins.forEach(function (x) { pin(x[0], x[1]); }); pin(dot, +walk.value);
+  gl.bindVertexArray(flowV[0]); gl.bindBuffer(gl.ARRAY_BUFFER, flowV[1]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, F); gl.drawArrays(gl.POINTS, 0, DROPS + PD);
+  pins.forEach(function (x) { pin(x[0], x[1], x[2], x[3]); }); var here = on(+walk.value); pin(dot, place(here[0], here[1], here[2]), 9);
 }
 var raf = 0, last = 0, pace = .016, seen = 0, visible = true, lost = false;
 function frame(now) {
@@ -176,7 +192,7 @@ canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); l
 
 /* ---------- turn, tilt, zoom ---------- */
 function turn(a, b) { goal.yaw += a; goal.pitch = Math.max(.25, Math.min(1.5, goal.pitch + b)); name = ''; wake(); }
-function zoom(f) { goal.far = Math.max(.5, Math.min(9, goal.far * f)); name = ''; wake(); }
+function zoom(f) { goal.far = Math.max(.22, Math.min(8.9, goal.far * f)); name = ''; wake(); }
 var down = null;
 canvas.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', function (e) { if (!down) return; turn((e.clientX - down[0]) * .006, (e.clientY - down[1]) * .005); down = [e.clientX, e.clientY]; });
