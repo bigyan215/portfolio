@@ -63,6 +63,14 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Tamur River (684)", "तमोर नदी (684)"],
+["Rain and river stations", "वर्षा र नदी मापन स्टेशन"],
+["Station map", "स्टेशन नक्सा"],
+["Thiessen polygons", "थिसेन पोलिगन"],
+["The largest reference catchment, measured at Majhitar.", "सबैभन्दा ठूलो सन्दर्भ जलाधार, माझीटारमा मापन गरिएको।"],
+["Rain gauges and river gauging stations around the intake catchment.", "इन्टेक जलाधार वरपरका वर्षा मापन र नदी मापन स्टेशनहरू।"],
+["Thiessen polygons share the intake catchment between rain stations, to work out its average rainfall. The two parts are about 40 and 52 km².", "थिसेन पोलिगनले औसत वर्षा निकाल्न इन्टेक जलाधारलाई वर्षा मापन स्टेशनहरूबीच बाँड्छ। दुई भाग करिब 40 र 52 km² छन्।"],
+["Rainfall", "वर्षा"],
 ["Our project", "हाम्रो आयोजना"],
 ["The intake catchment is 91.06 km². At the powerhouse it grows to 105.67 km². Background image: Earthstar Geographics.", "इन्टेक जलाधार 91.06 km² छ। विद्युतगृहमा पुग्दा यो 105.67 km² हुन्छ। पृष्ठभूमि तस्बिर: Earthstar Geographics."],
 ["Catchment maps", "जलाधार नक्साहरू"],
@@ -570,6 +578,7 @@ function mapAlt() { if (pic) pic.alt = tr(['Catchment map: ', 'जलाधा�
     document.querySelector('[data-map][aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'true');
     pic.srcset = f + '-s.webp 1100w, ' + f + '.webp 2000w'; pic.src = f + '-s.webp'; $('mapFull').href = f + '.webp'; mapAlt();
     [].forEach.call(document.querySelectorAll('[data-cap]'), function (p) { p.hidden = p.dataset.cap !== k; });
+    if ($('mapFull').getBoundingClientRect().top < 64) $('mapFull').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });   // phones: the list is under the map
   });
 });
 document.addEventListener('langchange', mapAlt); if (lang === 'ne') mapAlt();
