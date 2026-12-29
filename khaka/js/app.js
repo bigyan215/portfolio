@@ -78,8 +78,11 @@ function hist() { const h = H(); $('#undo').disabled = !h.back.length; $('#redo'
 function remember(key) { const h = H(), now = Date.now(); if (key && key === h.key && now - h.at < 1500) { h.at = now; return; } h.back.push(JSON.stringify(vals(view))); if (h.back.length > 60) h.back.shift(); h.fwd = []; h.key = key; h.at = now; hist(); }
 function step(a, b) { const h = H(); if (!h[a].length) return; h[b].push(JSON.stringify(vals(view))); P().tools[view.id] = JSON.parse(h[a].pop()); h.key = ''; save(); drawInputs(); compute(); }
 const tableOut = q => `<h2>${esc(q.h)}</h2><table class="stack"><thead><tr>${q.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(q.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// The example menu names the example whose numbers are on the screen, or none once they are changed
+const plain = (t, v) => JSON.stringify(t.fields.filter(f => !f.date).map(f => String(v[f.k])).concat((t.tables || []).map(q => v[q.k].map(r => q.cols.map(c => String(r[c.k] ?? ''))))));
+function showExample() { const t = view, now = plain(t, vals(t)); $('#preset').value = Object.keys(t.presets).find(k => plain(t, { ...defaults(t), ...t.presets[k] }) === now) || ''; }
 function compute() {
-  const t = view; $$('[aria-invalid]', main).forEach(e => e.removeAttribute('aria-invalid'));
+  const t = view; showExample(); $$('[aria-invalid]', main).forEach(e => e.removeAttribute('aria-invalid'));
   try {
     const v = parse(t, vals(t)), o = t.run(v); last = { o, v };
     $('#say').className = o.ok === true ? 'good' : o.ok === false ? 'bad' : 'info'; $('#say').textContent = o.say; paint();
@@ -212,7 +215,7 @@ document.addEventListener('input', e => {
   if (x.id === 'find') { bookQ = x.value; return book(); } if (x.dataset.p) { P()[x.dataset.p] = x.value; $('#pn').textContent = P().name || 'No name'; if ($('#paper')) sheet(); return save(); }
   if (x.dataset.rp) { P().rep[x.dataset.rp] = x.value; sheet(); return save(); } if (x.dataset.rt) { P().rep.on[x.dataset.rt] = x.checked; sheet(); return save(); }
   if (x.dataset.k) { if (x.checked) P().checks[x.dataset.k] = today(); else delete P().checks[x.dataset.k]; save(); const y = scrollY; checks(); scrollTo(0, y); return document.getElementById(x.id).focus({ preventScroll: true }); }
-  if (x.id === 'preset') { if (!x.value) return; remember(''); P().tools[view.id] = { ...defaults(view), ...clone(view.presets[x.value]) }; x.value = ''; save(); drawInputs(); return compute(); }
+  if (x.id === 'preset') { if (!x.value) return showExample(); remember(''); P().tools[view.id] = { ...defaults(view), ...clone(view.presets[x.value]) }; save(); drawInputs(); return compute(); }
   if (x.id !== 'pload') edit(e);
 });
 document.addEventListener('change', async e => {
