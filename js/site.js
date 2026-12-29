@@ -63,6 +63,14 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Taking field notes", "फिल्डमा नोट लेख्दै"],
+["Ready for field work", "फिल्ड कामका लागि तयार"],
+["Taking notes beside a rock slope", "चट्टानी भिरालोको छेउमा नोट लेख्दै"],
+["A large group visit", "ठूलो समूहको भ्रमण"],
+["At Shivapuri Nagarjun National Park", "शिवपुरी नागार्जुन राष्ट्रिय निकुञ्जमा"],
+["A foggy day in the forest", "कुहिरो लागेको दिन जंगलमा"],
+["At a temple", "मन्दिरमा"],
+["Team jerseys in the hills", "पहाडमा टिमको जर्सीमा"],
 ["Beyond the drawings.", "नक्साभन्दा बाहिर।"],
 ["Pause", "रोक्नुहोस्"],
 ["Play", "चलाउनुहोस्"],
