@@ -63,6 +63,13 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Video", "भिडियो"],
+["Watch the 3D video", "थ्रीडी भिडियो हेर्नुहोस्"],
+["Project video in 3D", "आयोजनाको थ्रीडी भिडियो"],
+["Watch the whole project in 3D.", "पूरै आयोजना थ्रीडीमा हेर्नुहोस्।"],
+["A two-minute flight from the catchment down to the powerhouse, with music and labels.", "जलाधार क्षेत्रदेखि विद्युत् गृहसम्मको दुई मिनेटको उडान, सङ्गीत र नामसहित।"],
+["The video shows the catchment and its streams, the ogee weir and gates, the intake, the settling basin, the headrace pipe, the surge pipe, the penstock, the powerhouse with its two turbines and the tailrace.", "भिडियोमा जलाधार क्षेत्र र यसका खोला, ओगी वियर र गेट, इन्टेक, सेटलिङ बेसिन, हेडरेस पाइप, सर्ज पाइप, पेनस्टक, दुई टर्बाइन भएको विद्युत् गृह र टेलरेस देखिन्छन्।"],
+["The ground comes from our site survey, with satellite height data around it. The structures follow our AutoCAD layout. The buildings, machines, trees and water are an artist’s view.", "जमिन हाम्रो स्थल सर्वेक्षणबाट र वरपरको भाग उपग्रहको उचाइ तथ्याङ्कबाट बनाइएको हो। संरचनाहरू हाम्रो अटोक्याड लेआउटअनुसार छन्। भवन, मेसिन, रुख र पानी कल्पनाचित्र हुन्।"],
 ["Nyatapola Temple, Bhaktapur", "न्यातपोल मन्दिर, भक्तपुर"],
 ["Khwopa Engineering College", "ख्वप इन्जिनियरिङ कलेज"],
 ["Phewa Lake Kayaking", "फेवातालमा कायाकिङ"],
@@ -684,7 +691,7 @@ if (strip) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project video in 3D', 'upper-tawa.html#film'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }
