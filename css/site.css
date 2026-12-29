@@ -107,7 +107,7 @@ dd{color:var(--soft);font-size:.96rem}
 .steps{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(22px,2.4vw,36px)}
 .steps li{background:#bfe4de;padding:20px 34px 22px 22px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
 .steps h3{margin-bottom:6px}.steps p{font-size:1rem}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);height:auto;padding-block:36px 8px;align-items:stretch}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(18px,3vw,44px);height:auto;padding-block:36px 8px;align-items:stretch}
 .quick a{display:block;border-top:2px solid var(--melt);padding:14px 0 18px;text-decoration:none}
 .quick b{display:block;font:500 clamp(1.15rem,1.6vw,1.45rem)/1.25 var(--disp);font-stretch:112%;margin-bottom:4px}
 .quick span{color:var(--soft);font-size:.96rem}
@@ -236,7 +236,7 @@ footer button{border:0;background:none;color:var(--ice);min-height:44px;padding:
 html[lang=ne] :is(h1,h2,h3){line-height:1.32;letter-spacing:0}
 html[lang=ne] body{line-height:1.75}
 
-@media(max-width:1100px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:last-child{grid-column:1/-1}.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px),(max-aspect-ratio:21/20){
   .hero{height:auto;min-height:100svh;max-height:none}
   .hero .in{display:block;height:auto;padding-top:min(50svh,520px);padding-bottom:28px}

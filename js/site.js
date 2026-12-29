@@ -74,6 +74,9 @@ var P = [
 ["Open AI assistant", "AI सहायक खोल्नुहोस्"],
 ["Fourteen tools, from hydropower to land area", "जलविद्युतदेखि जग्गाको क्षेत्रफलसम्म चौध उपकरण"],
 ["Fourteen quick checks for water, structures", "पानी, संरचना, परिमाण, माटो र जग्गाका चौध छिटो हिसाब। कुनै पनि मान बदल्नुहोस्, नतिजा र चित्र तुरुन्तै बदलिन्छ।"],
+["Khaka workbench", "खाका वर्कबेन्च"],
+["RCC design, estimates, survey and exam practice", "RCC डिजाइन, लागत अनुमान, सर्वेक्षण र परीक्षा अभ्यास"],
+["For RCC design, bar schedules, estimates and survey work, use the", "RCC डिजाइन, छडको सूची, लागत अनुमान र सर्वेक्षणका लागि यो प्रयोग गर्नुहोस्: "],
 ["Soil and land", "माटो र जग्गा"],
 ["Brick wall", "इँटाको गारो"],
 ["Bricks, cement and sand for a wall.", "गारोका लागि इँटा, सिमेन्ट र बालुवा।"],
@@ -528,7 +531,7 @@ async function ask(t) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Engineering calculators', 'tools.html'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }
@@ -541,7 +544,7 @@ function show() {
 function run(x) {
   pal.close(); var u = x[1];
   if (u === 'chat') toggle(true); else if (u[0] === '#') { var to = document.querySelector(u); if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else location.href = './' + u; }
-  else if (/^[a-z-]+\.html(#\w+)?$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
+  else if (!/^https?:|\.pdf$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
 }
 function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); }
 $('palBtn').addEventListener('click', openPal);
