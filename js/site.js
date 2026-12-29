@@ -63,6 +63,24 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Our project", "हाम्रो आयोजना"],
+["The intake catchment is 91.06 km². At the powerhouse it grows to 105.67 km². Background image: Earthstar Geographics.", "इन्टेक जलाधार 91.06 km² छ। विद्युतगृहमा पुग्दा यो 105.67 km² हुन्छ। पृष्ठभूमि तस्बिर: Earthstar Geographics."],
+["Catchment maps", "जलाधार नक्साहरू"],
+["Project site in 3D", "3D मा आयोजना स्थल"],
+["Catchments we compared.", "हामीले तुलना गरेका जलाधारहरू।"],
+["Our maps from ArcGIS Pro. We estimated the flow of the Tawa Khola from nearby rivers that have gauging stations.", "ArcGIS Pro मा बनाएका हाम्रा नक्साहरू। तावा खोलाको प्रवाह हामीले नजिकैका मापन स्टेशन भएका नदीहरूबाट अनुमान गर्‍यौं।"],
+["4 reference rivers", "४ सन्दर्भ नदी"],
+["Elevations in metres. The maps are drawn in latitude and longitude, so their scale bars are approximate. Select the map to open it full size.", "उचाइ मिटरमा छ। नक्साहरू अक्षांश र देशान्तरमा बनाइएकाले स्केल बार अनुमानित हुन्। ठूलो आकारमा हेर्न नक्सा छान्नुहोस्।"],
+["All catchments", "सबै जलाधार"],
+["The project and its reference stations. Tamur River (station 684) is the largest, at 4382.98 km².", "आयोजना र यसका सन्दर्भ स्टेशनहरू। तमोर नदी (स्टेशन 684) सबैभन्दा ठूलो छ, 4382.98 km²।"],
+["Sabhaya Khola (602)", "सभाया खोला (602)"],
+["Station 602 gave the design flow we adopted, 3.72 m³/s.", "हामीले लिएको डिजाइन प्रवाह 3.72 m³/s स्टेशन 602 बाट आएको हो।"],
+["Hinwa Khola (602.5)", "हिन्वा खोला (602.5)"],
+["A reference catchment next to Sabhaya Khola.", "सभाया खोलासँगै जोडिएको सन्दर्भ जलाधार।"],
+["Puwa Khola (730)", "पुवा खोला (730)"],
+["A reference catchment in Ilam, close in size to ours.", "इलामको सन्दर्भ जलाधार, आकारमा हाम्रोसँग मिल्दोजुल्दो।"],
+["Tawa Khola at the powerhouse", "विद्युतगृहमा तावा खोला"],
+["Everything that drains to the powerhouse site, including the 91.06 km² intake catchment.", "विद्युतगृहसम्म बग्ने सबै क्षेत्र, 91.06 km² को इन्टेक जलाधारसहित।"],
 ["Walk the project site in 3D.", "आयोजना स्थल 3D मा हेर्नुहोस्।"],
 ["Made from the topographic survey map of our site: 36,854 surveyed points along the Tawa River. Heights are true to scale.", "हाम्रो आयोजना स्थलको टोपोग्राफिक सर्भे नक्साबाट बनाइएको: तावा नदी वरपर ३६,८५४ नापिएका बिन्दुहरू। उचाइ वास्तविक अनुपातमै छ।"],
 ["Intake level", "इन्टेकको सतह"],
@@ -542,8 +560,22 @@ async function ask(t) {
   busy = false; log.scrollTop = log.scrollHeight;
 }
 
+/* ---------- catchment maps: the links work without this, opening the picture itself ---------- */
+var pic = $('mapPic');
+function mapAlt() { if (pic) pic.alt = tr(['Catchment map: ', 'जलाधार नक्सा: ']) + document.querySelector('[data-map][aria-current] b').textContent; }
+[].forEach.call(document.querySelectorAll('[data-map]'), function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+    var k = a.dataset.map, f = 'images/maps/' + k;
+    document.querySelector('[data-map][aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'true');
+    pic.srcset = f + '-s.webp 1100w, ' + f + '.webp 2000w'; pic.src = f + '-s.webp'; $('mapFull').href = f + '.webp'; mapAlt();
+    [].forEach.call(document.querySelectorAll('[data-cap]'), function (p) { p.hidden = p.dataset.cap !== k; });
+  });
+});
+document.addEventListener('langchange', mapAlt); if (lang === 'ne') mapAlt();
+
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project site in 3D', 'upper-tawa.html#site'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Skills', '#skills'], ['Go to Projects', '#projects'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }
