@@ -63,11 +63,11 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Phewa Lake Kayaking", "फेवातालमा कायाकिङ"],
 ["Modi Khola Hydroelectric Power Plant Visit", "मोदी खोला जलविद्युत केन्द्र भ्रमण"],
 ["Snow mountains, Muktinath, Mustang", "हिमाल, मुक्तिनाथ, मुस्ताङ"],
 ["Muktinath, Mustang", "मुक्तिनाथ, मुस्ताङ"],
 ["Janaki Mandir", "जानकी मन्दिर"],
-["Paddleboarding, Kulekhani Reservoir", "प्याडलबोर्डिङ, कुलेखानी जलाशय"],
 ["Boat ride, Kulekhani Reservoir", "डुङ्गा यात्रा, कुलेखानी जलाशय"],
 ["Survey Camp Group", "सर्भे क्याम्प समूह"],
 ["Irrigation Field Visit, Bagmati Irrigation Project", "सिँचाइ फिल्ड भ्रमण, बागमती सिँचाइ आयोजना"],
@@ -76,7 +76,6 @@ var P = [
 ["Beyond the drawings.", "नक्साभन्दा बाहिर।"],
 ["Pause", "रोक्नुहोस्"],
 ["Play", "चलाउनुहोस्"],
-["In the hills", "पहाडमा"],
 ["In formal dress", "औपचारिक पोशाकमा"],
 ["A sunny day", "घमाइलो दिन"],
 ["Project layout", "आयोजनाको लेआउट"],
