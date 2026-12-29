@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=7028f338">
+<link rel="stylesheet" href="css/site.css?v=aaa13f3e">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -60,6 +60,31 @@
       <dl class="big"><div><dt>3.72 m³/s</dt><dd>Design flow, 40% exceedance</dd></div><div><dt>4.48 MW</dt><dd>Capacity calculated in our study</dd></div><div><dt>6.5 MW</dt><dd>Capacity proposed by the Government</dd></div></dl>
     </div>
     <p class="fnote">Gross head is the intake elevation minus the powerhouse elevation. Net head has not been calculated yet.</p>
+  </section>
+  <section id="site" class="in site">
+    <h2>Walk the project site in 3D.</h2>
+    <p class="lead">Made from the topographic survey map of our site: 36,854 surveyed points along the Tawa River. Heights are true to scale.</p>
+    <div id="site3d" class="site3d">
+      <div class="stage">
+        <canvas id="siteMap" tabindex="0" role="img" aria-label="3D model of the surveyed valley, falling from the intake at the right to the powerhouse at the left. Use the arrow keys to turn and tilt, plus and minus to zoom."></canvas>
+        <img class="still" src="images/tawa-site.webp" alt="3D view of the surveyed valley and the Tawa River" width="1200" height="560" loading="lazy">
+        <p class="pin" id="pinIntake"><span>Intake level</span> <b>1303.09 m</b></p>
+        <p class="pin" id="pinHouse"><span>Powerhouse level</span> <b>1132.01 m</b></p>
+        <i class="dot" id="siteDot"></i>
+        <div class="zoom"><button type="button" id="siteIn" aria-label="Zoom in">+</button><button type="button" id="siteOut" aria-label="Zoom out">−</button></div>
+      </div>
+      <div class="looks"><button type="button" data-look="all">Whole site</button><button type="button" data-look="in">Intake end</button><button type="button" data-look="out">Powerhouse end</button><span>Drag to turn the model.</span></div>
+      <div class="walk">
+        <label for="siteWalk">Walk down the river</label>
+        <input type="range" id="siteWalk" min="0" max="4320" step="10" value="630">
+        <p id="siteRead" class="read"></p>
+      </div>
+      <div class="plots">
+        <figure><figcaption>River profile</figcaption><svg id="siteProfile" role="img" aria-label="Water level along 4.3 kilometres of river, falling from about 1338 metres to 1102 metres. The gross head between the intake and powerhouse levels is 171.08 metres."></svg></figure>
+        <figure><figcaption>Valley cross-section, looking downstream</figcaption><svg id="siteSection" role="img" aria-label="Shape of the valley across the river at the chosen point"></svg></figure>
+      </div>
+    </div>
+    <p class="fnote">The two labels show where the surveyed river reaches our intake and powerhouse elevations. They are not the exact positions of the structures. The model is simplified and is not for design use.</p>
   </section>
   <section class="how">
     <div class="in">
@@ -141,6 +166,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=45aa4614"></script>
+<script src="js/site.js?v=55fb502e"></script>
+<script src="js/site3d.js?v=cd9da633"></script>
 </body>
 </html>

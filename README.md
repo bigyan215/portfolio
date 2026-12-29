@@ -11,7 +11,7 @@ The portfolio of a civil engineering student in Nepal, focused on hydropower, hy
 | Page | What it shows |
 |---|---|
 | [Home](https://bigyanbudha.com.np) | Skills, selected work, education, research, CV and contact. The opening scene is real catchment terrain from a DEM, with streams traced downhill in the browser and live rain. |
-| [Upper Tawa Khola](https://bigyanbudha.com.np/upper-tawa.html) | Final year pre-feasibility study of a run-of-river hydropower project, with figures, method, layout and flow-duration curves. |
+| [Upper Tawa Khola](https://bigyanbudha.com.np/upper-tawa.html) | Final year pre-feasibility study of a run-of-river hydropower project, with figures, method, a 3D model of the surveyed site, layout and flow-duration curves. |
 | [Calculators](https://bigyanbudha.com.np/tools.html) | Fourteen civil engineering calculators with live drawings, formulas, shareable links and a print sheet. |
 | [Khaka](https://bigyanbudha.com.np/khaka/) | Twelve linked design, quantity, survey and site tools to IS codes, with a handbook, exam practice and a printable report. Its files are in `khaka/`. |
 
