@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=bec1f0c8">
+<link rel="stylesheet" href="css/site.css?v=86769779">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -53,7 +53,7 @@
     </div>
     <img class="wide" src="images/site/bridge.webp" alt="The river valley at the project site, with a road bridge and two field vehicles" width="1600" height="901">
   </section>
-  <nav class="in jump" aria-label="On this page"><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#maps">Maps</a><a href="#photos">Photos</a></nav>
+  <nav class="in jump" aria-label="On this page"><a href="#film">Video</a><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#maps">Maps</a><a href="#photos">Photos</a></nav>
   <section class="in facts">
     <h2>Project figures</h2>
     <div class="fcols">
@@ -61,6 +61,13 @@
       <dl class="big"><div><dt>3.72 m³/s</dt><dd>Design flow, 40% exceedance</dd></div><div><dt>4.48 MW</dt><dd>Capacity calculated in our study</dd></div><div><dt>6.5 MW</dt><dd>Capacity proposed by the Government</dd></div></dl>
     </div>
     <p class="fnote">Gross head is the intake elevation minus the powerhouse elevation. Net head has not been calculated yet.</p>
+  </section>
+  <section id="film" class="in film">
+    <h2>Watch the whole project in 3D.</h2>
+    <p class="lead">A two-minute flight from the catchment down to the powerhouse, with music and labels.</p>
+    <video controls playsinline preload="none" poster="images/site/film.webp" width="1280" height="720" aria-label="3D video of the project, from the catchment to the powerhouse" aria-describedby="filmText"><source src="videos/upper-tawa-3d.mp4" type="video/mp4"></video>
+    <p id="filmText" class="small">The video shows the catchment and its streams, the ogee weir and gates, the intake, the settling basin, the headrace pipe, the surge pipe, the penstock, the powerhouse with its two turbines and the tailrace.</p>
+    <p class="small">The ground comes from our site survey, with satellite height data around it. The structures follow our AutoCAD layout. The buildings, machines, trees and water are an artist’s view.</p>
   </section>
   <section id="site" class="in site">
     <h2>Walk the project site in 3D.</h2>
@@ -238,7 +245,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=98ef23d7"></script>
+<script src="js/site.js?v=a992e019"></script>
 <script src="js/site3d.js?v=eedea576"></script>
 </body>
 </html>
