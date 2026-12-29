@@ -69,7 +69,7 @@ var P = [
 ["Thiessen polygons", "थिसेन पोलिगन"],
 ["The largest reference catchment, measured at Majhitar.", "सबैभन्दा ठूलो सन्दर्भ जलाधार, माझीटारमा मापन गरिएको।"],
 ["Rain gauges and river gauging stations around the intake catchment.", "इन्टेक जलाधार वरपरका वर्षा मापन र नदी मापन स्टेशनहरू।"],
-["Thiessen polygons share the intake catchment between rain stations, to work out its average rainfall. The two parts are about 40 and 52 km².", "थिसेन पोलिगनले औसत वर्षा निकाल्न इन्टेक जलाधारलाई वर्षा मापन स्टेशनहरूबीच बाँड्छ। दुई भाग करिब 40 र 52 km² छन्।"],
+["Thiessen polygons share the intake catchment between rain stations, to work out its average rainfall. Station 1404 covers about 40 km² in the north and station 1406 about 52 km² in the south.", "थिसेन पोलिगनले औसत वर्षा निकाल्न इन्टेक जलाधारलाई वर्षा मापन स्टेशनहरूबीच बाँड्छ। स्टेशन 1404 ले उत्तरतिर करिब 40 km² र स्टेशन 1406 ले दक्षिणतिर करिब 52 km² ओगट्छ।"],
 ["Rainfall", "वर्षा"],
 ["Our project", "हाम्रो आयोजना"],
 ["The intake catchment is 91.06 km². At the powerhouse it grows to 105.67 km². Background image: Earthstar Geographics.", "इन्टेक जलाधार 91.06 km² छ। विद्युतगृहमा पुग्दा यो 105.67 km² हुन्छ। पृष्ठभूमि तस्बिर: Earthstar Geographics."],
