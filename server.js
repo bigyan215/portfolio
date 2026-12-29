@@ -24,7 +24,7 @@ app.options('*', cors(corsOptions));
 
 // Serve only the public site files. Never serve the repo root: it holds
 // contact submissions (data/), server code and config.
-['css', 'js', 'images'].forEach(dir => {
+['css', 'js', 'images', 'khaka'].forEach(dir => {
   app.use('/' + dir, express.static(path.join(__dirname, dir)));
 });
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
