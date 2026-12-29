@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=aaa13f3e">
+<link rel="stylesheet" href="css/site.css?v=fcefee72">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -140,6 +140,32 @@
       <details><summary>Show the numbers</summary><div class="tbl"><table id="fdcTable"></table></div></details>
     </figure>
   </section>
+  <section id="maps" class="in maps">
+    <h2>Catchments we compared.</h2>
+    <p class="lead">Our maps from ArcGIS Pro. We estimated the flow of the Tawa Khola from nearby rivers that have gauging stations.</p>
+    <div class="atlas">
+      <nav class="picks" aria-label="Catchment maps">
+        <a href="images/maps/project.webp" data-map="project" aria-current="true"><b>Our project</b><span>91.06 km²</span></a>
+        <a href="images/maps/stations.webp" data-map="stations"><b>All catchments</b><span>4 reference rivers</span></a>
+        <a href="images/maps/sabhaya.webp" data-map="sabhaya"><b>Sabhaya Khola (602)</b><span>393.11 km²</span></a>
+        <a href="images/maps/hinwa.webp" data-map="hinwa"><b>Hinwa Khola (602.5)</b><span>149.12 km²</span></a>
+        <a href="images/maps/puwa.webp" data-map="puwa"><b>Puwa Khola (730)</b><span>106.61 km²</span></a>
+        <a href="images/maps/powerhouse.webp" data-map="powerhouse"><b>Tawa Khola at the powerhouse</b><span>105.67 km²</span></a>
+      </nav>
+      <figure>
+        <a id="mapFull" href="images/maps/project.webp"><img id="mapPic" src="images/maps/project-s.webp" srcset="images/maps/project-s.webp 1100w, images/maps/project.webp 2000w" sizes="(max-width:820px) 100vw, 900px" alt="Catchment map: Our project" width="2000" height="1545" loading="lazy"></a>
+        <figcaption>
+        <p data-cap="project">The intake catchment is 91.06 km². At the powerhouse it grows to 105.67 km². Background image: Earthstar Geographics.</p>
+        <p data-cap="stations" hidden>The project and its reference stations. Tamur River (station 684) is the largest, at 4382.98 km².</p>
+        <p data-cap="sabhaya" hidden>Station 602 gave the design flow we adopted, 3.72 m³/s.</p>
+        <p data-cap="hinwa" hidden>A reference catchment next to Sabhaya Khola.</p>
+        <p data-cap="puwa" hidden>A reference catchment in Ilam, close in size to ours.</p>
+        <p data-cap="powerhouse" hidden>Everything that drains to the powerhouse site, including the 91.06 km² intake catchment.</p>
+        <p class="small">Elevations in metres. The maps are drawn in latitude and longitude, so their scale bars are approximate. Select the map to open it full size.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="next">
     <div class="in">
       <h2>Try the numbers yourself.</h2>
@@ -166,7 +192,7 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=55fb502e"></script>
+<script src="js/site.js?v=14fed482"></script>
 <script src="js/site3d.js?v=cd9da633"></script>
 </body>
 </html>
