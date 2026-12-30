@@ -6,7 +6,7 @@ var S = [['Muhan Pokhari', 'मुहान पोखरी'], ['Jitpur', 'ज�
 var R = [
   { n: ['Post-monsoon', 'मनसुनपछि'], c: '#1fb5a6', v: [102, 293, 333, 812, 1007, 856, 823, 773, 1041] },
   { n: ['Pre-monsoon', 'मनसुनअघि'], c: '#f2703a', v: [86, 297, 428, 866, 868, null, 984, 1015, 1314] },
-  { n: ['Monsoon', 'मनसुन'], c: '#8d8ff0', v: [150, 373, 395, 1425, null, null, 1161, 1300, 1523] }
+  { n: ['Monsoon', 'मनसुन'], c: '#8d8ff0', v: [150, 373, 395, 1425, null, 1177, 1161, 1300, 1523] }
 ];
 var on = 0, at = null, g, tip = document.getElementById('ecTip'), key = document.getElementById('ecKey'), table = document.getElementById('ecTable'), btns = [].slice.call(document.querySelectorAll('#rounds button'));
 function tr(p) { return p[document.documentElement.lang === 'ne' ? 1 : 0]; }
