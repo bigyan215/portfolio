@@ -625,30 +625,42 @@ new ResizeObserver(chart).observe(fdc);
 var WORKER_URL = 'https://portfolio-chat.bigyanbudha3.workers.dev';
 var ASK = [[['Projects', 'परियोजनाहरू'], ['What projects has Bigyan worked on?', 'Bigyan ले कुन कुन परियोजनामा काम गरेका छन्?']], [['Skills', 'सीपहरू'], ['What skills does Bigyan have?', 'Bigyan का सीपहरू के के हुन्?']], [['Internship', 'इन्टर्नसिप'], ['Is Bigyan open to internships?', 'Bigyan इन्टर्नसिपका लागि खुला छन्?']]];
 var box = $('chat'), log = $('chatLog'), form = $('chatForm'), input = $('chatInput'), fab = $('chatFab'), asks = $('asks'), hist = [], busy = false;
+/* the 3D robot (js/robot.js) acts along with the chat; it may be missing, then nothing happens */
+function bot(what, x) { if (window.robot) window.robot[what](x); }
+var MOVES = { dance: 'dance', 'नाच': 'dance', jump: 'jump', wave: 'wave', walk: 'walk', spin: 'spin', exercise: 'exercise', work: 'build', hi: 'wave', hello: 'wave', 'नमस्ते': 'wave' }, still = $('botStill');
+function stillText() { still.textContent = robot.resting() ? tr(['Move robot', 'रोबोट चलाउनुहोस्']) : tr(['Stop robot', 'रोबोट रोक्नुहोस्']); }
 function chatLang() {
+  if (!still.hidden) stillText();
   $('chatTitle').textContent = tr(["Ask Bigyan's AI", 'Bigyan को AI लाई सोध्नुहोस्']);
   input.placeholder = tr(['Ask about my projects or skills', 'परियोजना वा सीपबारे सोध्नुहोस्']);
   form.querySelector('button').textContent = tr(['Send', 'पठाउनुहोस्']);
-  [].forEach.call(asks.children, function (b, i) { b.textContent = tr(ASK[i][0]); });
+  [].forEach.call(asks.children, function (b, i) { b.textContent = tr(ASK[i] ? ASK[i][0] : ['Dance', 'नाच्नुहोस्']); });
 }
 function add(t, c) { var d = document.createElement('p'); d.className = c; d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
 function toggle(open) {
-  box.hidden = !open; fab.setAttribute('aria-expanded', open);
+  box.hidden = !open; fab.setAttribute('aria-expanded', open); if (open) bot('play', 'wave');
   if (open) { if (!log.children.length) add(tr(["Hi! I'm Bigyan's AI assistant. Ask me about his projects, skills or how to contact him.", 'नमस्ते! म Bigyan को AI सहायक हुँ। परियोजना, सीप वा सम्पर्कबारे सोध्नुहोस्।']), 'bot'); input.focus(); } else fab.focus();
 }
 ASK.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', function () { ask(tr(x[1])); }); asks.appendChild(b); });
+addEventListener('load', function () {
+  if (!window.robot || calm.matches) return;
+  still.hidden = false; stillText(); still.addEventListener('click', function () { robot.calm(!robot.resting()); stillText(); });
+  var d = document.createElement('button'); d.type = 'button'; d.textContent = tr(['Dance', 'नाच्नुहोस्']); d.addEventListener('click', function () { if (robot.resting()) { robot.calm(false); stillText(); } robot.play('dance'); }); asks.appendChild(d);
+});
 fab.addEventListener('click', function () { toggle(box.hidden); });
 $('chatClose').addEventListener('click', function () { toggle(false); });
 form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t || busy) return; input.value = ''; ask(t); });
 async function ask(t) {
   if (busy) return;
-  add(t, 'me'); hist.push({ role: 'user', content: t }); busy = true; var out = add('…', 'bot');
+  var word = t.toLowerCase().replace(/[^\p{L}\p{M} ]/gu, '').trim(), mv = MOVES.hasOwnProperty(word) ? MOVES[word] : '';
+  if (mv && mv !== 'wave' && window.robot && !calm.matches && !robot.resting()) { add(t, 'me'); add(tr(['Watch me!', 'मलाई हेर्नुहोस्!']), 'bot'); bot('play', mv); return; }
+  bot('think'); add(t, 'me'); hist.push({ role: 'user', content: t }); busy = true; var out = add('…', 'bot');
   try {
     var r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }) });
     var d = await r.json(); out.textContent = d.reply || 'Sorry, something went wrong. Please try again.';
     if (d.reply) hist.push({ role: 'assistant', content: d.reply }); else hist.pop();
   } catch (x) { out.textContent = tr(['Connection problem. Please use the Email or WhatsApp contact links on this page.', 'जडानमा समस्या भयो। कृपया यस पृष्ठको इमेल वा व्हाट्सएप प्रयोग गर्नुहोस्।']); hist.pop(); }
-  busy = false; log.scrollTop = log.scrollHeight;
+  busy = false; bot(mv ? 'play' : 'talk', mv); log.scrollTop = log.scrollHeight;
 }
 
 /* ---------- catchment maps: the links work without this, opening the picture itself ---------- */
