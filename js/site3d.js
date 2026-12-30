@@ -48,8 +48,8 @@ function profile() {
   var line = RIVER.map(function (p, n) { return (n ? 'L' : 'M') + X(n * STEP).toFixed(1) + ' ' + Y(p[2]).toFixed(1); }).join('');
   put(prof, 'path', { d: line + 'L' + R + ' ' + B + 'L' + L + ' ' + B + 'Z', 'class': 'under' }); put(prof, 'path', { d: line, 'class': 'bed' });
   var hx = X(HOUSE);
-  put(prof, 'path', { d: 'M' + X(INTAKE) + ' ' + Y(1303.09) + 'H' + (hx + 6) + 'M' + hx + ' ' + Y(1303.09) + 'V' + Y(1132.01), 'class': 'drop' });
-  put(prof, 'text', { x: hx - 9, y: Y(1258), 'text-anchor': 'end', 'class': 'strong' }, '171.08 m'); put(prof, 'text', { x: hx - 9, y: Y(1258) + 19, 'text-anchor': 'end' }, tr('gross head', 'कुल हेड'));
+  put(prof, 'path', { d: 'M' + X(INTAKE) + ' ' + Y(1307.59) + 'H' + (hx + 6) + 'M' + hx + ' ' + Y(1307.59) + 'V' + Y(1138.59), 'class': 'drop' });
+  put(prof, 'text', { x: hx - 9, y: Y(1258), 'text-anchor': 'end', 'class': 'strong' }, '169 m'); put(prof, 'text', { x: hx - 9, y: Y(1258) + 19, 'text-anchor': 'end' }, tr('gross head', 'कुल हेड'));
   geo = { L: L, R: R, X: X, Y: Y, B: B, T: T, rule: put(prof, 'line', { y1: T, y2: B, 'class': 'rule' }), at: put(prof, 'circle', { r: 6, 'class': 'here' }) };
 }
 function section(d) {   // 400 m across the valley, looking downstream, same scale both ways
