@@ -423,6 +423,7 @@ var P = [
 ["Upper Tawa intake catchment","माथिल्लो तावा इन्टेक जलाधार"],
 ["Intake catchment","इन्टेक जलाधार"],
 ["Intake elevation","इन्टेकको उचाइ"],
+["The powerhouse has two turbines. Each one is a 2-jet Pelton.","विद्युतगृहमा दुई टर्बाइन छन्। हरेक टर्बाइन २-जेट पेल्टन हो।"],
 ["Tailrace water level","टेलरेसको पानीको सतह"],
 ["Run-of-River","रन-अफ-रिभर"],
 ["Hydropower project type","जलविद्युत आयोजनाको प्रकार"],
