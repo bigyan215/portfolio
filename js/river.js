@@ -1,4 +1,4 @@
-/* Hanumante River research page: the sketch map and the EC chart share one set of readings. null = left out until it is rechecked. */
+/* Hanumante River research page: the sketch map and the EC chart share one set of readings. null = left out, because it does not fit the TDS of the same sample. */
 (function () {
 'use strict';
 var svg = document.getElementById('ec'), NS = 'http://www.w3.org/2000/svg'; if (!svg) return;
