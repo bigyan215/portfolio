@@ -577,6 +577,7 @@ var P = [
 ["Testing the water at Jitpur (S2)","जितपुर (S2) मा पानी जाँच्दै"],
 ["Taking a reading with a meter, beside waste","किनारको फोहोर छेउमा मिटरले नाप्दै"],
 ["The Hanumante Khola sign beside the river","नदी छेउको हनुमन्ते खोलाको बोर्ड"],
+["Our team taking a reading and writing it down","नाप लिँदै र टिप्दै हाम्रो टोली"],
 ["Our team on the river bank","नदी किनारमा हाम्रो टोली"],
 ["Colour standards, with the Jitpur","रङका मानक घोल, दायाँतिर जितपुर र ब्रह्मायणीका नमुना"],
 ["Filtering the water samples","पानीका नमुना छान्दै"],
