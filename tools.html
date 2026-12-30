@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=86769779">
+<link rel="stylesheet" href="css/site.css?v=6b7138b2">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -251,7 +251,7 @@
 
 <button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><span class="hi" aria-hidden="true">Hi!! 👋</span><img src="images/chatbot.webp" alt="Chat with Bigyan's AI assistant" width="68" height="68"></button>
 <div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
-  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="botStill" type="button" hidden>Stop robot</button><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
   <div class="asks" id="asks"></div>
   <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
@@ -259,7 +259,8 @@
 
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/site.js?v=02dde805"></script>
+<script src="js/robot.js?v=0cbd8e8e"></script>
+<script src="js/site.js?v=251430ad"></script>
 <script src="js/tools.js?v=5d11eed2"></script>
 </body>
 </html>
