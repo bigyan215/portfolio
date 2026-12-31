@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=537ae94c">
+<link rel="stylesheet" href="css/site.css?v=86bbb5c0">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -53,24 +53,12 @@
     </div>
     <img class="wide" src="images/river/hero.webp" alt="A student crouches on a small weir and tests the river water with a handheld meter" width="1200" height="800">
   </section>
-  <nav class="in jump" aria-label="On this page"><a href="#result">Result</a><a href="#method">Method</a><a href="#photos">Photos</a></nav>
-  <section id="result" class="in river">
-    <h2>Dissolved salts rise as the river crosses the city.</h2>
-    <p class="lead">Electrical conductivity (EC) shows how much dissolved matter the water carries. In every round it was 10 to 15 times higher at Jadibuti than at the source.</p>
-    <div class="looks" id="rounds" role="group" aria-label="Sampling round"><button type="button" data-r="0" aria-pressed="true">Post-monsoon</button><button type="button" data-r="1" aria-pressed="false">Pre-monsoon</button><button type="button" data-r="2" aria-pressed="false">Monsoon</button></div>
+  <nav class="in jump" aria-label="On this page"><a href="#points">Sampling points</a><a href="#method">Method</a><a href="#photos">Photos</a></nav>
+  <section id="points" class="in river">
+    <h2>Nine points along the river.</h2>
+    <p class="lead">We start at Muhan Pokhari, near the source, and go down to Jadibuti.</p>
     <div class="rmap"><svg id="rmap" viewBox="60 170 1400 540" role="img" aria-label="Sketch map of the Hanumante River with nine sampling points, from Muhan Pokhari in the east to Jadibuti in the west."><path class="rv" d="M1400 264 1350 270 1328 297 1295 312 1298 335 1294 365 1303 388 1290 405 1265 411 1240 410 1245 425 1230 445 1212 465 1207 500 1188 517 1160 522 1128 522 1126 545 1118 582 1100 580 1082 567 1085 592 1098 612 1085 635 1072 642 1050 630 1020 617 1000 606 985 620 952 626 937 646 905 634 875 634 848 648 820 630 785 618 757 598 730 578 713 555 705 532 685 523 668 531 645 555 622 571 585 590 560 613 530 607 500 606 458 591 420 618 410 596 370 600 320 604 290 597 275 581 264 592 262 610 235 622 197 624 165 632 148 628"/><g class="st" data-i="0"><circle cx="1400" cy="264" r="15"/><text x="1400" y="230" text-anchor="end"><tspan class="sn">S1</tspan><tspan class="nm" dx="8">Muhan Pokhari</tspan></text></g><g class="st" data-i="1"><circle cx="1212" cy="465" r="15"/><text x="1186" y="455" text-anchor="end"><tspan class="sn">S2</tspan><tspan class="nm" dx="8">Jitpur</tspan></text></g><g class="st" data-i="2"><circle cx="1082" cy="567" r="15"/><text x="1072" y="533" text-anchor="end"><tspan class="sn">S3</tspan><tspan class="nm" dx="8">Bramhayani</tspan></text></g><g class="st" data-i="3"><circle cx="952" cy="626" r="15"/><text x="952" y="680" text-anchor="middle"><tspan class="sn">S4</tspan><tspan class="nm" dx="8">Lyosinkhel</tspan></text></g><g class="st" data-i="4"><circle cx="705" cy="532" r="15"/><text x="715" y="498" text-anchor="start"><tspan class="sn">S5</tspan><tspan class="nm" dx="8">Nikosera</tspan></text></g><g class="st" data-i="5"><circle cx="622" cy="571" r="15"/><text x="622" y="642" text-anchor="middle"><tspan class="sn">S6</tspan><tspan class="nm" dx="8">Radhe Radhe</tspan></text></g><g class="st" data-i="6"><circle cx="410" cy="596" r="15"/><text x="410" y="562" text-anchor="middle"><tspan class="sn">S7</tspan><tspan class="nm" dx="8">Sundarbasti</tspan></text></g><g class="st" data-i="7"><circle cx="197" cy="624" r="15"/><text x="223" y="674" text-anchor="start"><tspan class="sn">S8</tspan><tspan class="nm" dx="8">Lokhanthali</tspan></text></g><g class="st" data-i="8"><circle cx="148" cy="628" r="15"/><text x="78" y="594" text-anchor="start"><tspan class="sn">S9</tspan><tspan class="nm" dx="8">Jadibuti</tspan></text></g></svg></div>
-    <p class="ramp"><span>Low EC</span><i></i><span>High EC</span></p>
-    <figure class="ecf">
-      <figcaption><h3>EC at each point, source to Jadibuti</h3><ul class="key" id="ecKey"></ul></figcaption>
-      <svg id="ec" role="img" tabindex="0" aria-label="Line chart of electrical conductivity at nine points in three rounds. It rises from about 100 at the source to between 1041 and 1523 microsiemens per centimetre at Jadibuti. Use the left and right arrow keys to read values."></svg>
-      <p class="read" id="ecTip">Touch or move over the chart to read values.</p>
-      <details><summary>Show the numbers</summary><div class="tbl"><table id="ecTable"></table></div></details>
-    </figure>
-    <div class="finds">
-      <div><h3>The biggest jump</h3><p>In all three rounds, EC rose most between Bramhayani (S3) and Lyosinkhel (S4).</p></div>
-      <div><h3>pH</h3><p>Our readings were between 6.2 and 8.1. The source had the highest pH in every round.</p></div>
-    </div>
-    <p class="small">These are early results from ongoing research. Two EC readings are left out because they do not fit the TDS of the same sample: S6 in the pre-monsoon round and S5 in the monsoon round. The map is a sketch, not to scale.</p>
+    <p class="small">The map is a sketch, not to scale. Results will be added after the paper is published.</p>
   </section>
   <section id="method" class="how"><div class="in">
     <h2>How we study it</h2>
@@ -78,7 +66,7 @@
       <li><span>Sample</span><div><h3>Nine points, three rounds</h3><p>We sampled after, before and during the monsoon. Another post-monsoon round comes next.</p></div></li>
       <li><span>Field</span><div><h3>Readings at the river</h3><p>We use meters for temperature, pH, EC and TDS.</p></div></li>
       <li><span>Laboratory</span><div><h3>Tests on the samples</h3><p>We test TSS, nitrate, phosphate, COD and BOD, using gravimetric, spectrophotometric and titration methods.</p></div></li>
-      <li><span>Map</span><div><h3>Pollution by place and season</h3><p>We are preparing GIS maps of the main pollutants. The laboratory results are not shown here yet.</p></div></li>
+      <li><span>Map</span><div><h3>Pollution by place and season</h3><p>We are preparing GIS maps of the main pollutants.</p></div></li>
     </ul>
   </div></section>
   <section id="photos" class="in photos">
@@ -126,7 +114,6 @@
 <dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
 
 <script src="js/robot.js?v=0cbd8e8e"></script>
-<script src="js/site.js?v=78953566"></script>
-<script src="js/river.js?v=c4b6a42e"></script>
+<script src="js/site.js?v=e357b4d8"></script>
 </body>
 </html>
