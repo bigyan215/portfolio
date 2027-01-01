@@ -1,4 +1,4 @@
-/* The twelve tools. Each one lists its inputs and turns them into results; app.js draws the page.
+/* The tools. Each one lists its inputs and turns them into results; app.js draws the page.
    run(v) returns { ok, say, key, checks, tables, work, send }, draw(r, v, w) returns SVG at width w. */
 const num = (k, l, u, v, min, max, step) => ({ k, l, u, v, min, max, step });
 const pick = (k, l, v, opts) => ({ k, l, v, opts: opts.map(o => Array.isArray(o) ? o : [o, o]) });

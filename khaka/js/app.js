@@ -40,16 +40,17 @@ const changed = t => { // has the person put in their own numbers? A new day's s
 function parse(t, raw) {
   const v = {}, bad = (id, m) => { const e = Error(m); e.id = id; throw e; };
   const n = (x, c, id, name) => { if (String(x).trim() === '') { if (c.opt) return ''; bad(id, `${name}: type a number.`); } const y = Number(String(x).replace(/,/g, '')); if (!isFinite(y)) bad(id, `${name}: type a number.`); if (c.min != null && y < c.min) bad(id, `${name}: use ${c.min} or more.`); if (c.max != null && y > c.max) bad(id, `${name}: use ${fmt(c.max, 3)} or less.`); if (c.step === 1 && y % 1) bad(id, `${name}: use a whole number.`); return y; };
-  t.fields.forEach(f => { v[f.k] = f.opts || f.date ? raw[f.k] : n(raw[f.k], f, `f-${f.k}`, f.l); });
+  t.fields.forEach(f => { v[f.k] = f.opts || f.date || f.txt || !shows(f, raw) ? raw[f.k] : n(raw[f.k], f, `f-${f.k}`, f.l); });
   (t.tables || []).forEach(q => { v[q.k] = raw[q.k].map((r, i) => Object.fromEntries(q.cols.map(c => [c.k, c.type === 'txt' || c.type === 'sel' ? r[c.k] : c.off?.(r) ? '' : n(r[c.k], c, `t-${q.k}-${i}-${c.k}`, `${q.l}, row ${i + 1}, ${c.l.toLowerCase()}`)]))); });
   return v;
 }
 
 /* ----- Tool screen ----- */
+const shows = (f, v) => !f.hide && (!f.when || f.when(v)); let map = null; // map: the live screen of a tool that has one
 const undo = {}; let view = null, last = null, sizeW = 0;
 const optsHtml = (opts, x) => opts.map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(x) ? ' selected' : ''}>${esc(o[1])}</option>`).join('');
 function fieldHtml(f, x) {
-  const id = `f-${f.k}`; return `<label for="${id}"><span>${esc(f.l)}</span>${f.opts ? `<select id="${id}" data-f="${f.k}">${optsHtml(f.opts, x)}</select>` : `<span class="unit"><input id="${id}" data-f="${f.k}" ${f.date ? 'type="date"' : 'inputmode="decimal" autocomplete="off"'} value="${esc(x)}">${f.u ? `<i>${esc(f.u)}</i>` : ''}</span>`}</label>`;
+  const id = `f-${f.k}`; return `<label for="${id}"><span>${esc(f.l)}</span>${f.opts ? `<select id="${id}" data-f="${f.k}">${optsHtml(f.opts, x)}</select>` : `<span class="unit"><input id="${id}" data-f="${f.k}" ${f.date ? 'type="date"' : f.txt ? 'maxlength="40"' : 'inputmode="decimal" autocomplete="off"'}${f.list ? ` list="${id}-l"` : ''} value="${esc(x)}">${f.u ? `<i>${esc(f.u)}</i>` : ''}${f.list ? `<datalist id="${id}-l">${f.list.map(x => `<option value="${x}">`).join('')}</datalist>` : ''}</span>`}</label>`;
 }
 function tableHtml(t, q) {
   const rows = vals(t)[q.k];
@@ -66,11 +67,12 @@ function showTool(t) {
   main.innerHTML = `<nav class="scroll row" aria-label="All tools">${TOOLS.map(q => `<a href="#${q.id}"${q === t ? ' aria-current="page"' : ''}>${esc(q.name)}</a>`).join('')}</nav>
   <article class="tool${t.wide ? ' wide' : ''}"><header><div><h1>${esc(t.name)}</h1><p>${esc(t.one)}</p></div>
   <div class="bar"><label class="sr" for="preset">Load an example</label><select id="preset"><option value="">Load an example…</option>${Object.keys(t.presets).map(k => `<option>${esc(k)}</option>`).join('')}</select><button class="btn" id="undo" type="button">Undo</button><button class="btn" id="redo" type="button">Redo</button><button class="btn" id="copy" type="button">Copy results</button><button class="btn" id="csv" type="button">Save CSV</button>${framed ? '' : '<button class="btn" id="print" type="button">Print</button>'}</div></header>
-  <form class="in" id="inputs" autocomplete="off"></form><section class="out" aria-label="Results"><div id="say" role="status"></div><div id="fig"></div><div id="res"></div></section></article>`;
+  ${t.mount ? '<section id="map" aria-label="Map"></section>' : ''}<form class="in" id="inputs" autocomplete="off"></form><section class="out" aria-label="Results"><div id="say" role="status"></div><div id="fig"></div><div id="res"></div></section></article>`;
+  map = t.mount ? t.mount($('#map'), { key: S.cur, live: () => view === t, v: () => vals(t), edit: (f, key = '', quiet) => { remember(key); f(vals(t)); save(); if (!quiet) drawInputs(); compute(quiet); }, reset: f => { f(vals(t)); delete undo[S.cur + t.id]; save(); drawInputs(); compute(); } }) : null;
   drawInputs(); $('#csv').hidden = framed; if (framed) saver.then(s => { const b = $('#csv'); if (b) b.hidden = !s; }); compute(); const c = $('.row [aria-current]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - 60;
 }
 function drawInputs() {
-  const t = view, v = vals(t), F = `<div class="fields">${t.fields.map(f => fieldHtml(f, v[f.k])).join('')}</div>`, T = (t.tables || []).map(q => tableHtml(t, q)).join('');
+  const t = view, v = vals(t), F = `<div class="fields">${t.fields.filter(f => shows(f, v)).map(f => fieldHtml(f, v[f.k])).join('')}</div>`, T = (t.tables || []).filter(q => !q.hide).map(q => tableHtml(t, q)).join('');
   $('#inputs').innerHTML = (t.sample ? `<p class="note">${esc(t.sample)}</p>` : '') + (t.wide ? T + (t.id === 'bbs' ? shapesFig() : '') + F : F + T); hist();
 }
 const H = () => undo[S.cur + view.id] ||= { back: [], fwd: [], key: '', at: 0 };
@@ -81,7 +83,7 @@ const tableOut = q => `<h2>${esc(q.h)}</h2><table class="stack"><thead><tr>${q.h
 // The example menu names the example whose numbers are on the screen, or none once they are changed
 const plain = (t, v) => JSON.stringify(t.fields.filter(f => !f.date).map(f => String(v[f.k])).concat((t.tables || []).map(q => v[q.k].map(r => q.cols.map(c => String(r[c.k] ?? ''))))));
 function showExample() { const t = view, now = plain(t, vals(t)); $('#preset').value = Object.keys(t.presets).find(k => plain(t, { ...defaults(t), ...t.presets[k] }) === now) || ''; }
-function compute() {
+function compute(quiet) {
   const t = view; showExample(); $$('[aria-invalid]', main).forEach(e => e.removeAttribute('aria-invalid'));
   try {
     const v = parse(t, vals(t)), o = t.run(v); last = { o, v };
@@ -93,11 +95,12 @@ function compute() {
   } catch (e) {
     last = null; $('#say').className = 'bad'; $('#say').textContent = e.message; $('#fig').innerHTML = ''; $('#res').innerHTML = ''; if (e.id) document.getElementById(e.id)?.setAttribute('aria-invalid', 'true'); if (!(e instanceof Error) || /TypeError|ReferenceError/.test(e.name)) console.error(e);
   }
+  if (!quiet) map?.sync();
 }
 function paint() { if (!view || !last) return; const f = $('#fig'); sizeW = f.clientWidth; f.innerHTML = view.draw(last.o, last.v, Math.max(280, sizeW)); }
 function edit(e) {
   if (!view) return; const d = e.target.dataset, v = vals(view), x = e.target.value;
-  if (d.f) { remember('f' + d.f); const f = view.fields.find(q => q.k === d.f); v[d.f] = f.opts ? f.opts.find(o => String(o[0]) === x)[0] : x; }
+  if (d.f) { remember('f' + d.f); const f = view.fields.find(q => q.k === d.f); v[d.f] = f.opts ? f.opts.find(o => String(o[0]) === x)[0] : x; if (f.opts && view.mount) { drawInputs(); document.getElementById(e.target.id)?.focus(); } }
   else if (d.t) { remember(d.t + d.i + d.c); const c = view.tables.find(q => q.k === d.t).cols.find(q => q.k === d.c); v[d.t][d.i][d.c] = c.opts ? c.opts.find(o => String(o[0]) === x)[0] : x; if (c.opts) { const id = e.target.id; drawInputs(); document.getElementById(id)?.focus(); } }
   else return; save(); compute();
 }
@@ -107,7 +110,7 @@ function rowsOf(o) { return [[view.name], [P().name], [], [o.say], [], ...o.key.
 const groups = [...new Set(TOOLS.map(t => t.group))];
 let sag = 6, ppl = 60;
 function home() {
-  main.innerHTML = `<section class="hero"><div id="scene"></div><div class="ht"><h1>Khaka, a civil engineering workbench</h1><p>Twelve linked tools for design, quantities, survey and site, with a handbook and exam practice. Made for work in Nepal, to IS codes.</p><p class="send"><a class="btn go" href="#beam">Start with a beam</a><a class="btn" href="#tools">See all tools</a></p></div></section>
+  main.innerHTML = `<section class="hero"><div id="scene"></div><div class="ht"><h1>Khaka, a civil engineering workbench</h1><p>Thirteen tools for design, quantities, survey and site, with a handbook and exam practice. Made for work in Nepal, to IS codes.</p><p class="send"><a class="btn go" href="#beam">Start with a beam</a><a class="btn" href="#tools">See all tools</a></p></div></section>
   <section class="band deep"><div class="ctl"><label for="sag"><span>Cable sag</span><input type="range" id="sag" min="3" max="12" step=".5" value="${sag}"></label><label for="ppl"><span>People on the bridge</span><input type="range" id="ppl" min="0" max="200" step="5" value="${ppl}"></label><dl id="read"></dl></div><p id="bsay" role="status"></p></section>
   <section class="band" id="list"><h2>Tools</h2><div class="groups">${groups.map(g => `<div><h3>${esc(g)}</h3><ul>${TOOLS.filter(t => t.group === g).map(t => `<li><a href="#${t.id}"><b>${esc(t.name)}</b><span>${esc(t.one)}</span></a></li>`).join('')}</ul></div>`).join('')}</div></section>
   <section class="band pale"><h2>One job, carried through</h2><p class="lead">Each result can be sent to the next tool, so you type a number once.</p><ol class="flow">${[['beam', 'Analyse', 'Put loads on the floor beam and read the design moment and shear.'], ['rcbeam', 'Design', 'Those two numbers fill the RCC beam and give bars and stirrups.'], ['bbs', 'Order steel', 'The bars join the schedule, which counts the full lengths to buy.'], ['boq', 'Price', 'Concrete and steel land in the estimate, ready for your district rates.'], ['schedule', 'Plan', 'List the activities and see the finish date and the critical path.'], ['report', 'Report', 'Print or save every result, drawing and check as one document.']].map(([k, a, b]) => `<li><a href="#${k}"><b>${a}</b><span>${b}</span></a></li>`).join('')}</ol></section>
@@ -157,7 +160,7 @@ function projects() {
   <section><h2>Open project</h2><label for="pname"><span>Name</span><input id="pname" data-p="name" maxlength="80" value="${esc(p.name)}"></label><label for="pplace"><span>Place or client</span><input id="pplace" data-p="place" maxlength="120" value="${esc(p.place)}"></label><label for="pnotes"><span>Notes</span><textarea id="pnotes" data-p="notes" rows="6" maxlength="5000">${esc(p.notes)}</textarea></label><h3>Tools with your own numbers</h3>${used.length ? `<ul class="used">${used.map(t => `<li><a href="#${t.id}">${esc(t.name)}</a></li>`).join('')}</ul>` : '<p>None yet. Every tool still shows its example.</p>'}<p class="send"><a class="btn go" href="#report">Make report</a></p></section></div></div>`;
 }
 function about() {
-  main.innerHTML = `<div class="page text"><h1>About Khaka</h1><p class="lead">Khaka (खाका) means outline or blueprint in Nepali. The site brings the everyday sums of a civil engineer into one place.</p><h2>What it follows</h2><p>RCC design follows IS 456:2000 in limit state, with SP 16 curves for shear strength and steel stress. Concrete mix follows IS 10262:2019. Soil groups follow IS 1498. Analysis uses the stiffness method.</p><h2>How it was checked</h2><p>The calculations are kept apart from the page and have their own tests: beams against textbook formulas, shear strength against IS 456 Table 19, slabs against Table 26, mixes for closing volume, traverses for closing coordinates.</p><h2>What it does not do</h2><p>It does not replace a qualified engineer. It does not do earthquake analysis or ductile detailing to NBC 105, bending about two axes, or settlement. Have a registered engineer check any number before it is built.</p><h2>Your data</h2><p>Your numbers stay in your browser. The site has no account and sends nothing away. The fonts come from Google Fonts.</p><h2>Who made it</h2><p>Bigyan Budha, civil engineering student, Nepal. More work is at <a href="https://bigyanbudha.com.np">bigyanbudha.com.np</a>.</p></div>`;
+  main.innerHTML = `<div class="page text"><h1>About Khaka</h1><p class="lead">Khaka (खाका) means outline or blueprint in Nepali. The site brings the everyday sums of a civil engineer into one place.</p><h2>What it follows</h2><p>RCC design follows IS 456:2000 in limit state, with SP 16 curves for shear strength and steel stress. Concrete mix follows IS 10262:2019. Soil groups follow IS 1498. Analysis uses the stiffness method.</p><h2>How it was checked</h2><p>The calculations are kept apart from the page and have their own tests: beams against textbook formulas, shear strength against IS 456 Table 19, slabs against Table 26, mixes for closing volume, traverses for closing coordinates.</p><h2>What it does not do</h2><p>It does not replace a qualified engineer. It does not do earthquake analysis or ductile detailing to NBC 105, bending about two axes, or settlement. Have a registered engineer check any number before it is built.</p><h2>Your data</h2><p>Your numbers stay in your browser. The site has no account and sends nothing away. A map you open for its area also stays in this browser until you open another or delete the project. The fonts come from Google Fonts.</p><h2>Who made it</h2><p>Bigyan Budha, civil engineering student, Nepal. More work is at <a href="https://bigyanbudha.com.np">bigyanbudha.com.np</a>.</p></div>`;
 }
 
 /* ----- Project report ----- */
@@ -208,7 +211,7 @@ document.addEventListener('click', e => {
   } else if (d.quiz) startQuiz(d.quiz); else if (d.o) { Q.list[Q.i].pick = +d.o; practice(); $('#nextq').focus({ preventScroll: true }); }
   else if (d.g) { bookQ = ''; $('#find').value = ''; book(); $('#b-' + BOOK.find(x => x.g === d.g).id).scrollIntoView({ block: 'start' }); }
   else if (d.open) { S.cur = d.open; save(); $('#pn').textContent = P().name; projects(); }
-  else if (d.kill) { if (sure !== d.kill) { sure = d.kill; return projects(); } delete S.projects[d.kill]; sure = ''; S = tidy(S); write(); $('#pn').textContent = P().name; projects(); }
+  else if (d.kill) { if (sure !== d.kill) { sure = d.kill; return projects(); } delete S.projects[d.kill]; mapStore.drop(d.kill); sure = ''; S = tidy(S); write(); $('#pn').textContent = P().name; projects(); }
 });
 document.addEventListener('input', e => {
   const x = e.target; if (x.id === 'sag' || x.id === 'ppl') { sag = +$('#sag').value; ppl = +$('#ppl').value; return bridge(); }
