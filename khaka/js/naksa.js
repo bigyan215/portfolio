@@ -110,7 +110,7 @@ if (typeof TOOLS !== 'undefined') {
       const X = P.flatMap(q => q.pts.map(a => a[0])), Y = P.flatMap(q => q.pts.map(a => a[1])), x0 = Math.min(...X), y0 = Math.min(...Y), dx = Math.max(...X) - x0 || 1, dy = Math.max(...Y) - y0 || 1, m = 54, s = Math.min((w - 2 * m) / dx, 320 / dy), ox = (w - dx * s) / 2; let o = '';
       P.forEach(q => {
         const p = q.pts.map(a => [ox + (a[0] - x0) * s, 30 + (a[1] - y0) * s]), cx = p.reduce((a, b) => a + b[0], 0) / p.length, cy = p.reduce((a, b) => a + b[1], 0) / p.length; o += poly(p, 'land', 1);
-        if (one(P) && p.length < 16) p.forEach((a, i) => { const b = p[(i + 1) % p.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 44) return; let nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if (NK.inside(p, mx + nx * 4, my + ny * 4)) { nx = -nx; ny = -ny; } o += text(mx + nx * 14, my + ny * 14 + 5, `${q.s[i].toFixed(1)} m`, Math.abs(nx) < .5 ? 'middle' : nx > 0 ? 'start' : 'end'); });
+        if (one(P) && p.length < 16) p.forEach((a, i) => { const b = p[(i + 1) % p.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 44) return; let nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if (NK.inside(p, mx + nx * 4, my + ny * 4)) { nx = -nx; ny = -ny; } const off = Math.abs(nx) < .5 ? 12 + 26 * Math.abs(nx) : 14; o += text(mx + nx * off, my + ny * off + 5, `${q.s[i].toFixed(1)} m`, Math.abs(nx) < .5 ? 'middle' : nx > 0 ? 'start' : 'end'); });
         o += text(cx, cy, q.name, 'middle', 'strong') + text(cx, cy + 18, `${fmt(q.m2, 1)} m²`);
       });
       return svg(w, dy * s + 62, o, 'Outline of the measured plots');

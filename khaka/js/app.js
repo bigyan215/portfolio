@@ -64,7 +64,7 @@ const shapesFig = () => { // bar shapes with their letters
 };
 function showTool(t) {
   view = t; last = null;
-  main.innerHTML = `<nav class="scroll row" aria-label="All tools">${TOOLS.map(q => `<a href="#${q.id}"${q === t ? ' aria-current="page"' : ''}>${esc(q.name)}</a>`).join('')}</nav>
+  main.innerHTML = `<style>${PAPER('.tool')}</style><nav class="scroll row" aria-label="All tools">${TOOLS.map(q => `<a href="#${q.id}"${q === t ? ' aria-current="page"' : ''}>${esc(q.name)}</a>`).join('')}</nav>
   <article class="tool${t.wide ? ' wide' : ''}"><header><div><h1>${esc(t.name)}</h1><p>${esc(t.one)}</p></div>
   <div class="bar"><label class="sr" for="preset">Load an example</label><select id="preset"><option value="">Load an example…</option>${Object.keys(t.presets).map(k => `<option>${esc(k)}</option>`).join('')}</select><button class="btn" id="undo" type="button">Undo</button><button class="btn" id="redo" type="button">Redo</button><button class="btn" id="copy" type="button">Copy results</button><button class="btn" id="csv" type="button">Save CSV</button>${framed ? '' : '<button class="btn" id="print" type="button">Print</button>'}</div></header>
   ${t.mount ? '<section id="map" aria-label="Map"></section>' : ''}<form class="in" id="inputs" autocomplete="off"></form><section class="out" aria-label="Results"><div id="say" role="status"></div><div id="fig"></div><div id="res"></div></section></article>`;
