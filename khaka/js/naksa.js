@@ -6,6 +6,7 @@ const NK = (() => {
   const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [d, e] = p[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
   const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   const crosses = p => { const n = p.length; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (!i && j === n - 1) continue; const a = p[i], b = p[i + 1], c = p[j], d = p[(j + 1) % n]; if (turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0) return true; } return false; };
+  const dented = p => { const s = p.map((a, i) => turn(p[(i + p.length - 1) % p.length], a, p[(i + 1) % p.length])); return s.some(x => x > 0) && s.some(x => x < 0); }; // not every corner turns the same way
   const toLine = (p, a, b) => { const L = hypot(b[0] - a[0], b[1] - a[1]); return L ? Math.abs(turn(a, b, p)) / L : hypot(p[0] - a[0], p[1] - a[1]); };
   // Metres on the ground for one map unit, or null when the size is not set yet
   const mpu = v => {
@@ -70,7 +71,7 @@ const NK = (() => {
     }
     return { why };
   }
-  return { area, sides, inside, crosses, toLine, mpu, deed, find };
+  return { area, sides, inside, crosses, dented, toLine, mpu, deed, find };
 })();
 if (typeof module !== 'undefined') module.exports = NK;
 
@@ -81,7 +82,7 @@ if (typeof TOOLS !== 'undefined') {
   TOOLS.splice(TOOLS.findIndex(t => t.id === 'level'), 0, {
     id: 'naksa', group: 'Survey and site', name: 'Land area from a map', one: 'Open a PDF or photo of a naapi naksha (नापी नक्सा), mark the plot corners and read its area.', wide: true,
     fields: [pick('how', 'Get the size from', 'scale', [['scale', 'The scale printed on the map'], ['line', 'A line I know the length of']]),
-      { ...num('scale', 'Map scale, 1 to', '', 500, 50, 50000), list: SCALES, when: v => v.how === 'scale' }, { ...num('dpi', 'Scan resolution', 'dpi', 300, 50, 2400), when: v => v.how === 'scale' && v.kind === 'img' },
+      { ...num('scale', 'Map scale, 1 to', '', 500, 50, 50000), opt: true, list: SCALES, when: v => v.how === 'scale' }, { ...num('dpi', 'Scan resolution', 'dpi', 300, 50, 2400), when: v => v.how === 'scale' && v.kind === 'img' },
       { ...num('known', 'Real length of that line', 'm', '', .1, 10000), opt: true, when: v => v.how === 'line' },
       pick('deedU', 'Compare with the Lalpurja', 'no', [['no', 'No'], ['rapd', 'Ropani-aana-paisa-dam'], ['bkd', 'Bigha-kattha-dhur'], ['m2', 'Square metres'], ['sqft', 'Square feet']]), { k: 'deed', l: 'Area written there', v: '', txt: true, when: v => v.deedU !== 'no' },
       hid('kind', 'sample', { txt: true }), hid('file', '', { txt: true }), hid('pg', 1, { txt: true }), hid('W', 260, { txt: true }), hid('H', 180, { txt: true })],
@@ -91,7 +92,7 @@ if (typeof TOOLS !== 'undefined') {
     presets: { 'Practice map': {} },
     run(v) {
       const k = NK.mpu(v), all = v.plots.map((q, i) => ({ name: q.name || `Plot ${i + 1}`, pts: v.pts.filter(a => a.p === i + 1).map(a => [a.x, a.y]) })), P = all.filter(q => q.pts.length > 2), none = say => ({ P, k, say, key: [], work: [['Nothing measured yet', 'Mark at least three corners of a plot.']] });
-      if (!k) return none(v.how === 'line' ? (v.ref.length < 2 ? 'Press “Known line” above the map, then tap the two ends of a line you know the length of.' : 'Type the real length of the line you marked.') : 'Type the map scale and the scan resolution.');
+      if (!k) return none(v.how === 'line' ? (v.ref.length < 2 ? 'Press “Known line” above the map, then tap the two ends of a line you know the length of.' : 'Type the real length of the line you marked.') : 'Type the map scale, such as 500 or 2400. It is printed on the map.');
       if (!P.length) return none('Tap each corner of your plot on the map, in order.');
       P.forEach(q => { q.m2 = NK.area(q.pts) * k * k; q.s = NK.sides(q.pts).map(s => s * k); q.per = q.s.reduce((a, b) => a + b, 0); q.bad = NK.crosses(q.pts); });
       const A = P.reduce((s, q) => s + q.m2, 0), per = P.reduce((s, q) => s + q.per, 0), bad = P.filter(q => q.bad), paper = v.how === 'scale', off = paper ? per * .0002 * v.scale : 0;
@@ -101,7 +102,7 @@ if (typeof TOOLS !== 'undefined') {
         key: [['Area', fmt(A, 1), 'm²'], ['Square feet', fmt(A / .09290304, 0), 'sq ft'], ['Hill units', hill(A), 'ropani-aana-paisa-dam'], ['Terai units', plain(A), 'bigha-kattha-dhur'], ...(D ? [['Against the Lalpurja', `${A >= D ? '+' : '−'}${fmt(Math.abs(A - D), 1)} m²`, `${fmt(Math.abs(A - D) / D * 100, 1)}% ${A >= D ? 'more' : 'less'} than ${fmt(D, 1)} m²`]] : []), ...(paper ? [['Could be off by', `${fmt(off, off < 10 ? 1 : 0)} m²`, 'if every line is 0.2 mm out on paper']] : [])],
         tables: [{ h: 'Plots', head: ['Plot', 'm²', 'Sq ft', 'Ropani', 'Bigha', 'Boundary (m)'], rows: [...P.map(q => [q.name, fmt(q.m2, 1), fmt(q.m2 / .09290304, 0), hill(q.m2), plain(q.m2), fmt(q.per, 1)]), ...(one(P) ? [] : [['Together', fmt(A, 1), fmt(A / .09290304, 0), hill(A), plain(A), '']])] },
           { h: 'Length of each side', head: ['Plot', 'Sides in order (m)'], rows: P.map(q => [q.name, q.s.map(s => s.toFixed(2)).join(', ')]) }],
-        work: [['Size', v.how === 'line' ? `${v.known} m on the ground is ${fmt(v.known / k, 1)} ${v.kind === 'img' ? 'pixels' : 'mm'} on the map, so 1 ${v.kind === 'img' ? 'pixel' : 'mm'} = ${fmt(k, 4)} m` : v.kind === 'img' ? `1 pixel = 25.4 / ${v.dpi} mm on paper × ${v.scale} / 1000 = ${fmt(k, 4)} m` : `1 mm on paper × ${v.scale} / 1000 = ${fmt(k, 4)} m`], ['Area', 'Coordinate (shoelace) method: A = ½ |Σ (x₁y₂ − x₂y₁)|, times the square of the size above'], ['Land units', '1 ropani = 16 aana = 508.72 m². 1 bigha = 20 kattha = 6,772.63 m².'], ['Limit', 'A measurement from a map is a guide. The Napi office and a site survey give the legal area.']]
+        work: [['Size', v.how === 'line' ? `${v.known} m on the ground is ${fmt(v.known / k, 1)} ${v.kind === 'img' ? 'pixels' : 'mm'} on the map, so 1 ${v.kind === 'img' ? 'pixel' : 'mm'} = ${fmt(k, 4)} m` : v.kind === 'img' ? `1 pixel = 25.4 / ${v.dpi} mm on paper × ${v.scale} / 1000 = ${fmt(k, 4)} m` : `1 mm on paper × ${v.scale} / 1000 = ${fmt(k, 4)} m`], ['Area', 'Coordinate (shoelace) method: A = ½ |Σ (x₁y₂ − x₂y₁)|, times the square of the size above'], ['Land units', '1 ropani = 16 aana = 508.72 m². 1 bigha = 20 kattha = 6,772.63 m².'], ['Limit', 'A plot cut by the edge of the sheet shows only the part on this sheet. A measurement from a map is a guide. The Napi office and a site survey give the legal area.']]
       };
     },
     draw({ P, k }, v, w) {

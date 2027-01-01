@@ -91,3 +91,4 @@ footer{background:var(--deep);color:#e4f1f1;padding:34px max(5vw,16px)}footer>di
 .mzoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.mzoom .btn{min-width:44px;justify-content:center}#mbusy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border-radius:6px;background:var(--deep);color:#fff;font-weight:600;text-align:center;width:max-content;max-width:86%}
 #mplots{display:grid;gap:8px;max-width:560px}#mplots li{display:grid;grid-template-columns:minmax(120px,auto) 1fr auto;gap:8px}#mplots li>.btn:first-child{justify-content:center}#mplots .on>.btn:first-child{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1d0408)}
 @media print{#map{display:none}}
+#mfind{display:flex;gap:8px;align-items:center}#mfind label{font-weight:600}#mfind input{width:110px}

@@ -4,11 +4,12 @@ const mapStore = { // the last map of each project stays in this browser, so the
   async do(mode, f) { try { const d = await this.db(); return await new Promise((ok, no) => { const t = d.transaction('f', mode), q = f(t.objectStore('f')); t.oncomplete = () => { d.close(); ok(q.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; }); } catch { return null; } },
   get(k) { return this.do('readonly', s => s.get(k)); }, put(k, file) { return this.do('readwrite', s => s.put({ name: file.name, blob: file }, k)); }, drop(k) { return this.do('readwrite', s => s.delete(k)); }
 };
+const digits = s => s.replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));
 const mapSrc = {}; // open maps of this visit, by project
 const blank = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 /* Each map can draw any part of itself: paint(canvas, pixels per unit, left, top) */
-const practiceMap = { kind: 'sample', name: '', W: 260, H: 180, pages: 1, async paint(c, s, ox, oy) {
-  const g = c.getContext('2d'), L = (p, w = .35, close) => { g.beginPath(); p.forEach((a, i) => g[i ? 'lineTo' : 'moveTo'](...a)); if (close) g.closePath(); g.lineWidth = w; g.stroke(); }, T = (t, x, y, z = 5) => { g.font = `${z}px Mukta,sans-serif`; g.fillText(t, x, y); };
+const practiceMap = { kind: 'sample', name: '', words: [[101, 46, 64], [102, 97, 61], [103, 149, 58], [104, 211, 54], [105, 46, 127], [106, 98, 123], [107, 158, 121], [108, 217, 115]].map(([t, x, y]) => ({ t: '' + t, x, y })), W: 260, H: 180, pages: 1, async paint(c, s, ox, oy, bare) {
+  const g = c.getContext('2d'), L = (p, w = .35, close) => { g.beginPath(); p.forEach((a, i) => g[i ? 'lineTo' : 'moveTo'](...a)); if (close) g.closePath(); g.lineWidth = w; g.stroke(); }, T = (t, x, y, z = 5) => { if (bare) return; g.font = `${z}px Mukta,sans-serif`; g.fillText(t, x, y); };
   g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, c.width, c.height); g.setTransform(s, 0, 0, s, -ox * s, -oy * s); g.strokeStyle = g.fillStyle = '#26221d'; g.textAlign = 'center'; L([[6, 6], [254, 6], [254, 174], [6, 174]], .6, 1);
   L([[20, 38], [71, 36], [119, 34], [176, 30], [240, 27]]); L([[22, 90], [73, 86], [122, 82], [180, 79], [243, 75]]); L([[20, 38], [22, 90]]); L([[71, 36], [73, 86]]); L([[119, 34], [122, 82]]); L([[176, 30], [180, 79]]); L([[240, 27], [243, 75]]);
   L([[22, 102], [74, 98], [123, 94], [181, 91], [244, 87]]); L([[22, 102], [26, 146], [60, 152], [98, 147], [142, 150], [190, 141], [247, 138], [244, 87]]); L([[74, 98], [70, 122], [60, 152]]); L([[123, 94], [130, 120], [142, 150]]); L([[181, 91], [190, 141]]);
@@ -24,13 +25,18 @@ async function openMap(file, pg = 1) {
   const src = { kind: 'pdf', name: file.name, file, pages: doc.numPages, close: () => task.destroy() };
   src.page = async n => { // a PDF says how big its paper is: 72 points to the inch
     const p = await doc.getPage(Math.min(Math.max(1, n), doc.numPages)), u = p.getViewport({ scale: 1 }), turned = p.rotate % 180 !== 0, pts = (turned ? p.view[3] - p.view[1] : p.view[2] - p.view[0]) * (p.userUnit || 1), mm = pts * 25.4 / 72 / u.width;
-    return { pg: p.pageNumber, W: u.width * mm, H: u.height * mm, paint: (c, s, ox, oy) => p.render({ canvasContext: c.getContext('2d'), viewport: p.getViewport({ scale: s * mm, offsetX: -ox * s, offsetY: -oy * s }), background: '#fff' }).promise };
+    let words = [], scale = ''; try { // numbers and the scale, when the PDF holds them as text
+      (await p.getTextContent()).items.forEach(w => { const t = digits(w.str || '').trim(); if (!t) return; const [x, y] = u.convertToViewportPoint(w.transform[4] + w.width / 2, w.transform[5] + w.height * .35); words.push({ t, x: x * mm, y: y * mm }); });
+      const all = [...new Set([...words.map(w => w.t).join('  ').matchAll(/(?:^|[^\d])1\s?:\s?(\d{1,3}(?:,\d{3})+|\d{3,5})(?!\d)/g)].map(m => +m[1].replace(/,/g, '')).filter(n => n >= 100 && n <= 20000))]; if (all.length === 1) scale = all[0];
+    } catch { words = []; }
+    // bare: the drawn lines only, without lettering or notes added on top, for finding a boundary
+    return { pg: p.pageNumber, W: u.width * mm, H: u.height * mm, words: words.filter(w => /^\d{1,6}$/.test(w.t)), scale, paint: (c, s, ox, oy, bare) => { const g = c.getContext('2d'); if (bare) g.fillText = g.strokeText = () => {}; return p.render({ canvasContext: g, viewport: p.getViewport({ scale: s * mm, offsetX: -ox * s, offsetY: -oy * s }), background: '#fff', annotationMode: bare ? 0 : 1 }).promise; } };
   };
   try { Object.assign(src, await src.page(pg)); } catch { task.destroy(); throw Error('This page could not be read. Try a photo or a fresh scan.'); } return src;
 }
 
 function mapView(el, api) {
-  el.innerHTML = `<div class="mbar"><label class="btn go" for="mfile">Open a map (PDF or photo)<input type="file" id="mfile" accept="application/pdf,.pdf,image/*"></label><span id="mpage" hidden><button type="button" class="btn" id="mprev" aria-label="Page before">‹</button><b></b><button type="button" class="btn" id="mnext" aria-label="Next page">›</button></span></div>
+  el.innerHTML = `<div class="mbar"><label class="btn go" for="mfile">Open a map (PDF or photo)<input type="file" id="mfile" accept="application/pdf,.pdf,image/*"></label><form id="mfind" hidden><label for="mkit">Kitta number</label><input id="mkit" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn">Find it</button></form><span id="mpage" hidden><button type="button" class="btn" id="mprev" aria-label="Page before">‹</button><b></b><button type="button" class="btn" id="mnext" aria-label="Next page">›</button></span></div>
   <div class="mbar" role="group" aria-label="What a tap does">${[['corner', 'Mark corners'], ['find', 'Find the plot for me'], ['line', 'Known line'], ['tape', 'Measure a length']].map(([k, l]) => `<button type="button" class="btn" data-mode="${k}">${l}</button>`).join('')}</div>
   <p id="mhint" role="status"></p><div class="mwrap"><canvas id="mcan" tabindex="0" role="application" aria-label="Map. Arrow keys move the cross, Enter marks a point, plus and minus zoom."></canvas><div class="mzoom"><button type="button" class="btn" id="mout" aria-label="Zoom out">−</button><button type="button" class="btn" id="mfit" aria-label="Show the whole map">Fit</button><button type="button" class="btn" id="min" aria-label="Zoom in">+</button></div><p id="mbusy" hidden>Opening…</p></div>
   <div class="mbar"><button type="button" class="btn" id="mdone">Finish this plot</button><button type="button" class="btn" id="mnew">New plot</button><button type="button" class="btn" id="mdel">Remove this corner</button></div><ul id="mplots"></ul>`;
@@ -70,7 +76,7 @@ function mapView(el, api) {
   function fit() { if (!src) return; const [w, h] = size(); if (!w) return; k = fitK(); ox = src.W / 2 - w / 2 / k; oy = src.H / 2 - h / 2 / k; fitted = true; moved(); }
   function zoom(f, x, y) { if (!src) return; const [w, h] = size(); x ??= w / 2; y ??= h / 2; const [mx, my] = toMap(x, y), lo = fitK() * .6; k = Math.min(Math.max(lo, src.kind === 'img' ? 12 : 60), Math.max(lo, k * f)); ox = mx - x / k; oy = my - y / k; fitted = false; moved(); }
   const view = () => { const [w, h] = size(), x = Math.max(0, ox), y = Math.max(0, oy); return { x, y, w: Math.min(src.W, ox + w / k) - x, h: Math.min(src.H, oy + h / k) - y }; };
-  async function part(b, s) { const c = blank(b.w * s, b.h * s); await src.paint(c, s, b.x, b.y); return c; }
+  async function part(b, s, bare) { const c = blank(b.w * s, b.h * s); await src.paint(c, s, b.x, b.y, bare); return c; }
   async function sharp() { // redraw only the part on the screen when it is zoomed past the first picture
     if (!live() || !shown() || k * dpr() < baseS * 1.1) { if (hi) { hi = null; redraw(); } return; } const me = ++job, from = src, b = view(); if (b.w <= 0 || b.h <= 0) return;
     try { const c = await part(b, Math.min(k * dpr(), Math.sqrt(5e6 / (b.w * b.h)))); if (me === job && from === src && live()) { hi = { c, ...b }; redraw(); } } catch { /* the first picture stays */ }
@@ -92,17 +98,17 @@ function mapView(el, api) {
     const t = v(); if (t.kind !== 'sample' && t.pts.length && !confirm('Open another map? The corners you marked on this one will be cleared.')) return;
     busy('Opening…'); let s; try { s = await openMap(file); } catch (e) { busy(shown() ? '' : 'No map is open.'); return toast(e.message); }
     if (!live()) return s.close?.(); mapSrc[key]?.close?.(); mapSrc[key] = s; mapStore.put(key, file); act = 0; open = false; sel = -1;
-    api.reset(t => Object.assign(t, { kind: s.kind, file: s.name.slice(0, 200), pg: s.pg || 1, W: +s.W.toFixed(1), H: +s.H.toFixed(1), plots: [], pts: [], ref: [], how: s.kind === 'img' ? 'line' : 'scale', known: '' })); setMode(s.kind === 'img' ? 'line' : 'corner');
+    api.reset(t => Object.assign(t, { kind: s.kind, file: s.name.slice(0, 200), pg: s.pg || 1, W: +s.W.toFixed(1), H: +s.H.toFixed(1), plots: [], pts: [], ref: [], how: s.kind === 'img' ? 'line' : 'scale', known: '', scale: s.scale || '' })); setMode(s.kind === 'img' ? 'line' : 'corner'); if (s.scale) toast(`Scale 1:${fmt(s.scale, 0)} read from the map. Check that it is right.`);
   }
   const turnPage = async d => { const n = +v().pg + d; if (!src?.page || n < 1 || n > src.pages) return; const s = await src.page(n), had = v().pts.length; act = 0; sel = -1; api.edit(t => Object.assign(t, { pg: n, W: +s.W.toFixed(1), H: +s.H.toFixed(1), plots: [], pts: [], ref: [] })); if (had) toast('Corners cleared for this page. Undo brings them back.'); };
 
   /* ----- Buttons and words ----- */
   function bar() {
     const t = v(), n = pts(act).length, line = t.how === 'line'; el.querySelectorAll('[data-mode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); if (b.dataset.mode === 'line') b.hidden = !line; }); if (mode === 'line' && !line) return setMode('corner');
-    q('#mpage').hidden = !(src?.pages > 1); q('#mpage b').textContent = `Page ${t.pg} of ${src?.pages || 1}`; q('#mprev').disabled = +t.pg < 2; q('#mnext').disabled = +t.pg >= (src?.pages || 1); q('#mdone').disabled = !(open && n > 2); q('#mnew').disabled = open && !n; q('#mdel').disabled = !(mode === 'corner' && sel >= 0 && n);
+    q('#mfind').hidden = !(shown() && src.words?.length); q('#mpage').hidden = !(src?.pages > 1); q('#mpage b').textContent = `Page ${t.pg} of ${src?.pages || 1}`; q('#mprev').disabled = +t.pg < 2; q('#mnext').disabled = +t.pg >= (src?.pages || 1); q('#mdone').disabled = !(open && n > 2); q('#mnew').disabled = open && !n; q('#mdel').disabled = !(mode === 'corner' && sel >= 0 && n);
     const sheet = t.kind === 'pdf' ? ` This page is ${fmt(t.W, 0)} × ${fmt(t.H, 0)} mm.` : '';
     q('#mhint').textContent = mode === 'line' ? (t.ref.length < 2 ? 'Tap the two ends of a line you know the length of, such as a side with its length written on it.' : 'Type the real length of the orange line below the map. Tap again to mark a new line.')
-      : mode === 'find' ? 'Zoom until the whole plot is on the screen, then tap on clear paper inside it.' : mode === 'tape' ? (tape.length > 1 ? `${len(tape.slice(1).reduce((s, a, i) => s + Math.hypot(a[0] - tape[i][0], a[1] - tape[i][1]), 0))} along the purple line. Tap to go on, or press “Measure a length” to start again.` : 'Tap two or more points to measure between them.')
+      : mode === 'find' ? 'Tap on clear paper inside the plot. Then check every corner it finds.' : mode === 'tape' ? (tape.length > 1 ? `${len(tape.slice(1).reduce((s, a, i) => s + Math.hypot(a[0] - tape[i][0], a[1] - tape[i][1]), 0))} along the purple line. Tap to go on, or press “Measure a length” to start again.` : 'Tap two or more points to measure between them.')
         : open && n > 2 ? 'Tap the next corner. After the last one, press “Finish this plot”.' : open || !t.plots.length ? 'Zoom in and tap the corners in order. On a phone, hold your finger down to get a magnifier.' + sheet : 'Drag a red corner to move it, or a small white dot to add one. Tap outside to start another plot.' + sheet;
     const box = q('#mplots'), foc = document.activeElement?.closest?.('#mplots') && document.activeElement.id, K = per();
     box.innerHTML = t.plots.map((r, i) => { const p = pts(i + 1).map(a => [a.x, a.y]), A = p.length > 2 && K ? `${fmt(NK.area(p) * K * K, 1)} m²` : `${p.length} corner${p.length === 1 ? '' : 's'}`; return `<li class="${i + 1 === act ? 'on' : ''}"><button type="button" class="btn" id="ms${i}" data-plot="${i + 1}" aria-pressed="${i + 1 === act}">${esc(A)}</button><input id="mn${i}" data-name="${i}" maxlength="40" aria-label="Name of plot ${i + 1}" value="${esc(r.name)}"><button type="button" class="btn" id="mx${i}" data-drop="${i + 1}" aria-label="Delete ${esc(r.name || `plot ${i + 1}`)}">Delete</button></li>`; }).join(''); if (foc) document.getElementById(foc)?.focus();
@@ -124,13 +130,20 @@ function mapView(el, api) {
     api.edit(t => { if (!open) { addPlot(t); open = true; } t.pts.push({ p: act, x: snap(m[0]), y: snap(m[1]) }); sel = pts(act).length - 1; });
   }
   function finish() { open = false; sel = -1; bar(); redraw(); }
-  async function search(m) {
-    if (!room(120)) return; const b = view(), s = Math.min(1500 / Math.max(b.w, b.h), src.kind === 'img' ? 1.5 : 12); busy('Looking for the boundary…'); await new Promise(r => setTimeout(r, 30));
+  async function search(m, kitta, times) {
+    if (!shown() || !room(120)) return; busy('Looking for the boundary…'); await new Promise(r => setTimeout(r, 30)); const from = src;
     try {
-      const c = await part(b, s), w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data, a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
-      if (!live()) return; const r = NK.find(a, w, h, (m[0] - b.x) * s, (m[1] - b.y) * s);
-      if (!r.pts) return toast({ open: 'The boundary has a gap or runs off the screen. Zoom out a little, or mark the corners yourself.', small: 'Tap on clear paper inside the plot, not on a number.', dark: 'Tap on clear paper inside the plot.', messy: 'This boundary is not clear enough. Mark the corners yourself.' }[r.why]);
-      api.edit(t => { if (!(open && act && !pts(act).length)) { if (open && pts(act).length < 3 && act) { t.pts = t.pts.filter(q => q.p !== act); } else addPlot(t); } setPts(t, act, r.pts.map(p => [b.x + (p[0] + .5) / s, b.y + (p[1] + .5) / s])); open = false; sel = -1; }); setMode('corner'); toast(`Found ${r.pts.length} corners. Check each one, and drag any that is off.`);
+      let r = {}, b, s; const big = Math.max(src.W, src.H);
+      for (const half of [big / 24, big / 11, big / 5, big]) { // look close by first, then wider
+        const x = Math.max(0, m[0] - half), y = Math.max(0, m[1] - half); b = { x, y, w: Math.min(src.W, m[0] + half) - x, h: Math.min(src.H, m[1] + half) - y }; s = Math.min(1500 / Math.max(b.w, b.h), src.kind === 'img' ? 1.5 : 20);
+        const c = await part(b, s, true), w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data, a = new Uint8Array(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+        if (!live() || from !== src) return; r = NK.find(a, w, h, (m[0] - b.x) * s, (m[1] - b.y) * s); if (r.pts || r.why === 'small' || r.why === 'dark') break;
+      }
+      if (!r.pts) { if (kitta) { const [w, h] = size(); k = Math.max(k, Math.min(w, h) / (big / 7)); ox = m[0] - w / 2 / k; oy = m[1] - h / 2 / k; fitted = false; moved(); } return toast(kitta ? `Here is ${kitta}. Its boundary is not clear enough, so mark the corners yourself.` : { open: 'The boundary has a gap. Mark the corners yourself.', small: 'Tap on clear paper inside the plot, not on a number.', dark: 'Tap on clear paper inside the plot.', messy: 'This boundary is not clear enough. Mark the corners yourself.' }[r.why]); }
+      const list = r.pts.map(p => [b.x + (p[0] + .5) / s, b.y + (p[1] + .5) / s]), inIt = (src.words || []).filter(w => NK.inside(list, w.x, w.y)), name = kitta || (inIt.length === 1 ? inIt[0].t : ''), odd = NK.dented(list);
+      api.edit(t => { if (!(open && act && !pts(act).length)) { if (open && pts(act).length < 3 && act) { t.pts = t.pts.filter(q => q.p !== act); } else addPlot(t); } if (name) t.plots[act - 1].name = `Kitta ${name}`; setPts(t, act, list); open = false; sel = -1; }); setMode('corner');
+      if (kitta) { const X = list.map(a => a[0]), Y = list.map(a => a[1]), x0 = Math.min(...X), y0 = Math.min(...Y), dx = Math.max(...X) - x0, dy = Math.max(...Y) - y0, [w, h] = size(); k = Math.min(w / dx, h / dy) * .5; ox = x0 + dx / 2 - w / 2 / k; oy = y0 + dy / 2 - h / 2 / k; fitted = false; moved(); }
+      toast(odd && !src.words?.length ? 'This shape has a dent. A number or stain may be touching the line, so compare it with the map before you use the area.' : `Found ${list.length} corners${times > 1 ? `. ${kitta} is written ${times} times here, and this is the first` : ''}. Check that it is the right plot and that each corner fits.`);
     } catch { toast('The boundary could not be read. Mark the corners yourself.'); } finally { if (live()) busy(''); }
   }
 
@@ -173,6 +186,7 @@ function mapView(el, api) {
     else ({ min: () => zoom(1.5), mout: () => zoom(1 / 1.5), mfit: fit, mprev: () => turnPage(-1), mnext: () => turnPage(1), mdone: finish, mnew: () => { if (!room(1)) return; act = 0; open = false; sel = -1; setMode('corner'); q('#mhint').textContent = 'Tap the first corner of the new plot.'; fresh = true; }, mdel: () => { if (sel < 0) return; const L = pts(act).map(a => [a.x, a.y]); L.splice(sel, 1); sel = Math.min(sel, L.length - 1); if (L.length < 3) open = true; api.edit(t => setPts(t, act, L)); } })[b.id]?.();
   });
   let fresh = false; const plainTap = tap; tap = (x, y, m) => { if (fresh && mode === 'corner') { fresh = false; const M = m || toMap(x, y); if (!shown() || !room(1)) return; const all = v().pts.map(a => [a.x, a.y]), on = near(x, y, 12, all), c = on >= 0 ? all[on] : M; return api.edit(t => { addPlot(t); open = true; t.pts.push({ p: act, x: snap(c[0]), y: snap(c[1]) }); sel = 0; }); } plainTap(x, y, m); };
+  q('#mfind').addEventListener('submit', e => { e.preventDefault(); const n = digits(q('#mkit').value).replace(/\D/g, ''), hit = n && src?.words ? src.words.filter(w => w.t === n) : []; if (!hit.length) return toast(n ? `Kitta ${n} is not written on this page.` : 'Type a kitta number.'); q('#mkit').blur(); search([hit[0].x, hit[0].y], n, hit.length); });
   el.addEventListener('input', e => { const i = e.target.dataset.name; if (i != null) { e.stopPropagation(); api.edit(t => { t.plots[i].name = e.target.value; }, 'name' + i, true); } });
   q('#mfile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); });
   new ResizeObserver(() => { if (!live()) return; if (src && (fitted || !can.width)) fit(); else redraw(); }).observe(can);
