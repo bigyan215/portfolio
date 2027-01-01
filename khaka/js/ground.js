@@ -4,7 +4,7 @@
 /* Satellite pictures under the corners need a free key from location.arcgis.com. Limit the key to this website
    (Referrers) and to basemaps before you paste it between the quotes, because anyone can read this file.
    Without a key, the Satellite button shows Google's own satellite map in the same box, to look at only. */
-const SATELLITE_KEY = '';
+const SATELLITE_KEY = 'AAPTa5MOEmRo4o-_4B4qluMJVwA..HDqaII5unlXk4CnX9RAdeFM8odg9O7-PCwXWbsRqk9lNYruCxB-vL63oS-fZeTiZNYl605N6C2-od_ziPlULexatyoMAqBQuSw2BZKIG3jfup7P9RRVGazRKFvxk0x-oQSv9v-txdugLi1BaGqSzHFxsYhik6uKF5nuJSa4TpwJ-iWG8HgfCeiEhMCYYXR3kQpQ_22VyHCT_ApC1gRiFh9Zd2TL_pLT6zaCtG0U8ygH_ro5s3jDxXWMSTpoyAT1_jJ171ZED';
 
 const GEO = (() => {
   const rad = Math.PI / 180, A = 6378137, E2 = .00669437999014;
