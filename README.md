@@ -43,3 +43,9 @@ npm install
 ```bash
 npm start
 ```
+
+## Works without internet
+
+`sw.js` saves the site on the visitor's device, and `js/offline.js` shows what is saved. Edit `sw.src.js`, not `sw.js`.
+After changing any page, script, style or picture, run `node build-offline.js`. It updates the `?v=` numbers, the site search and the list of saved files.
+Small edits made directly on GitHub still reach visitors without it.

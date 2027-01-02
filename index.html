@@ -17,10 +17,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Bigyan Budha", "url": "https://bigyanbudha.com.np/", "jobTitle": "Civil Engineering Student", "affiliation": {"@type": "CollegeOrUniversity", "name": "Khwopa Engineering College"}, "knowsAbout": ["Hydrology", "Hydropower", "GIS", "Quantity estimation"], "address": {"@type": "PostalAddress", "addressLocality": "Bhaktapur", "addressCountry": "NP"}, "sameAs": ["https://www.linkedin.com/in/bigyan-budha-b07753379/", "https://github.com/bigyan215"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=86bbb5c0">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=445f88bb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=a3a2d82a">
 <noscript><style>.hero{background:#052529 url(images/terrain.webp) 100% 40px/min(100%,1100px) auto no-repeat}.legend,.fab{display:none}</style></noscript>
 </head>
 <body>
@@ -39,6 +41,7 @@
       <li><a href="#resume">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="seek" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5.500 5.500"/></svg></button>
     <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
   </nav>
 </header>
@@ -66,6 +69,7 @@
     <a href="tools.html"><b>Engineering calculators</b><span>Fourteen tools, from hydropower to land area</span></a>
     <a href="khaka/"><b>Khaka workbench</b><span>RCC design, estimates, survey and exam practice</span></a>
     <a href="hanumante.html"><b>Research</b><span>Hanumante River water quality</span></a>
+    <a href="field.html"><b>Field kit</b><span>River flow, slope and field notes, with no signal</span></a>
     <a href="#resume"><b>CV</b><span>Read it here or download the PDF</span></a>
   </nav>
 
@@ -171,6 +175,17 @@
     </div>
   </section>
 
+  <section id="places" class="in places">
+    <h2>Where the work took me.</h2>
+    <p class="lead">The places I have studied, worked and travelled in. Tap a place to see it.</p>
+    <div class="pmap">
+      <div id="nepal"></div>
+      <ul id="placeList" aria-label="Places"></ul>
+      <div id="placeCard" aria-live="polite"></div>
+    </div>
+    <p class="small">The map is drawn on this site, so it works without internet. Pins show the district, not the exact spot.</p>
+  </section>
+
   <section id="development" class="dev">
     <div class="in">
       <div>
@@ -218,7 +233,7 @@
         <button class="btn" id="contactSubmit" type="submit">Send message</button>
         <p class="note" id="contactStatus" role="status" aria-live="polite">Your message will be sent directly from this form.</p>
       </form>
-      <div class="map"><p><span>Location</span> <b>Bhaktapur, Nepal</b></p><iframe src="https://www.google.com/maps?q=Bhaktapur,Nepal&amp;output=embed" title="Map of Bhaktapur, Nepal" loading="lazy" allowfullscreen></iframe></div>
+      <div class="map"><p><span>Location</span> <b>Bhaktapur, Nepal</b> <a href="https://www.google.com/maps?q=Bhaktapur,Nepal" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
     </div>
   </section>
 </main>
@@ -226,7 +241,7 @@
 <footer>
   <div class="in">
     <span>© <span id="year">2026</span> Bigyan Budha</span>
-    <button id="palBtn" type="button">Quick commands<span class="kbd"> (Ctrl K)</span></button>
+    <button id="palBtn" type="button">Search the site<span class="kbd"> (Ctrl K)</span></button>
     <span>Civil Engineering Student · Nepal</span>
   </div>
 </footer>
@@ -239,10 +254,13 @@
   <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
 </div>
 
-<dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
+<dialog id="pal" aria-label="Search the site"><input id="palInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Search the whole site" aria-label="Search the whole site" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/robot.js?v=0cbd8e8e"></script>
-<script src="js/site.js?v=3c552013"></script>
-<script src="js/terrain.js?v=f5d2409f"></script>
+<script src="js/offline.js?v=87f834e8"></script>
+<script src="js/brain.js?v=f6b2b813"></script>
+<script src="js/robot.js?v=8ee385d2"></script>
+<script src="js/site.js?v=e362d9d7"></script>
+<script src="js/places.js?v=0c5f2db6"></script>
+<script src="js/terrain.js?v=c9842a72"></script>
 </body>
 </html>

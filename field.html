@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-ne-title="फिल्ड किट | Bigyan Budha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field kit | Bigyan Budha</title>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="description" content="River flow by the float method, a phone slope meter and a GPS field notebook that work without internet.">
+<meta name="theme-color" content="#052529">
+<link rel="canonical" href="https://bigyanbudha.com.np/field.html">
+<meta property="og:title" content="Field kit | Bigyan Budha">
+<meta property="og:description" content="River flow by the float method, a phone slope meter and a GPS field notebook that work without internet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bigyan Budha">
+<meta property="og:url" content="https://bigyanbudha.com.np/field.html">
+<meta property="og:image" content="https://bigyanbudha.com.np/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=445f88bb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=a3a2d82a">
+<noscript><style>.fab{display:none}</style></noscript>
+</head>
+<body class="past">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="bar">
+  <nav class="in" aria-label="Main">
+    <a class="brand" href="./">Bigyan Budha</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="./#skills">Skills</a></li>
+      <li><a href="./#background">Education</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="./#resume">Resume</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <button class="seek" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5.500 5.500"/></svg></button>
+    <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="in phead one">
+    <div>
+      <h1>Field kit</h1>
+      <p class="lead">Three tools for the river bank and the hillside. They run on your phone and need no signal.</p>
+      <p class="lead">Everything you type stays on this device. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+  <nav class="in jump" aria-label="On this page"><a href="#float">River flow by float</a><a href="#slope">Slope meter</a><a href="#notes">Field notebook</a></nav>
+  <div class="in kit">
+    <section class="tool" id="float">
+      <h2>River flow by float</h2>
+      <p class="lead">Measure a small river with a tape, a stick and something that floats.</p>
+      <div class="tcols">
+        <form class="calc" id="floatForm" novalidate>
+          <label>Width of the water<span class="unit"><input type="number" id="fW" value="6" min="0" step="any" inputmode="decimal"><i>m</i></span></label>
+          <label>Length the float travels<span class="unit"><input type="number" id="fL" value="10" min="0" step="any" inputmode="decimal"><i>m</i></span></label>
+          <label class="full">River bed<select id="fC"><option value="0.8" selected>Rocky or bouldery (0.8)</option><option value="0.9">Muddy or smooth (0.9)</option></select></label>
+          <fieldset class="full depths"><legend>Depths across the river, at equal steps</legend><div id="fD"></div><p class="ract"><button class="btn line" type="button" id="fAdd">Add a depth</button><button class="btn line" type="button" id="fCut">Remove one</button></p></fieldset>
+          <fieldset class="full depths"><legend>Time the float</legend><p class="clock" id="fClock" role="timer">0.0 s</p><p class="ract"><button class="btn" type="button" id="fGo">Start</button></p><ol id="fRuns" class="runs"></ol></fieldset>
+        </form>
+        <div class="result"><div id="floatOut" role="status"></div><svg class="pic" id="floatPic" viewBox="0 0 320 150" aria-hidden="true"></svg><div class="ract"><button class="btn line" type="button" id="floatSave">Put in the notebook</button></div></div>
+      </div>
+      <details><summary>How to measure</summary><p>Choose a straight part of the river with even flow, and mark two lines across it. Measure the width and depths halfway between them. Drop an orange or a piece of wood a little above the first line. Time it at least three times, at different distances from the bank, and remove any run where it got stuck.</p><p class="formula">Q = C × A × L ÷ t</p><p>The surface moves faster than the water below it, so the speed is multiplied by 0.8 over rocks or 0.9 over mud. These values are from the US EPA guide for volunteers. The method is rough, so use a current meter for design. Never step into a flood, or into fast water above your knees.</p></details>
+    </section>
+    <section class="tool" id="slope">
+      <h2>Slope meter</h2>
+      <p class="lead">Lay the phone flat on a straight board on the slope and read the angle.</p>
+      <div class="tcols">
+        <div>
+          <p class="btns"><button class="btn" type="button" id="sGo">Start the slope meter</button><button class="btn line" type="button" id="sHold" aria-pressed="false" hidden>Hold</button></p>
+          <p class="note" id="sSay" role="status"></p>
+          <h3>No sensor? Type the two distances.</h3>
+          <form class="calc" id="slopeForm" novalidate><label>Rise<span class="unit"><input type="number" id="sR" value="1" min="0" step="any" inputmode="decimal"><i>m</i></span></label><label>Run, measured level<span class="unit"><input type="number" id="sN" value="5" min="0" step="any" inputmode="decimal"><i>m</i></span></label></form>
+        </div>
+        <div class="result"><div id="slopeOut"></div><svg class="pic" id="slopePic" viewBox="0 0 320 150" aria-hidden="true"></svg><div class="ract"><button class="btn line" type="button" id="slopeSave">Put in the notebook</button></div></div>
+      </div>
+      <details><summary>How it works</summary><p>A phone is good to about one degree. To check yours, lay the board on a level table: it should read close to zero. A case or a raised camera can tilt the phone.</p></details>
+    </section>
+    <section class="tool" id="notes">
+      <h2>Field notebook</h2>
+      <p class="lead">Write down what you see, with the time and place.</p>
+      <div class="tcols">
+        <form class="calc" id="noteForm"><label class="full">Point or name<input type="text" id="nName" maxlength="80" autocomplete="off"></label><label class="full">Note<textarea id="nText" maxlength="2000"></textarea></label><p class="ract full"><button class="btn" type="submit">Save with GPS</button><button class="btn line" type="button" id="nPlain">Save without GPS</button></p><p class="note full" id="nSay" role="status"></p></form>
+        <div><p class="count" id="nCount"></p><ul id="nList" class="nlist"></ul><p class="ract"><button class="btn line" type="button" id="nCsv">Save as a CSV file</button></p></div>
+      </div>
+      <p class="fnote">GPS works without internet, but it can take a minute or two under open sky. A CSV file opens in Excel or GIS. Clearing your browser data also clears the notes, so save a file.</p>
+    </section>
+  </div>
+  <section class="next"><div class="in"><h2>Use these in the calculators.</h2><p class="btns"><a class="btn" href="tools.html">Open the calculators</a><a class="btn line" href="khaka/#ground">Mark land by GPS in Khaka</a></p></div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="year">2026</span> Bigyan Budha</span>
+    <button id="palBtn" type="button">Search the site<span class="kbd"> (Ctrl K)</span></button>
+    <span>Civil Engineering Student · Nepal</span>
+  </div>
+</footer>
+
+<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><span class="hi" aria-hidden="true">Hi!! 👋</span><img src="images/chatbot.webp" alt="Chat with Bigyan's AI assistant" width="68" height="68"></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="botStill" type="button" hidden>Stop robot</button><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="asks" id="asks"></div>
+  <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<dialog id="pal" aria-label="Search the site"><input id="palInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Search the whole site" aria-label="Search the whole site" autocomplete="off"><ul id="palList"></ul></dialog>
+
+<script src="js/offline.js?v=87f834e8"></script>
+<script src="js/brain.js?v=f6b2b813"></script>
+<script src="js/robot.js?v=8ee385d2"></script>
+<script src="js/site.js?v=e362d9d7"></script>
+<script src="js/field.js?v=3e2d2105"></script>
+</body>
+</html>
