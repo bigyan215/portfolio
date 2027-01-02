@@ -487,3 +487,4 @@ html.strong{--deep:#000;--mid:#001d21;--rule:#8fd0cc;--soft:#fff;--ice:#fff;--me
 :is(.big1,.big2) .brand{font-size:17.6px}:is(.big1,.big2) header :is(button,a){font-size:17px}
 @media(min-width:821px){:is(.big1,.big2) .hero{height:auto;max-height:none}:is(.big1,.big2) .hero .in{height:auto;min-height:100svh;padding-block:92px 170px}}
 body:has(.deck) :is(.fab,.chat){display:none}
+.lab .tcols>div:first-child>.ract{margin:0 0 24px}
