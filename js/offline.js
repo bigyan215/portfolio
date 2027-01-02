@@ -128,6 +128,7 @@ document.addEventListener('langchange', paint);
 /* ---------- with and without internet ---------- */
 function state(first) {
   var off = !navigator.onLine; document.documentElement.classList.toggle('no-net', off);
+  var g = !off && !first && document.querySelector('.map iframe'); if (g) g.src = g.src;   // load the Google map again once internet is back
   if (off) tell(t('You are offline. The saved pages and tools still work.', 'तपाईं अफलाइन हुनुहुन्छ। सुरक्षित पृष्ठ र उपकरण चल्छन्।')); else if (!first) tell(t('You are back online.', 'इन्टरनेट फेरि आयो।'), 4);
   paint();
 }

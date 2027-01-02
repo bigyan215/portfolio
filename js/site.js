@@ -109,6 +109,7 @@ var P = [
 ["My hometown, and the places I have studied, worked and travelled in. Tap a place to see it.", "मेरो गृहजिल्ला, र मैले पढेका, काम गरेका र घुमेका ठाउँहरू। हेर्न कुनै ठाउँ छुनुहोस्।"],
 ["The map is drawn on this site, so it works without internet. Pins show the district, not the exact spot.", "यो नक्सा यही साइटमा बनाइएको हो, त्यसैले इन्टरनेटबिना चल्छ। चिन्हले जिल्ला देखाउँछ, ठ्याक्कै ठाउँ होइन।"],
 ["Open in Google Maps", "गुगल म्यापमा खोल्नुहोस्"],
+["The Google map needs internet. The map of Nepal on this page works without it.", "गुगल म्यापलाई इन्टरनेट चाहिन्छ। यस पृष्ठको नेपालको नक्सा इन्टरनेटबिना चल्छ।"],
 ["Run the plant", "विद्युतगृह चलाउनुहोस्"],
 ["Run the power plant", "विद्युतगृह चलाउनुहोस्"],
 ["Run the power plant yourself.", "विद्युतगृह आफैँ चलाउनुहोस्।"],
@@ -880,7 +881,7 @@ if (strip) {
 /* ---------- search the whole site. The word list is made by build-offline.js and saved for offline use ---------- */
 var INDEX = null;
 function words() {
-  return INDEX = INDEX || new Promise(function (ok, no) { var e = document.createElement('script'); e.src = 'js/search-index.js?v=4990ceaf'; e.onload = function () { ok(prep(window.SITE_INDEX)); }; e.onerror = function () { INDEX = null; no(new Error('no index')); }; document.head.appendChild(e); });
+  return INDEX = INDEX || new Promise(function (ok, no) { var e = document.createElement('script'); e.src = 'js/search-index.js?v=777dbe6a'; e.onload = function () { ok(prep(window.SITE_INDEX)); }; e.onerror = function () { INDEX = null; no(new Error('no index')); }; document.head.appendChild(e); });
 }
 function prep(x) {   // one entry for each part of a page, in both languages
   var all = []; x.forEach(function (p) { p[2].forEach(function (s) { var tn = ne(s[1]) || '', body = s[2].map(function (b) { return [b, ne(b) || '']; }); all.push({ url: p[0] + s[0], page: p[1], t: s[1], tn: tn, body: body, tl: (s[1] + ' ' + tn).toLowerCase(), bl: body.map(function (b) { return (b[0] + ' ' + b[1]).toLowerCase(); }), pl: p[1].toLowerCase() }); }); });
