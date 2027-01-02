@@ -18,7 +18,7 @@ var HOT = {
 };
 // key, district, pin x, pin y, name, text, pictures, link
 var PLACES = [
-  ['humla', 'humla', 307, 142, ['Humla, my hometown', 'हुम्ला, मेरो गृहजिल्ला'], ['I come from Adanchuli-02, Humla, in the mountains of north-west Nepal.', 'मेरो घर नेपालको उत्तर-पश्चिमी पहाडी जिल्ला हुम्लाको अदानचुली-०२ मा हो।'], ['me/humla']],
+  ['humla', 'humla', 307, 142, ['Adanchuli-02, Humla, My Hometown', 'अदानचुली-०२, हुम्ला, मेरो घर'], ['My home, in the mountains of north-west Nepal.', 'नेपालको उत्तर-पश्चिमी पहाडमा रहेको मेरो घर।'], ['me/humla']],
   ['taplejung', 'taplejung', 1112, 582, ['Taplejung', 'ताप्लेजुङ'], ['Site of our final year project, the Upper Tawa Khola hydropower study.', 'हाम्रो अन्तिम वर्षको परियोजना, माथिल्लो तावा खोला जलविद्युत अध्ययनको स्थल।'], ['site/valley', 'site/crossing'], ['upper-tawa.html', 'See the project', 'आयोजना हेर्नुहोस्']],
   ['bhaktapur', 'bhaktapur', 794, 529, ['Bhaktapur', 'भक्तपुर'], ['My college, Khwopa Engineering College, and the Hanumante River research.', 'मेरो कलेज, ख्वप इन्जिनियरिङ कलेज, र हनुमन्ते नदी अनुसन्धान।'], ['me/formal', 'me/red'], ['hanumante.html', 'See the research', 'अनुसन्धान हेर्नुहोस्']],
   ['malekhu', 'dhading', 722, 505, ['Malekhu, Dhading', 'मलेखु, धादिङ'], ['Geology field visit: rocks, slopes and field notes.', 'भूगर्भ फिल्ड भ्रमण: चट्टान, भिरालो र टिपोट।'], ['me/vest', 'me/slope']],
