@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-ne-title="कार्य डेस्क | Bigyan Budha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work desk | Bigyan Budha</title>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="description" content="Planning tools that work without internet: draw a catchment on a height map, turn flow data into a flow-duration curve, size village water, see sun and shade, and change Nepali dates.">
+<meta name="theme-color" content="#052529">
+<link rel="canonical" href="https://bigyanbudha.com.np/desk.html">
+<meta property="og:title" content="Work desk | Bigyan Budha">
+<meta property="og:description" content="Planning tools that work without internet: draw a catchment on a height map, turn flow data into a flow-duration curve, size village water, see sun and shade, and change Nepali dates.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bigyan Budha">
+<meta property="og:url" content="https://bigyanbudha.com.np/desk.html">
+<meta property="og:image" content="https://bigyanbudha.com.np/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=445f88bb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=116464b6">
+<script src="js/comfort.js?v=cf61ffc6"></script>
+<noscript><style>.fab{display:none}</style></noscript>
+</head>
+<body class="past">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="bar">
+  <nav class="in" aria-label="Main">
+    <a class="brand" href="./">Bigyan Budha</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="./#skills">Skills</a></li>
+      <li><a href="./#background">Education</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="./#resume">Resume</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <button class="seek" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5.500 5.500"/></svg></button>
+    <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="in phead one"><div>
+    <h1>Work desk</h1>
+    <p class="lead">Five tools for planning: catchments, river flow, village water, sunlight and dates.</p>
+  </div></section>
+  <nav class="in jump" aria-label="On this page"><a href="#catch">Draw a catchment</a><a href="#flow">Flow data</a><a href="#village">Water for a village</a><a href="#sun">Sun and shade</a><a href="#dates">Nepali dates</a></nav>
+  <div class="in kit desk">
+    <section class="tool" id="catch">
+      <h2>Draw a catchment</h2>
+      <p class="lead">Tap a stream on the height map. The land that drains to that point turns orange.</p>
+      <div class="tcols">
+        <div><canvas id="catchPic" class="labpic" width="381" height="195" role="img" aria-label="Height map with streams"></canvas><p class="ract"><button class="btn line" type="button" id="cNext" disabled>Show another stream</button></p></div>
+        <div class="result"><div id="catchOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The map is the same height model as on the home page, as a grid of 381 by 195 cells. Pits are filled first. Then each cell sends its water to the steepest of its eight neighbours (the D8 method), and the program collects every cell above your point. The dark line is the longest path of the water.</p><p>Sizes are shares of this map, not km². The catchment areas of the project were measured in ArcGIS Pro.</p></details>
+    </section>
+    <section class="tool" id="flow">
+      <h2>Your flow data to a curve</h2>
+      <p class="lead">Paste daily flows or open a CSV file. Get the flow-duration curve and the flow at any exceedance.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="fdPic" viewBox="0 0 640 336" role="img" aria-label="Flow-duration curve of your data"></svg><form class="calc" novalidate><label class="full">Exceedance<input type="range" id="fdP" min="1" max="100" step="1" value="40"><output id="fdPv" for="fdP"></output></label><label class="full">Flow values, one line for each day<textarea id="fdText" spellcheck="false"></textarea></label><p class="ract full"><label class="btn line pick">Open a CSV file<input type="file" id="fdFile" accept=".csv,.txt,text/csv,text/plain"></label><button class="btn line" type="button" id="fdTry">Use the example</button></p></form></div>
+        <div class="result"><div id="fdOut" role="status"></div><div class="ract"><button class="btn line" type="button" id="fdSave">Save the curve (CSV)</button></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The last number on each line is read as the flow, so a date can stand before it. The values are put in order from high to low, and each one gets an exceedance.</p><p class="formula">P = m ÷ (n + 1) × 100</p><p>The first values are made up. They are not measurements from any river. Your file stays on this device.</p></details>
+    </section>
+    <section class="tool" id="village">
+      <h2>Water for a village</h2>
+      <p class="lead">Will the spring be enough in twenty years, and how big must the tank be?</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="vilPic" viewBox="0 0 640 330" role="img" aria-label="Water used in each hour, the spring, and the water in the tank"></svg><form class="calc" novalidate><label>People now<span class="unit"><input type="number" id="vN" value="400" min="1" max="100000" step="any" inputmode="decimal"><i>people</i></span></label><label>Growth in a year<span class="unit"><input type="number" id="vG" value="1" min="0" max="10" step="any" inputmode="decimal"><i>%</i></span></label><label>Plan for<span class="unit"><input type="number" id="vY" value="20" min="0" max="50" step="any" inputmode="decimal"><i>years</i></span></label><label>Water for each person<span class="unit"><input type="number" id="vL" value="45" min="10" max="300" step="any" inputmode="decimal"><i>L/day</i></span></label><label>School students<span class="unit"><input type="number" id="vK" value="100" min="0" max="20000" step="any" inputmode="decimal"><i>people</i></span></label><label>Flow of the spring<span class="unit"><input type="number" id="vQ" value="0.35" min="0.001" max="1000" step="any" inputmode="decimal"><i>L/s</i></span></label></form></div>
+        <div class="result"><div id="vilOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The people grow by the same share each year. A student uses 10 litres a day. Most water is used from 5 to 12 in the morning: 25% from 5 to 7, 35% from 7 to 12, 20% from 12 to 17 and 20% from 17 to 19.</p><p class="formula">P = P₀ (1 + r)<sup>n</sup></p><p>The 45 litres, the 10 litres and the hours are example values for public taps. Use the values that your water office asks for, and measure the spring in the driest month. Leaks and animals are not counted.</p></details>
+    </section>
+    <section class="tool" id="sun">
+      <h2>Sun and shade</h2>
+      <p class="lead">See where the shadow of a house or wall falls, on any day and hour.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="sunPic" viewBox="0 0 640 360" role="img" aria-label="Plan of a house seen from above, with the path of the sun and the shadow"></svg><form class="calc" novalidate><label class="full">Time<input type="range" id="uT" min="5" max="19" step="0.25" value="10"><output id="uTv" for="uT"></output></label><label class="full">Day of the year<input type="range" id="uD" min="1" max="365" step="1" value="1"><output id="uDv" for="uD"></output></label><label class="full">Place<select id="uP"><option value="27.672,85.428" selected>Bhaktapur</option><option value="29.97,81.82">Simikot, Humla</option><option value="27.35,87.67">Taplejung</option><option value="28.21,83.99">Pokhara</option><option value="28.05,81.62">Nepalgunj</option></select></label><label>Height of the building<span class="unit"><input type="number" id="uH" value="9" min="0.1" max="500" step="any" inputmode="decimal"><i>m</i></span></label></form></div>
+        <div class="result"><div id="sunOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The position of the sun comes from the NOAA equations, in Nepal time. In the picture the house is seen from above, and the sun is nearer to the middle when it is higher. The shadow in the picture is cut short when it is very long.</p></details>
+    </section>
+    <section class="tool" id="dates">
+      <h2>Nepali dates and work days</h2>
+      <p class="lead">Change a date between Nepali and English, and find the day a job will end.</p>
+      <div class="tcols">
+        <div><form class="calc" novalidate><label class="full">English date<input type="date" id="dA" min="1943-04-14" max="2034-04-13"></label><fieldset class="full depths three"><legend>Nepali date</legend><div><label>Year<select id="dY"></select></label><label>Month<select id="dM"></select></label><label>Day<select id="dD"></select></label></div></fieldset><label>Work days needed<span class="unit"><input type="number" id="dN" value="45" min="1" max="3000" step="any" inputmode="decimal"><i>days</i></span></label><label>Festival days off<span class="unit"><input type="number" id="dH" value="0" min="0" max="1000" step="any" inputmode="decimal"><i>days</i></span></label><label class="full tick"><input type="checkbox" id="dSat" checked> <span>No work on Saturday</span></label><label class="full tick"><input type="checkbox" id="dSun"> <span>No work on Sunday</span></label></form></div>
+        <div class="result"><div id="dateOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The Nepali months have 29 to 32 days and follow no simple rule, so the page keeps a table for the years 2000 to 2090. Two open calendar programs give the same table. The official calendar can still change a future year, so check important dates.</p><p>The first day counts as a work day. Festival days are added to the work days, so count only those that fall on a work day.</p></details>
+    </section>
+  </div>
+  <section class="next"><div class="in"><h2>Try the numbers yourself.</h2><p class="btns"><a class="btn" href="tools.html">Open the calculators</a><a class="btn line" href="lab.html">Open the learning lab</a></p></div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="year">2026</span> Bigyan Budha</span>
+    <button id="palBtn" type="button">Search the site<span class="kbd"> (Ctrl K)</span></button>
+    <span>Civil Engineering Student · Nepal</span>
+  </div>
+</footer>
+
+<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><span class="hi" aria-hidden="true">Hi!! 👋</span><img src="images/chatbot.webp" alt="Chat with Bigyan's AI assistant" width="68" height="68"></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="botStill" type="button" hidden>Stop robot</button><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="asks" id="asks"></div>
+  <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<dialog id="pal" aria-label="Search the site"><input id="palInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Search the whole site" aria-label="Search the whole site" autocomplete="off"><ul id="palList"></ul></dialog>
+
+<script src="js/offline.js?v=6dfd88df"></script>
+<script src="js/brain.js?v=28862041"></script>
+<script src="js/robot.js?v=8ee385d2"></script>
+<script src="js/site.js?v=6c51f8de"></script>
+<script src="js/kit.js?v=8be10d09"></script>
+<script src="js/desk.js?v=ee14a539"></script>
+</body>
+</html>

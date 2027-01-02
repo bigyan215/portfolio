@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning lab | Bigyan Budha</title>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<meta name="description" content="Three civil engineering experiments that work without internet: a storm and the flood it makes, a building in an earthquake, and an ogee weir shape for CAD.">
+<meta name="description" content="Seven civil engineering experiments that work without internet: a storm and its flood, a building in an earthquake, an ogee weir for CAD, sand in a settling basin, water hammer, a hillside in the rain and a truss bridge.">
 <meta name="theme-color" content="#052529">
 <link rel="canonical" href="https://bigyanbudha.com.np/lab.html">
 <meta property="og:title" content="Learning lab | Bigyan Budha">
-<meta property="og:description" content="Three civil engineering experiments that work without internet: a storm and the flood it makes, a building in an earthquake, and an ogee weir shape for CAD.">
+<meta property="og:description" content="Seven civil engineering experiments that work without internet: a storm and its flood, a building in an earthquake, an ogee weir for CAD, sand in a settling basin, water hammer, a hillside in the rain and a truss bridge.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bigyan Budha">
 <meta property="og:url" content="https://bigyanbudha.com.np/lab.html">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=445f88bb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=649f2889">
+<link rel="stylesheet" href="css/site.css?v=116464b6">
 <script src="js/comfort.js?v=cf61ffc6"></script>
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
@@ -49,9 +49,9 @@
 <main id="main">
   <section class="in phead one"><div>
     <h1>Learning lab</h1>
-    <p class="lead">Three experiments about rain, earthquakes and weirs. Change a number and watch what happens.</p>
+    <p class="lead">Seven experiments about water, hills, bridges and earthquakes. Change a number and watch what happens.</p>
   </div></section>
-  <nav class="in jump" aria-label="On this page"><a href="#storm">Storm and river</a><a href="#shake">Building in an earthquake</a><a href="#ogee">Weir shape for CAD</a></nav>
+  <nav class="in jump" aria-label="On this page"><a href="#storm">Storm and river</a><a href="#shake">Building in an earthquake</a><a href="#ogee">Weir shape for CAD</a><a href="#sand">Sand in the basin</a><a href="#hammer">Water hammer</a><a href="#slip">Hillside in the rain</a><a href="#truss">Truss bridge</a></nav>
   <div class="in kit lab">
     <section class="tool" id="storm">
       <h2>From a storm to a flood</h2>
@@ -85,6 +85,42 @@
       </div>
       <details><summary>How it works</summary><p>The curve is the WES shape for an upright upstream face. It follows the underside of the falling water. The crest is the point 0, 0, and the units are metres.</p><p class="formula">x<sup>1.85</sup> = 2 × Hd<sup>0.85</sup> × y</p><p>The first height is the one from our Upper Tawa weir. The head and the slope are examples. The shape has no toe curve, floor or stability check.</p></details>
     </section>
+    <section class="tool" id="sand">
+      <h2>Catch the sand</h2>
+      <p class="lead">Sand wears out a turbine. Send grains through our settling basin and see which ones sink in time.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="sandPic" viewBox="0 0 640 300" role="img" aria-label="Side view of the settling basin with sand grains sinking"></svg><form class="calc" novalidate><label class="full">Size of the sand<input type="range" id="sD" min="0.03" max="1" step="0.01" value="0.2"><output id="sDv" for="sD"></output></label><label class="full">Flow<input type="range" id="sQ" min="0.5" max="3.72" step="0.01" value="3.72"><output id="sQv" for="sQ"></output></label><label class="full">Bays in use<select id="sB"><option value="2" selected>Both</option><option value="1">One, the other is being cleaned</option></select></label></form></div>
+        <div class="result"><div id="sandOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The basin has the plan size of our design: two bays, each 5 m wide and 38 m long. The sinking speed is from the Ferguson and Church equation, in water at 10 °C.</p><p class="formula">Caught = 1 − e<sup>−wA ÷ Q</sup></p><p>This is a quick check by the Vetter formula. It leaves out the inlet shape and the flushing. The picture is not to scale.</p></details>
+    </section>
+    <section class="tool" id="hammer">
+      <h2>Shut the valve too fast</h2>
+      <p class="lead">Moving water is heavy. Stop it suddenly and a pressure wave runs up the penstock.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="hamPic" viewBox="0 0 640 356" role="img" aria-label="Penstock with the pressure wave, and a graph of the head at the valve"></svg><p class="ract"><button class="btn" type="button" id="hmGo">Shut the valve</button></p><form class="calc" novalidate><label class="full">The valve shuts in<input type="range" id="hmT" min="0.2" max="20" step="0.1" value="6"><output id="hmTv" for="hmT"></output></label><label class="full">Flow before it shuts<input type="range" id="hmQ" min="0.3" max="3.72" step="0.01" value="3.72"><output id="hmQv" for="hmQ"></output></label><label class="full">Speed of the wave<select id="hmA"><option value="1000" selected>1000 m/s, a usual value for steel pipe</option><option value="1200">1200 m/s, thick pipe</option><option value="400">400 m/s, plastic pipe</option></select></label></form></div>
+        <div class="result"><div id="hamOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The pipe is our penstock: 395 m long and 1.4 m in diameter, under 169 m of gross head. The surge pipe stops the wave at the top. L is the length and a is the speed of the wave.</p><p class="formula">Fast: aV ÷ g &nbsp; Slow: 2LV ÷ (gT)</p><p>Friction is left out, so the wave does not die away here as it does in a real pipe. A real Pelton turbine turns the jets away first and shuts its nozzles slowly. This is not the design check of the project.</p></details>
+    </section>
+    <section class="tool" id="slip">
+      <h2>A hillside in the rain</h2>
+      <p class="lead">Rain fills the soil with water until the hill cannot hold. Find the point where it slides.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="slipPic" viewBox="0 0 640 340" role="img" aria-label="Soil on a slope of rock, with water in the soil"></svg><form class="calc" novalidate><label class="full">Water in the soil<input type="range" id="lM" min="0" max="100" step="1" value="20"><output id="lMv" for="lM"></output></label><label>Slope angle<span class="unit"><input type="number" id="lB" value="32" min="5" max="60" step="any" inputmode="decimal"><i>°</i></span></label><label>Depth of the soil<span class="unit"><input type="number" id="lZ" value="2" min="0.5" max="20" step="any" inputmode="decimal"><i>m</i></span></label><label>Cohesion<span class="unit"><input type="number" id="lC" value="4" min="0" max="100" step="any" inputmode="decimal"><i>kPa</i></span></label><label>Friction angle<span class="unit"><input type="number" id="lP" value="30" min="5" max="45" step="any" inputmode="decimal"><i>°</i></span></label><label class="full tick"><input type="checkbox" id="lR"> <span>Trees with roots (adds 5 kPa here)</span></label></form></div>
+        <div class="result"><div id="slipOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The soil is a layer of even depth on rock, and the slope is long. Above 1 the soil stands, and below 1 it slides. m is the share of the soil depth that is full of water.</p><p class="formula">FS = (c + (γ − m γ<sub>w</sub>) z cos²β tan φ) ÷ (γ z sin β cos β)</p><p>The soil weighs 19 kN/m³. The 5 kPa for roots is an example, because real roots differ a lot. Never judge a real hillside from this page.</p></details>
+    </section>
+    <section class="tool" id="truss">
+      <h2>Load a truss bridge</h2>
+      <p class="lead">Move the load along the bridge. Thick bars work hardest.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="trussPic" viewBox="0 0 640 290" role="img" aria-label="Truss bridge with the force in each bar"></svg><p class="tkey"><span class="k-pull">Pull (tension)</span><span class="k-push">Push (compression)</span><span class="k-zero">No force</span></p><form class="calc" novalidate><label class="full">Place of the load<input type="range" id="bX" min="0" max="100" step="0.5" value="50"><output id="bXv" for="bX"></output></label><label class="full">Shape of the truss<select id="bT"><option value="pratt" selected>Pratt</option><option value="howe">Howe</option><option value="warren">Warren</option></select></label><label>Span<span class="unit"><input type="number" id="bS" value="30" min="6" max="100" step="any" inputmode="decimal"><i>m</i></span></label><label>Height of the truss<span class="unit"><input type="number" id="bH" value="5" min="1" max="20" step="any" inputmode="decimal"><i>m</i></span></label><label>Moving load<span class="unit"><input type="number" id="bP" value="100" min="0" max="2000" step="any" inputmode="decimal"><i>kN</i></span></label><label>Weight of the bridge<span class="unit"><input type="number" id="bW" value="5" min="0" max="100" step="any" inputmode="decimal"><i>kN/m</i></span></label></form></div>
+        <div class="result"><div id="trussOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>Each joint is solved for balance, left to right and up to down. The bars are pinned at the joints, one end of the bridge can roll, and all loads sit on the lower joints.</p><p>One truss carries the whole load here. The bar sizes, buckling and joints are not checked.</p></details>
+    </section>
   </div>
   <section class="next"><div class="in"><h2>Try the numbers yourself.</h2><p class="btns"><a class="btn" href="tools.html">Open the calculators</a><a class="btn line" href="words.html">Look up a word</a></p></div></section>
 </main>
@@ -110,7 +146,9 @@
 <script src="js/offline.js?v=6dfd88df"></script>
 <script src="js/brain.js?v=28862041"></script>
 <script src="js/robot.js?v=8ee385d2"></script>
-<script src="js/site.js?v=fcb19345"></script>
+<script src="js/site.js?v=6c51f8de"></script>
 <script src="js/lab.js?v=7c5e008b"></script>
+<script src="js/kit.js?v=8be10d09"></script>
+<script src="js/lab2.js?v=4283703d"></script>
 </body>
 </html>
