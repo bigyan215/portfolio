@@ -688,7 +688,124 @@ var P = [
 ["Sundarbasti","सुन्दरबस्ती"],
 ["Lokhanthali","लोकन्थली"],
 ["Jadibuti","जडीबुटी"],
-["Civil Engineering Student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"]
+["Civil Engineering Student · Nepal","सिभिल इन्जिनियरिङ विद्यार्थी · नेपाल"],
+/* second round: lab, words, sheet, slide show, job match, contact card, water check */
+["Learning lab", "सिकाइ प्रयोगशाला"],
+["Three experiments about rain, earthquakes and weirs. Change a number and watch what happens.", "वर्षा, भूकम्प र वियरका तीन प्रयोग। सङ्ख्या बदल्नुहोस् र के हुन्छ हेर्नुहोस्।"],
+["Storm and river", "वर्षा र नदी"],
+["Share of the year", "वर्षको भाग"],
+["Building in an earthquake", "भूकम्पमा भवन"],
+["Weir shape for CAD", "CAD का लागि वियरको आकार"],
+["From a storm to a flood", "वर्षादेखि बाढीसम्म"],
+["Rain falls on a catchment. See how high the river rises, and when.", "जलाधारमा पानी पर्छ। नदी कति बढ्छ र कहिले बढ्छ हेर्नुहोस्।"],
+["Rain", "वर्षा"],
+["The rain lasts", "वर्षा हुने समय"],
+["Time of concentration", "कन्सन्ट्रेसन समय"],
+["Ground cover", "जमिनको प्रकार"],
+["Forest (curve number 60)", "वन (कर्भ नम्बर ६०)"],
+["Farmland (curve number 75)", "खेतबारी (कर्भ नम्बर ७५)"],
+["Bare steep ground (curve number 86)", "नाङ्गो भिरालो जमिन (कर्भ नम्बर ८६)"],
+["Town with roofs and roads (curve number 94)", "छाना र सडक भएको सहर (कर्भ नम्बर ९४)"],
+["Keep this curve to compare", "तुलना गर्न यो रेखा राख्नुहोस्"],
+["The curve number method takes away the rain that the ground holds. The rest becomes a flood by the SCS triangular unit hydrograph.", "कर्भ नम्बर विधिले जमिनले सोस्ने वर्षा घटाउँछ। बाँकी वर्षा SCS त्रिकोणीय युनिट हाइड्रोग्राफबाट बाढी बन्छ।"],
+["Time of concentration is how long water takes from the farthest point of the catchment to the river gauge. The curve numbers here are typical values. This is an example catchment, not our project, and the rain is taken as steady.", "कन्सन्ट्रेसन समय भनेको जलाधारको सबैभन्दा टाढाको बिन्दुबाट नदी मापन स्थानसम्म पानी आइपुग्ने समय हो। यहाँका कर्भ नम्बर सामान्य मान हुन्। यो उदाहरणको जलाधार हो, हाम्रो आयोजना होइन, र वर्षा एकनास मानिएको छ।"],
+["A building in an earthquake", "भूकम्पमा एउटा भवन"],
+["Every building has its own beat. When the ground shakes at the same beat, the building moves much more.", "हरेक भवनको आफ्नै ताल हुन्छ। जमिन त्यही तालमा हल्लियो भने भवन धेरै बढी हल्लिन्छ।"],
+["Number of storeys", "तलाको सङ्ख्या"],
+["One push of the ground takes", "जमिनको एक धक्काको समय"],
+["Height of one storey", "एक तलाको उचाइ"],
+["Soil", "माटो"],
+["A: stiff or hard", "A: कडा"],
+["B: medium", "B: मध्यम"],
+["C: soft", "C: नरम"],
+["D: very soft, as in the Kathmandu Valley", "D: धेरै नरम, जस्तै काठमाडौँ उपत्यका"],
+["The period of a concrete frame building comes from the Nepal code NBC 105:2020, and the code adds 25% to it. H is the height in metres.", "कंक्रिट फ्रेम भवनको आवर्तकाल नेपाल संहिता NBC 105:2020 बाट लिइएको छ, र संहिताले त्यसमा २५% थप्छ। H मिटरमा उचाइ हो।"],
+["The movement is the steady shaking of a single mass with 5% damping, drawn much larger than real. A real earthquake mixes many beats and is short, so a real building moves less than this at resonance. Do not use it for design.", "चाल ५% ड्याम्पिङ भएको एउटै पिण्डको निरन्तर कम्पन हो, र वास्तविकभन्दा धेरै ठूलो बनाएर देखाइएको छ। वास्तविक भूकम्पमा धेरै ताल मिसिएका हुन्छन् र छोटो हुन्छ, त्यसैले रेजोनेन्समा वास्तविक भवन योभन्दा कम हल्लिन्छ। डिजाइनमा प्रयोग नगर्नुहोस्।"],
+["Draw an ogee weir for CAD", "CAD का लागि ओजी वियर कोर्नुहोस्"],
+["Give the height and the design head. Get the true curve, and a file for AutoCAD.", "उचाइ र डिजाइन हेड दिनुहोस्। वास्तविक वक्र र CAD मा खोल्न मिल्ने फाइल पाउनुहोस्।"],
+["Height of the weir", "वियरको उचाइ"],
+["Design head over the crest", "क्रेस्टमाथिको डिजाइन हेड"],
+["Downstream face, run for 1 m of fall", "तल्लो सतह, १ m झर्दा तेर्सो"],
+["Save the DXF file", "DXF फाइल सुरक्षित गर्नुहोस्"],
+["Save the points (CSV)", "बिन्दुहरू सुरक्षित गर्नुहोस् (CSV)"],
+["The curve is the WES shape for an upright upstream face. It follows the underside of the falling water. The crest is the point 0, 0, and the units are metres.", "यो वक्र ठाडो माथिल्लो सतहका लागि WES आकार हो। यो झर्ने पानीको तल्लो सतहसँगै जान्छ। क्रेस्ट ०, ० बिन्दु हो र एकाइ मिटर हो।"],
+["The first height is the one from our Upper Tawa weir. The head and the slope are examples. The shape has no toe curve, floor or stability check.", "सुरुको उचाइ हाम्रो माथिल्लो तावा वियरको हो। हेड र ढलान उदाहरण हुन्। यसमा टो वक्र, भुइँ वा स्थिरता जाँच छैन।"],
+["Look up a word", "शब्द खोज्नुहोस्"],
+["Water and rivers", "पानी र नदी"],
+["Structures and soil", "संरचना र माटो"],
+["Survey, maps and cost", "सर्भे, नक्सा र लागत"],
+["Engineering words", "इन्जिनियरिङ शब्द"],
+["Simple meanings in English and Nepali, for students, site workers and families.", "विद्यार्थी, साइटका कामदार र परिवारका लागि अङ्ग्रेजी र नेपालीमा सरल अर्थ।"],
+["Test yourself", "आफैँलाई जाँच्नुहोस्"],
+["Find a word", "शब्द खोज्नुहोस्"],
+["See these words at work.", "यी शब्द काममा हेर्नुहोस्।"],
+["Open the learning lab", "सिकाइ प्रयोगशाला खोल्नुहोस्"],
+["Vertical 2-jet Pelton turbines", "ठाडा २-जेट पेल्टन टर्बाइन"],
+["One-page project sheet", "एकपाने आयोजना विवरण"],
+["Print it, or choose Save as PDF in the print window. It fits one A4 page.", "छाप्नुहोस्, वा प्रिन्ट विन्डोमा Save as PDF छान्नुहोस्। यो एउटा A4 पानामा अट्छ।"],
+["Print or save as PDF", "छाप्नुहोस् वा PDF बनाउनुहोस्"],
+["Open the slide show", "स्लाइड शो खोल्नुहोस्"],
+["Run-of-river hydropower in Taplejung, Nepal. Final year pre-feasibility study, Khwopa Engineering College.", "ताप्लेजुङ, नेपालको नदी प्रवाही जलविद्युत। अन्तिम वर्षको पूर्व-सम्भाव्यता अध्ययन, ख्वप इन्जिनियरिङ कलेज।"],
+["Main structures", "मुख्य संरचना"],
+["My part", "मेरो भूमिका"],
+["Catchment from a DEM in ArcGIS Pro", "ArcGIS Pro मा DEM बाट जलाधार"],
+["Design flow from four gauging stations, by the PCAR and CAR methods", "चार मापन केन्द्रबाट PCAR र CAR विधिले डिजाइन प्रवाह"],
+["100-year flood at both ends of the scheme in HEC-RAS", "HEC-RAS मा आयोजनाका दुवै छेउमा १०० वर्षे बाढी"],
+["Layout drawn in AutoCAD", "AutoCAD मा कोरिएको लेआउट"],
+["Civil engineering student, graduating May 2027", "सिभिल इन्जिनियरिङ विद्यार्थी, सन् २०२७ मे मा स्नातक"],
+["A run-of-river study in Taplejung, Nepal", "ताप्लेजुङ, नेपालको नदी प्रवाही अध्ययन"],
+["Bigyan Budha, team leader, and a group of five. Khwopa Engineering College.", "बिज्ञान बुढा, टोली नेता, र पाँच जनाको समूह। ख्वप इन्जिनियरिङ कलेज।"],
+["The idea", "विचार"],
+["Take water from the Tawa Khola at a weir.", "तावा खोलाबाट वियरमा पानी लिने।"],
+["Carry it 2768 m along the valley in a pipe.", "पाइपबाट उपत्यकाको छेउ हुँदै २७६८ m लैजाने।"],
+["Drop it 169 m to two Pelton turbines.", "१६९ m तल दुई पेल्टन टर्बाइनमा झार्ने।"],
+["Give the water back to the river.", "पानी नदीमै फर्काउने।"],
+["The catchment", "जलाधार"],
+["At the powerhouse", "विद्युतगृहमा"],
+["How much water is there?", "पानी कति छ?"],
+["The Tawa Khola has no gauge at our site. We estimated its flow from four rivers that have stations.", "हाम्रो स्थानमा तावा खोलाको मापन केन्द्र छैन। केन्द्र भएका चार नदीबाट प्रवाह अनुमान गऱ्यौँ।"],
+["The design flow is there for about 146 days a year.", "डिजाइन प्रवाह वर्षमा करिब १४६ दिन पाइन्छ।"],
+["At the river", "नदीमा"],
+["Down to the powerhouse", "विद्युतगृहसम्म"],
+["Is it safe in a flood?", "बाढीमा सुरक्षित छ?"],
+["We ran the 100-year flood in HEC-RAS. Darker blue is deeper water.", "हामीले HEC-RAS मा १०० वर्षे बाढी चलायौँ। गाढा नीलो भनेको गहिरो पानी हो।"],
+["What the plant gives", "विद्युतगृहले के दिन्छ"],
+["What I did", "मैले के गरेँ"],
+["Led the team and kept the milestones.", "टोलीको नेतृत्व गरेँ र समयतालिका मिलाएँ।"],
+["Kept the documents together across hydrology, hydraulics and layout.", "जलविज्ञान, हाइड्रोलिक्स र लेआउटका कागजात मिलाएर राखेँ।"],
+["What comes next", "अब के हुन्छ"],
+["The technical and economic assessment is still going on.", "प्राविधिक र आर्थिक मूल्याङ्कन अझै चलिरहेको छ।"],
+["Thank you. Any questions?", "धन्यवाद। केही प्रश्न छ?"],
+["Project slide show", "आयोजनाको स्लाइड शो"],
+["Ten slides for an interview or a class. Use the arrow keys, or swipe on a phone.", "अन्तर्वार्ता वा कक्षाका लागि दस स्लाइड। एरो की थिच्नुहोस्, वा फोनमा औँलाले सार्नुहोस्।"],
+["Need it on paper?", "कागजमा चाहियो?"],
+["Open the one-page sheet", "एकपाने विवरण खोल्नुहोस्"],
+["A storm, an earthquake and a weir to play with", "वर्षा, भूकम्प र वियरका प्रयोग"],
+["Simple meanings in English and Nepali", "अङ्ग्रेजी र नेपालीमा सरल अर्थ"],
+["Ten slides, and a one-page sheet to print", "दस स्लाइड, र छाप्न मिल्ने एकपाने विवरण"],
+["Does he fit your job?", "तपाईंको जागिरमा मिल्छ?"],
+["Paste a vacancy. See which needs have proof on this site, and which do not.", "जागिरको सूचना टाँस्नुहोस्। कुन आवश्यकताको प्रमाण यस साइटमा छ र कुनको छैन हेर्नुहोस्।"],
+["Text of the vacancy", "जागिरको विवरण"],
+["Check the fit", "जाँच्नुहोस्"],
+["Try an example", "उदाहरण हेर्नुहोस्"],
+["The text stays on your device. The check looks for common civil engineering words, so please read the CV too.", "यो विवरण तपाईंकै उपकरणमा रहन्छ। यसले सिभिल इन्जिनियरिङका सामान्य शब्द मात्र खोज्छ, त्यसैले CV पनि पढ्नुहोस्।"],
+["Keep my contact", "मेरो सम्पर्क राख्नुहोस्"],
+["Point a phone camera at the code, or save the card on this device.", "फोनको क्यामेराले कोड हेर्नुहोस्, वा यही उपकरणमा कार्ड सुरक्षित गर्नुहोस्।"],
+["Save the contact card", "सम्पर्क कार्ड सुरक्षित गर्नुहोस्"],
+["Slide show", "स्लाइड शो"],
+["Print one page", "एक पाना छाप्नुहोस्"],
+["Check your water", "आफ्नो पानी जाँच्नुहोस्"],
+["Check your own water.", "आफ्नै पानी जाँच्नुहोस्।"],
+["Type the readings from your test report. Leave the others empty.", "परीक्षण प्रतिवेदनका मापन लेख्नुहोस्। अरू खाली छोड्नुहोस्।"],
+["Turbidity", "धमिलोपन"],
+["Iron", "फलाम"],
+["Chloride", "क्लोराइड"],
+["Hardness", "कडापन"],
+["Arsenic", "आर्सेनिक"],
+["in 100 mL", "१०० mL मा"],
+["E. coli", "ई. कोलाई"],
+["Empty all boxes", "सबै कोठा खाली गर्नुहोस्"],
+["The limits are for drinking water in Nepal (National Drinking Water Quality Standards, 2079). The first numbers are examples, not results from our research. Ask a laboratory or health office before you decide that water is safe.", "यी सीमा नेपालको पिउने पानीका लागि हुन् (राष्ट्रिय खानेपानी गुणस्तर मापदण्ड, २०७९)। सुरुका सङ्ख्या उदाहरण हुन्, हाम्रो अनुसन्धानका नतिजा होइनन्। पानी सुरक्षित छ भन्ने निर्णय गर्नुअघि प्रयोगशाला वा स्वास्थ्य कार्यालयलाई सोध्नुहोस्।"]
 ];
 // An exact match wins, then the longest entry (18+ characters) the text starts with.
 function ne(text) {
@@ -702,7 +819,7 @@ function ne(text) {
 }
 var nodes = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
 while ((n = w.nextNode())) {
-  if (n.parentNode.nodeName === 'SCRIPT' || n.parentNode.closest('#langBtn,#chat,#pal') || !n.nodeValue.trim()) continue;
+  if (n.parentNode.nodeName === 'SCRIPT' || n.parentNode.closest('#langBtn,#chat,#pal,[data-both]') || !n.nodeValue.trim()) continue;
   var v = ne(n.nodeValue);
   if (v) nodes.push([n, n.nodeValue, v]);
 }
@@ -881,7 +998,7 @@ if (strip) {
 /* ---------- search the whole site. The word list is made by build-offline.js and saved for offline use ---------- */
 var INDEX = null;
 function words() {
-  return INDEX = INDEX || new Promise(function (ok, no) { var e = document.createElement('script'); e.src = 'js/search-index.js?v=777dbe6a'; e.onload = function () { ok(prep(window.SITE_INDEX)); }; e.onerror = function () { INDEX = null; no(new Error('no index')); }; document.head.appendChild(e); });
+  return INDEX = INDEX || new Promise(function (ok, no) { var e = document.createElement('script'); e.src = 'js/search-index.js?v=e722b176'; e.onload = function () { ok(prep(window.SITE_INDEX)); }; e.onerror = function () { INDEX = null; no(new Error('no index')); }; document.head.appendChild(e); });
 }
 function prep(x) {   // one entry for each part of a page, in both languages
   var all = []; x.forEach(function (p) { p[2].forEach(function (s) { var tn = ne(s[1]) || '', body = s[2].map(function (b) { return [b, ne(b) || '']; }); all.push({ url: p[0] + s[0], page: p[1], t: s[1], tn: tn, body: body, tl: (s[1] + ' ' + tn).toLowerCase(), bl: body.map(function (b) { return (b[0] + ' ' + b[1]).toLowerCase(); }), pl: p[1].toLowerCase() }); }); });
@@ -898,7 +1015,7 @@ function find(all, q, max) {
 }
 
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Projects', '#projects'], ['Go to Skills', '#skills'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project video in 3D', 'upper-tawa.html#film'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Hanumante River research', 'hanumante.html'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Field kit', 'field.html'], ['River flow by float', 'field.html#float'], ['Slope meter', 'field.html#slope'], ['Field notebook', 'field.html#notes'], ['Run the power plant', 'upper-tawa.html#plant'], ['Places on a map of Nepal', '#places'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Projects', '#projects'], ['Go to Skills', '#skills'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project video in 3D', 'upper-tawa.html#film'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Hanumante River research', 'hanumante.html'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Field kit', 'field.html'], ['River flow by float', 'field.html#float'], ['Slope meter', 'field.html#slope'], ['Field notebook', 'field.html#notes'], ['Run the power plant', 'upper-tawa.html#plant'], ['Places on a map of Nepal', '#places'], ['Learning lab', 'lab.html'], ['Engineering words', 'words.html'], ['Project slide show', 'show.html'], ['One-page project sheet', 'sheet.html'], ['Does he fit your job?', '#match'], ['Check your water', 'hanumante.html#check'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }

@@ -9,11 +9,11 @@ process.chdir(__dirname);
 const read = f => fs.readFileSync(f, 'utf8'), hash = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('wrote', f); } };
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
-const PAGES = ['index.html', 'upper-tawa.html', 'hanumante.html', 'tools.html', 'field.html', 'khaka/index.html'], ALL = [...PAGES, '404.html'];
+const PAGES = ['index.html', 'upper-tawa.html', 'hanumante.html', 'tools.html', 'field.html', 'lab.html', 'words.html', 'show.html', 'sheet.html', 'khaka/index.html'], ALL = [...PAGES, '404.html'];
 
 /* 2. search index: [page, page name, [[#id, heading, text], ...]] */
 const ent = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', rsquo: '’' }, plain = s => s.replace(/<(script|style|svg|select|form)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '\n').replace(/&(\w+);/g, (m, k) => ent[k] || m).replace(/[ \t]+/g, ' ').split('\n').map(x => x.trim()).filter(x => x.length > 1);
-const names = { 'index.html': 'Home', 'upper-tawa.html': 'Upper Tawa project', 'hanumante.html': 'Hanumante River research', 'tools.html': 'Calculators', 'field.html': 'Field kit' };
+const names = { 'index.html': 'Home', 'upper-tawa.html': 'Upper Tawa project', 'hanumante.html': 'Hanumante River research', 'tools.html': 'Calculators', 'field.html': 'Field kit', 'lab.html': 'Learning lab', 'words.html': 'Engineering words', 'show.html': 'Project slide show' };
 const index = Object.keys(names).map(f => {
   const main = read(f).replace(/^[\s\S]*?<main[^>]*>|<\/main>[\s\S]*$/g, ''), out = [], re = /<section\b([^>]*)>([\s\S]*?)(?=<section\b|$)/g; let m;
   while ((m = re.exec(main))) { const id = (/\bid="([^"]+)"/.exec(m[1]) || [])[1] || '', h = /<h[123][^>]*>([\s\S]*?)<\/h[123]>/.exec(m[2]); if (!h) continue; const head = plain(h[1]).join(' '); out.push([id ? '#' + id : '', head, plain(m[2]).filter(x => x !== head)]); }
@@ -39,7 +39,7 @@ const video = (/videos\/[\w-]+\.mp4\?v=\d+/.exec(read('upper-tawa.html')) || [''
 const inPage = PAGES.map(read).join('\n') + read('css/site.css'), ver = f => { const m = new RegExp(f.replace(/[.\/]/g, '\\$&') + '\\?v=\\d+').exec(inPage); return m ? m[0] : f; };
 const pics = walk('images').filter(f => !/og\.jpg$|images\/app\//.test(f) && f !== 'images/chatbot.webp'), small = f => /\.webp$/.test(f) && fs.existsSync(f.replace(/\.webp$/, '-s.webp')) || f === 'images/bigyan-portrait.webp';
 const pack = l => l.map(u => { const f = u.replace(/\?.*/, ''); return [encodeURI(u), fs.statSync(f).size, hash(f)]; });
-const lists = { more: pack([...pics.filter(f => !small(f)).map(ver), ...vtt, 'CV - Bigyan Budha.pdf', 'khaka/lib/pdf.min.mjs', 'khaka/lib/pdf.worker.min.mjs']), big: pack(pics.filter(small).map(ver)), video: pack([video])[0] };
+const lists = { more: pack([...pics.filter(f => !small(f)).map(ver), ...vtt, 'CV - Bigyan Budha.pdf', 'bigyan-budha.vcf', 'khaka/lib/pdf.min.mjs', 'khaka/lib/pdf.worker.min.mjs']), big: pack(pics.filter(small).map(ver)), video: pack([video])[0] };
 const coreHash = crypto.createHash('sha256').update(core.map(u => u + hash(u.replace(/\?.*/, ''))).join() + read('sw.src.js')).digest('hex').slice(0, 10);
 write('offline-files.json', JSON.stringify({ core: core.reduce((n, u) => n + fs.statSync(u.replace(/\?.*/, '')).size, 0), ...lists }) + '\n');
 write('sw.js', read('sw.src.js').replace(/^\/\*[\s\S]*?\*\//, '/* Made by build-offline.js from sw.src.js: do not edit. */').replace('__VERSION__', coreHash).replace('__CORE__', JSON.stringify(core)));
