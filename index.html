@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="css/fonts.css?v=445f88bb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=f6c85d30">
+<link rel="stylesheet" href="css/site.css?v=649f2889">
+<script src="js/comfort.js?v=cf61ffc6"></script>
 <noscript><style>.hero{background:#052529 url(images/terrain.webp) 100% 40px/min(100%,1100px) auto no-repeat}.legend,.fab{display:none}</style></noscript>
 </head>
 <body>
@@ -70,6 +71,9 @@
     <a href="khaka/"><b>Khaka workbench</b><span>RCC design, estimates, survey and exam practice</span></a>
     <a href="hanumante.html"><b>Research</b><span>Hanumante River water quality</span></a>
     <a href="field.html"><b>Field kit</b><span>River flow, slope and field notes, with no signal</span></a>
+    <a href="lab.html"><b>Learning lab</b><span>A storm, an earthquake and a weir to play with</span></a>
+    <a href="words.html"><b>Engineering words</b><span>Simple meanings in English and Nepali</span></a>
+    <a href="show.html"><b>Project slide show</b><span>Ten slides, and a one-page sheet to print</span></a>
     <a href="#resume"><b>CV</b><span>Read it here or download the PDF</span></a>
   </nav>
 
@@ -200,6 +204,15 @@
     </div>
   </section>
 
+  <section id="match" class="in match">
+    <h2>Does he fit your job?</h2>
+    <p class="lead">Paste a vacancy. See which needs have proof on this site, and which do not.</p>
+    <div class="tcols">
+      <form id="matchForm"><label for="matchText">Text of the vacancy</label><textarea id="matchText" maxlength="8000"></textarea><p class="btns"><button class="btn" type="submit">Check the fit</button><button class="btn line" type="button" id="matchTry">Try an example</button></p><p class="note">The text stays on your device. The check looks for common civil engineering words, so please read the CV too.</p></form>
+      <div id="matchOut" role="status"></div>
+    </div>
+  </section>
+
   <section id="resume" class="cv">
     <div class="in">
       <div>
@@ -224,6 +237,7 @@
           <li><a href="https://www.linkedin.com/in/bigyan-budha-b07753379/" target="_blank" rel="noopener"><span>LinkedIn</span><b>View LinkedIn</b></a></li>
           <li><a href="https://github.com/bigyan215" target="_blank" rel="noopener"><span>GitHub</span><b>bigyan215</b></a></li>
         </ul>
+        <div class="vcard"><img src="images/qr-contact.svg" alt="QR code with the contact details of Bigyan Budha" width="160" height="160" loading="lazy"><div><h3>Keep my contact</h3><p>Point a phone camera at the code, or save the card on this device.</p><p><a class="btn line" href="bigyan-budha.vcf" download>Save the contact card</a></p></div></div>
       </div>
       <form id="contactForm">
         <label for="cName">Your name</label><input id="cName" name="name" required autocomplete="name">
@@ -259,7 +273,8 @@
 <script src="js/offline.js?v=6dfd88df"></script>
 <script src="js/brain.js?v=28862041"></script>
 <script src="js/robot.js?v=8ee385d2"></script>
-<script src="js/site.js?v=cdd76c18"></script>
+<script src="js/site.js?v=fcb19345"></script>
+<script src="js/match.js?v=d050488d"></script>
 <script src="js/places.js?v=57795728"></script>
 <script src="js/terrain.js?v=c9842a72"></script>
 </body>

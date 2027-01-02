@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-ne-title="सिकाइ प्रयोगशाला | Bigyan Budha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning lab | Bigyan Budha</title>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="description" content="Three civil engineering experiments that work without internet: a storm and the flood it makes, a building in an earthquake, and an ogee weir shape for CAD.">
+<meta name="theme-color" content="#052529">
+<link rel="canonical" href="https://bigyanbudha.com.np/lab.html">
+<meta property="og:title" content="Learning lab | Bigyan Budha">
+<meta property="og:description" content="Three civil engineering experiments that work without internet: a storm and the flood it makes, a building in an earthquake, and an ogee weir shape for CAD.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bigyan Budha">
+<meta property="og:url" content="https://bigyanbudha.com.np/lab.html">
+<meta property="og:image" content="https://bigyanbudha.com.np/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=445f88bb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=649f2889">
+<script src="js/comfort.js?v=cf61ffc6"></script>
+<noscript><style>.fab{display:none}</style></noscript>
+</head>
+<body class="past">
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="bar">
+  <nav class="in" aria-label="Main">
+    <a class="brand" href="./">Bigyan Budha</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="./#skills">Skills</a></li>
+      <li><a href="./#background">Education</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="./#resume">Resume</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <button class="seek" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5.500 5.500"/></svg></button>
+    <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="in phead one"><div>
+    <h1>Learning lab</h1>
+    <p class="lead">Three experiments about rain, earthquakes and weirs. Change a number and watch what happens.</p>
+  </div></section>
+  <nav class="in jump" aria-label="On this page"><a href="#storm">Storm and river</a><a href="#shake">Building in an earthquake</a><a href="#ogee">Weir shape for CAD</a></nav>
+  <div class="in kit lab">
+    <section class="tool" id="storm">
+      <h2>From a storm to a flood</h2>
+      <p class="lead">Rain falls on a catchment. See how high the river rises, and when.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="stormPic" viewBox="0 0 640 342" role="img" aria-label="Graph of river flow after the storm"></svg>
+        <form class="calc" novalidate><label>Rain<span class="unit"><input type="number" id="rP" value="80" min="1" max="1000" step="any" inputmode="decimal"><i>mm</i></span></label><label>The rain lasts<span class="unit"><input type="number" id="rD" value="3" min="0.25" max="72" step="any" inputmode="decimal"><i>h</i></span></label><label>Catchment area<span class="unit"><input type="number" id="rA" value="10" min="0.1" max="500" step="any" inputmode="decimal"><i>km²</i></span></label><label>Time of concentration<span class="unit"><input type="number" id="rT" value="2" min="0.1" max="48" step="any" inputmode="decimal"><i>h</i></span></label>
+          <label class="full">Ground cover<select id="rC"><option value="60">Forest (curve number 60)</option><option value="75" selected>Farmland (curve number 75)</option><option value="86">Bare steep ground (curve number 86)</option><option value="94">Town with roofs and roads (curve number 94)</option></select></label></form></div>
+        <div class="result"><div id="stormOut" role="status"></div><div class="ract"><button class="btn line" type="button" id="rKeep">Keep this curve to compare</button></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The curve number method takes away the rain that the ground holds. The rest becomes a flood by the SCS triangular unit hydrograph.</p><p class="formula">Q = (P − 0.2S)² ÷ (P + 0.8S)</p><p>Time of concentration is how long water takes from the farthest point of the catchment to the river gauge. The curve numbers here are typical values. This is an example catchment, not our project, and the rain is taken as steady.</p></details>
+    </section>
+    <section class="tool" id="shake">
+      <h2>A building in an earthquake</h2>
+      <p class="lead">Every building has its own beat. When the ground shakes at the same beat, the building moves much more.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="shakePic" viewBox="0 0 640 340" role="img" aria-label="Drawing of the building swaying"></svg><p class="ract"><button class="btn" type="button" id="qGo"></button></p>
+        <form class="calc" novalidate><label class="full">Number of storeys<input type="range" id="qN" min="1" max="20" value="5"><output id="qNv" for="qN"></output></label><label class="full">One push of the ground takes<input type="range" id="qG" min="0.1" max="3" step="0.01" value="1"><output id="qGv" for="qG"></output></label><label>Height of one storey<span class="unit"><input type="number" id="qH" value="3" min="2" max="6" step="any" inputmode="decimal"><i>m</i></span></label>
+          <label class="full">Soil<select id="qS"><option value="A">A: stiff or hard</option><option value="B">B: medium</option><option value="C">C: soft</option><option value="D" selected>D: very soft, as in the Kathmandu Valley</option></select></label></form></div>
+        <div class="result"><div id="shakeOut" role="status"></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The period of a concrete frame building comes from the Nepal code NBC 105:2020, and the code adds 25% to it. H is the height in metres.</p><p class="formula">T = 1.25 × 0.075 × H<sup>¾</sup></p><p>The movement is the steady shaking of a single mass with 5% damping, drawn much larger than real. A real earthquake mixes many beats and is short, so a real building moves less than this at resonance. Do not use it for design.</p></details>
+    </section>
+    <section class="tool" id="ogee">
+      <h2>Draw an ogee weir for CAD</h2>
+      <p class="lead">Give the height and the design head. Get the true curve, and a file for AutoCAD.</p>
+      <div class="tcols">
+        <div><svg class="labpic" id="weirPic" viewBox="0 0 640 360" role="img" aria-label="Section through the weir, drawn to scale"></svg>
+        <form class="calc" novalidate><label>Height of the weir<span class="unit"><input type="number" id="oP" value="4.5" min="0.2" max="200" step="any" inputmode="decimal"><i>m</i></span></label><label>Design head over the crest<span class="unit"><input type="number" id="oH" value="2" min="0.1" max="50" step="any" inputmode="decimal"><i>m</i></span></label><label>Downstream face, run for 1 m of fall<span class="unit"><input type="number" id="oM" value="0.7" min="0.5" max="2" step="any" inputmode="decimal"><i>m</i></span></label></form></div>
+        <div class="result"><div id="weirOut" role="status"></div><div class="ract"><button class="btn" type="button" id="oDxf">Save the DXF file</button><button class="btn line" type="button" id="oCsv">Save the points (CSV)</button></div></div>
+      </div>
+      <details><summary>How it works</summary><p>The curve is the WES shape for an upright upstream face. It follows the underside of the falling water. The crest is the point 0, 0, and the units are metres.</p><p class="formula">x<sup>1.85</sup> = 2 × Hd<sup>0.85</sup> × y</p><p>The first height is the one from our Upper Tawa weir. The head and the slope are examples. The shape has no toe curve, floor or stability check.</p></details>
+    </section>
+  </div>
+  <section class="next"><div class="in"><h2>Try the numbers yourself.</h2><p class="btns"><a class="btn" href="tools.html">Open the calculators</a><a class="btn line" href="words.html">Look up a word</a></p></div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="year">2026</span> Bigyan Budha</span>
+    <button id="palBtn" type="button">Search the site<span class="kbd"> (Ctrl K)</span></button>
+    <span>Civil Engineering Student · Nepal</span>
+  </div>
+</footer>
+
+<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><span class="hi" aria-hidden="true">Hi!! 👋</span><img src="images/chatbot.webp" alt="Chat with Bigyan's AI assistant" width="68" height="68"></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head"><img src="images/chatbot.webp" alt="" width="32" height="32"><strong id="chatTitle">Ask Bigyan's AI</strong><button id="botStill" type="button" hidden>Stop robot</button><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="asks" id="asks"></div>
+  <form id="chatForm"><input id="chatInput" aria-label="Your question" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</div>
+
+<dialog id="pal" aria-label="Search the site"><input id="palInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Search the whole site" aria-label="Search the whole site" autocomplete="off"><ul id="palList"></ul></dialog>
+
+<script src="js/offline.js?v=6dfd88df"></script>
+<script src="js/brain.js?v=28862041"></script>
+<script src="js/robot.js?v=8ee385d2"></script>
+<script src="js/site.js?v=fcb19345"></script>
+<script src="js/lab.js?v=7c5e008b"></script>
+</body>
+</html>

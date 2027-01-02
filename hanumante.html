@@ -21,7 +21,8 @@
 <link rel="stylesheet" href="css/fonts.css?v=445f88bb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=f6c85d30">
+<link rel="stylesheet" href="css/site.css?v=649f2889">
+<script src="js/comfort.js?v=cf61ffc6"></script>
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -56,7 +57,7 @@
     </div>
     <img class="wide" src="images/river/hero.webp" alt="A student crouches on a small weir and tests the river water with a handheld meter" width="1200" height="800">
   </section>
-  <nav class="in jump" aria-label="On this page"><a href="#points">Sampling points</a><a href="#method">Method</a><a href="#photos">Photos</a></nav>
+  <nav class="in jump" aria-label="On this page"><a href="#points">Sampling points</a><a href="#method">Method</a><a href="#check">Check your water</a><a href="#photos">Photos</a></nav>
   <section id="points" class="in river">
     <h2>Nine points along the river.</h2>
     <p class="lead">We start at Muhan Pokhari, near the source, and go down to Jadibuti.</p>
@@ -72,6 +73,15 @@
       <li><span>Map</span><div><h3>Pollution by place and season</h3><p>We are preparing GIS maps of the main pollutants.</p></div></li>
     </ul>
   </div></section>
+  <section id="check" class="in kit water">
+    <h2>Check your own water.</h2>
+    <p class="lead">Type the readings from your test report. Leave the others empty.</p>
+    <div class="tcols">
+      <form class="calc" id="waterForm" novalidate><label>pH<span class="unit"><input type="number" id="wPh" min="0" step="any" inputmode="decimal" value='7.4'><i></i></span></label><label>Turbidity<span class="unit"><input type="number" id="wTu" min="0" step="any" inputmode="decimal" value='8'><i>NTU</i></span></label><label>EC<span class="unit"><input type="number" id="wEc" min="0" step="any" inputmode="decimal"><i>µS/cm</i></span></label><label>TDS<span class="unit"><input type="number" id="wTds" min="0" step="any" inputmode="decimal"><i>mg/L</i></span></label><label>Iron<span class="unit"><input type="number" id="wFe" min="0" step="any" inputmode="decimal" value='0.2'><i>mg/L</i></span></label><label>Nitrate<span class="unit"><input type="number" id="wNo" min="0" step="any" inputmode="decimal"><i>mg/L</i></span></label><label>Chloride<span class="unit"><input type="number" id="wCl" min="0" step="any" inputmode="decimal"><i>mg/L</i></span></label><label>Hardness<span class="unit"><input type="number" id="wHa" min="0" step="any" inputmode="decimal"><i>mg/L</i></span></label><label>Arsenic<span class="unit"><input type="number" id="wAs" min="0" step="any" inputmode="decimal"><i>mg/L</i></span></label><label>E. coli<span class="unit"><input type="number" id="wEco" min="0" step="any" inputmode="decimal"><i>in 100 mL</i></span></label><p class="ract full"><button class="btn line" type="button" id="waterClear">Empty all boxes</button></p></form>
+      <div class="result"><div id="waterOut" role="status"></div></div>
+    </div>
+    <p class="fnote">The limits are for drinking water in Nepal (National Drinking Water Quality Standards, 2079). The first numbers are examples, not results from our research. Ask a laboratory or health office before you decide that water is safe.</p>
+  </section>
   <section id="photos" class="in photos">
     <h2>At the river and in the laboratory.</h2>
     <p class="lead">Photographs from our sampling and tests.</p>
@@ -119,6 +129,7 @@
 <script src="js/offline.js?v=6dfd88df"></script>
 <script src="js/brain.js?v=28862041"></script>
 <script src="js/robot.js?v=8ee385d2"></script>
-<script src="js/site.js?v=cdd76c18"></script>
+<script src="js/site.js?v=fcb19345"></script>
+<script src="js/water.js?v=cc265cd8"></script>
 </body>
 </html>
