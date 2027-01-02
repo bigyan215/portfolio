@@ -154,7 +154,7 @@ function mapView(el, api) {
   }
   const sized = () => { const K = per(); if (!K) return ''; const u = v().kind === 'img' ? L('1 pixel', '1 पिक्सेल') : '1 mm'; return ` ${L('Size set:', 'नाप मिल्यो:')} ${u} = ${fmt(K, 3)} m${v().kind === 'img' ? '' : L(`, about 1:${fmt(K * 1000, 0)}`, `, लगभग 1:${fmt(K * 1000, 0)}`)}.`; };
   function hint(t) {
-    const n = pts(act).length, hold = L('Zoom in and tap the corners in order. On a phone, hold your finger down to get a magnifier.', 'जुम गरेर कुनाहरू क्रमैसँग छुनुहोस्। फोनमा औँला थिचिराखे ठूलो देखिन्छ।'), sheet = t.kind === 'pdf' ? L(` This page is ${fmt(t.W, 0)} × ${fmt(t.H, 0)} mm.`, ` यो पृष्ठ ${fmt(t.W, 0)} × ${fmt(t.H, 0)} mm छ।`) : '';
+    const n = pts(act).length, hold = L('Zoom in and tap the corners in order. Each tap jumps to the nearest drawn corner. Hold your finger down to get a magnifier.', 'जुम गरेर कुनाहरू क्रमैसँग छुनुहोस्। हरेक ट्याप नजिकको कोरिएको कुनामा जान्छ। औँला थिचिराखे ठूलो देखिन्छ।'), sheet = t.kind === 'pdf' ? L(` This page is ${fmt(t.W, 0)} × ${fmt(t.H, 0)} mm.`, ` यो पृष्ठ ${fmt(t.W, 0)} × ${fmt(t.H, 0)} mm छ।`) : '';
     if (mode === 'quad') return t.quad.length < 4 ? L(`Tap the four corners of the paper. ${4 - t.quad.length} left.`, `कागजका चार कुना छुनुहोस्। ${4 - t.quad.length} बाँकी।`) : L('Drag a blue corner if it is not exactly on the paper’s corner.', 'निलो कुना कागजको कुनामा ठ्याक्कै नपरे तान्नुहोस्।');
     if (step === 1) return t.kind === 'sample' ? L('The map stays on your device and is not sent anywhere. For a photo, lay the paper flat and take it from straight above.', 'नक्सा तपाईंकै फोन वा कम्प्युटरमा रहन्छ, कतै पठाइँदैन। फोटो खिच्दा कागज समतल राखेर ठीक माथिबाट खिच्नुहोस्।') : t.kind === 'img' ? L('If the paper looks tilted and you know its size, such as A4, straighten it first. If it looks flat, go on.', 'कागज ढल्किएको देखिए र त्यसको साइज (जस्तै A4) थाहा भए पहिले सिधा पार्नुहोस्। समतल देखिए अगाडि बढ्नुहोस्।') : L('The map is open. Go on to set its size.', 'नक्सा खुल्यो। अब नाप मिलाउन अगाडि बढ्नुहोस्।') + sheet;
     if (mode === 'find') return L('Tap on clear paper inside the plot. Then check every corner it finds.', 'कित्ताभित्र खाली ठाउँमा छुनुहोस्। त्यसपछि भेटिएका सबै कुना जाँच्नुहोस्।');
@@ -217,15 +217,22 @@ function mapView(el, api) {
 
   /* ----- Taps ----- */
   const near = (x, y, r, list) => { let b = -1, d = r; list.forEach((a, i) => { const s = toScr(...a), e = Math.hypot(s[0] - x, s[1] - y); if (e < d) { d = e; b = i; } }); return b; };
-  function tap(x, y, m = toMap(x, y)) {
-    if (!shown() || !base) return; if (m[0] < 0 || m[1] < 0 || m[0] > src.W || m[1] > src.H || mode === 'view') return; const t = v(), P0 = { x: snap(m[0]), y: snap(m[1]) };
+  // The tap jumps to the nearest corner drawn on the map. It reads the same picture on every screen, so the answer does not depend on the device.
+  function exact(m, reach) { // the edge of a sheet of paper is rough in a photo, so there only a strong corner counts
+    const R = Math.min(70, Math.max(7, reach / k * baseS)), n = Math.ceil(R) + 16, x0 = Math.round(m[0] * baseS) - n, y0 = Math.round(m[1] * baseS) - n, w = 2 * n + 1, c = blank(w, w), g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, w, w); g.drawImage(base, -x0, -y0);
+    const d = g.getImageData(0, 0, w, w).data, a = new Float32Array(w * w); for (let i = 0; i < a.length; i++) a[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+    const p = NK.corner(a, w, w, m[0] * baseS - x0 - .5, m[1] * baseS - y0 - .5, R, mode === 'quad' ? .6 : .2); if (!p) return m; const q = [(x0 + p[0] + .5) / baseS, (y0 + p[1] + .5) / baseS]; return q[0] < 0 || q[1] < 0 || q[0] > src.W || q[1] > src.H ? m : q;
+  }
+  function tap(x, y, m = toMap(x, y), reach = 14) {
+    if (!shown() || !base) return; if (m[0] < 0 || m[1] < 0 || m[0] > src.W || m[1] > src.H || mode === 'view') return; const t = v(), draws = mode === 'quad' || mode === 'line' || mode === 'chk' || mode === 'tape'; if (draws) m = exact(m, reach); const P0 = { x: snap(m[0]), y: snap(m[1]) };
     if (mode === 'quad') { if (t.quad.length > 3) return; if (t.quad.length === 3) ask = 'quad'; return api.edit(t => { t.quad.push(P0); }); }
     if (mode === 'line' || mode === 'chk') { const n = LINES[mode], full = t[n].length > 1; if (!full && t[n].length && Math.hypot(t[n][0].x - P0.x, t[n][0].y - P0.y) * k < 12) return; ask = t[n].length === 1 ? mode : ''; return api.edit(t => { if (full) { t[n] = []; t[mode === 'line' ? 'known' : 'chkL'] = ''; } t[n].push(P0); }); } // a new line needs its own length
-    if (fresh) { fresh = false; if (!room(1)) return; const all = t.pts.map(a => [a.x, a.y]), on = near(x, y, 12, all), c = on >= 0 ? all[on] : m; return api.edit(t => { addPlot(t); open = true; t.pts.push({ p: act, x: snap(c[0]), y: snap(c[1]) }); sel = 0; }); }
+    if (fresh) { fresh = false; if (!room(1)) return; const all = t.pts.map(a => [a.x, a.y]), on = near(x, y, 12, all), c = on >= 0 ? all[on] : exact(m, reach); return api.edit(t => { addPlot(t); open = true; t.pts.push({ p: act, x: snap(c[0]), y: snap(c[1]) }); sel = 0; }); }
     if (mode === 'tape') { tape.push(m); bar(); return redraw(); } if (mode === 'find') return search(m);
     const P = pts(act).map(a => [a.x, a.y]), hit = near(x, y, 16, P); if (open && P.length > 2 && hit === 0) return finish(); if (hit >= 0) { sel = hit; bar(); return redraw(); }
     if (!open) { for (let i = t.plots.length; i; i--) { const p = pts(i).map(a => [a.x, a.y]); if (p.length > 2 && NK.inside(p, ...m)) { act = i; sel = -1; bar(); return redraw(); } } }
-    if (plotAsk() && !open && closed(+t.refP)) return; if (!room(1)) return; const all = t.pts.filter(a => a.p !== act).map(a => [a.x, a.y]), on = near(x, y, 9, all); if (on >= 0) m = all[on]; // a shared corner lands exactly on its neighbour
+    if (plotAsk() && !open && closed(+t.refP)) return; if (!room(1)) return; const all = t.pts.filter(a => a.p !== act).map(a => [a.x, a.y]), on = near(x, y, 9, all); m = on >= 0 ? all[on] : exact(m, reach); // a shared corner lands exactly on its neighbour
+    if (open && P.some(a => Math.hypot(a[0] - m[0], a[1] - m[1]) * k < 3)) return toast(L('That corner is already marked. Zoom in if two corners are close together.', 'यो कुना पहिले नै लागेको छ। दुई कुना नजिक भए जुम गर्नुहोस्।'));
     api.edit(t => { if (!open) { addPlot(t); open = true; if (plotAsk()) { t.refP = act; t.refA = ''; } } t.pts.push({ p: act, x: snap(m[0]), y: snap(m[1]) }); sel = pts(act).length - 1; });
   }
   function finish() { open = false; sel = -1; if (plotAsk()) { if (+v().refP !== act) v().refP = act; if (!per()) ask = 'plot'; } bar(); redraw(); }
@@ -269,14 +276,14 @@ function mapView(el, api) {
   });
   const end = (e, ok) => {
     if (!P.delete(e.pointerId)) return; clearTimeout(holdT); const q = G; if (!q) return; if (q.type === 'pinch') { G = P.size ? { type: 'rest' } : null; return; } if (P.size) return; G = null; const l = loupe; loupe = null; redraw(); if (!ok) return;
-    if (q.type === 'drag') { G = q; drop(); G = null; } else if (q.type === 'aim' && l) tap(...toScr(...l), [l[0], l[1]]); else if (q.type === 'grab' && !q.add && !q.ref) { if (open && q.i === 0 && q.L.length > 2) finish(); else { sel = q.i; bar(); } } else if (q.type === 'tap' || q.type === 'grab') tap(q.x0, q.y0);
+    if (q.type === 'drag') { G = q; drop(); G = null; } else if (q.type === 'aim' && l) tap(...toScr(...l), [l[0], l[1]], 7); else if (q.type === 'grab' && !q.add && !q.ref) { if (open && q.i === 0 && q.L.length > 2) finish(); else { sel = q.i; bar(); } } else if (q.type === 'tap' || q.type === 'grab') tap(q.x0, q.y0);
   };
   can.addEventListener('pointerup', e => end(e, true)); can.addEventListener('pointercancel', e => end(e, false)); can.addEventListener('contextmenu', e => e.preventDefault());
   can.addEventListener('wheel', e => { if (!shown()) return; e.preventDefault(); const [x, y] = at(e); zoom(Math.exp(-Math.max(-80, Math.min(80, e.deltaY * (e.deltaMode ? 20 : 1))) * .004), x, y); }, { passive: false });
   can.addEventListener('keydown', e => {
     if (!shown() || e.ctrlKey || e.metaKey) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], [w, h] = size(); cross ||= d || e.key === 'Enter' ? toMap(w / 2, h / 2) : null;
     if (d) { const s = (e.shiftKey ? 1 : 12) / k; cross = [Math.min(src.W, Math.max(0, cross[0] + d[0] * s)), Math.min(src.H, Math.max(0, cross[1] + d[1] * s))]; const [x, y] = toScr(...cross); if (x < 20 || y < 20 || x > w - 20 || y > h - 20) { ox = cross[0] - w / 2 / k; oy = cross[1] - h / 2 / k; } moved(); }
-    else if (e.key === 'Enter') tap(...toScr(...cross), cross); else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else if (e.key === 'Delete' || e.key === 'Backspace') q('#mdel').click(); else return; e.preventDefault();
+    else if (e.key === 'Enter') tap(...toScr(...cross), cross, 7); else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else if (e.key === 'Delete' || e.key === 'Backspace') q('#mdel').click(); else return; e.preventDefault();
   });
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;

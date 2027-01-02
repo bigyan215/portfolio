@@ -84,7 +84,21 @@ const NK = (() => {
     }
     return { why };
   }
-  return { area, sides, inside, crosses, dented, toLine, mpu, deed, find, metres, second, clockwise, lens, carry };
+  /* The exact drawn corner nearest to a tap, so a finger and a mouse give the same point. g holds grey levels. */
+  const corner = (g, w, h, x, y, R, keep = .2) => {
+    const X = new Float32Array(w * h), Y = new Float32Array(w * h), r = 3; for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const k = j * w + i; X[k] = (g[k + 1] - g[k - 1]) / 2; Y[k] = (g[k + w] - g[k - w]) / 2; }
+    const bend = (i, j) => { let a = 0, b = 0, c = 0; for (let q = j - r; q <= j + r; q++) for (let p = i - r; p <= i + r; p++) { const k = q * w + p; a += X[k] * X[k]; b += X[k] * Y[k]; c += Y[k] * Y[k]; } const m = (a + c) / 2, s = Math.sqrt((a - c) ** 2 / 4 + b * b); return m - s > .1 * (m + s) ? m - s : 0; }; // large only where edges run in two directions
+    const M = new Float32Array(w * h); let top = 0; for (let j = r + 1; j < h - r - 1; j++) for (let i = r + 1; i < w - r - 1; i++) if (hypot(i - x, j - y) <= R) { const v = bend(i, j); M[j * w + i] = v; if (v > top) top = v; }
+    if (top < 3000) return null; let best = null, d = Infinity;
+    for (let j = 5; j < h - 5; j++) for (let i = 5; i < w - 5; i++) { const v = M[j * w + i]; if (v < top * keep) continue; const e = hypot(i - x, j - y); if (e >= d) continue; let peak = true; for (let q = -4; q <= 4 && peak; q++) for (let p = -4; p <= 4; p++) if (M[(j + q) * w + i + p] > v) { peak = false; break; } if (peak) { best = [i, j]; d = e; } }
+    if (!best) return null; let [u, v] = best;
+    for (let t = 0; t < 12; t++) { // the point that lies on all the edges around it, to a part of a pixel
+      let a = 0, b = 0, c = 0, e = 0, f = 0; const s = 5, i0 = Math.round(u), j0 = Math.round(v); for (let j = Math.max(1, j0 - 9); j <= Math.min(h - 2, j0 + 9); j++) for (let i = Math.max(1, i0 - 9); i <= Math.min(w - 2, i0 + 9); i++) { const k = j * w + i, z = Math.exp(-((i - u) ** 2 + (j - v) ** 2) / (2 * s * s)), A = z * X[k] * X[k], B = z * X[k] * Y[k], C = z * Y[k] * Y[k]; a += A; b += B; c += C; e += A * i + B * j; f += B * i + C * j; }
+      const D = a * c - b * b; if (D < 1e-6 * (a + c) ** 2) break; const U = (c * e - b * f) / D, V = (a * f - b * e) / D, go = hypot(U - u, V - v); if (hypot(U - best[0], V - best[1]) > 8) break; u = U; v = V; if (go < .005) break;
+    }
+    return [u, v];
+  };
+  return { corner, area, sides, inside, crosses, dented, toLine, mpu, deed, find, metres, second, clockwise, lens, carry };
 })();
 if (typeof module !== 'undefined') module.exports = NK;
 
