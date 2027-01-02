@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=445f88bb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=649f2889">
+<link rel="stylesheet" href="css/site.css?v=116464b6">
 <script src="js/comfort.js?v=cf61ffc6"></script>
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
@@ -57,7 +57,7 @@
     </div>
     <img class="wide" src="images/site/bridge.webp" alt="The river valley at the project site, with a road bridge and two field vehicles" width="1600" height="901">
   </section>
-  <nav class="in jump" aria-label="On this page"><a href="#film">Video</a><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#plant">Run the plant</a><a href="#maps">Maps</a><a href="#photos">Photos</a><a href="show.html">Slide show</a><a href="sheet.html">Print one page</a></nav>
+  <nav class="in jump" aria-label="On this page"><a href="#film">Video</a><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#plant">Run the plant</a><a href="#homes">Homes</a><a href="#maps">Maps</a><a href="#photos">Photos</a><a href="show.html">Slide show</a><a href="sheet.html">Print one page</a></nav>
   <section class="in facts">
     <h2>Project figures</h2>
     <div class="fcols">
@@ -192,6 +192,15 @@
     </div>
     <p class="fnote">A simple model for learning. Overall efficiency is held at 86.43%, and pipe friction falls with the square of the flow. The study's own figure for a year is 30.77 GWh.</p>
   </section>
+  <section id="homes" class="in homes">
+    <h2>How many homes is that?</h2>
+    <p class="lead">The study gives 30.77 GWh in a year. Here is what it means at home.</p>
+    <div class="tcols">
+      <div><svg class="labpic" id="homePic" viewBox="0 0 640 300" role="img" aria-label="A town of small houses with lights"></svg><form class="calc" novalidate><label>One home uses in a month<span class="unit"><input type="number" id="hoK" value="100" min="5" max="2000" step="any" inputmode="decimal"><i>kWh</i></span></label><label>Something to switch on<select id="hoW"></select></label></form></div>
+      <div class="result"><div id="homeOut" role="status"></div></div>
+    </div>
+    <p class="fnote">100 kWh is an example. Look at your own bill, where 1 unit is 1 kWh. Losses in the power lines are not counted, and in the dry months the plant makes less.</p>
+  </section>
   <section id="maps" class="in maps">
     <h2>Catchments we compared.</h2>
     <p class="lead">Our maps from ArcGIS Pro. We estimated the flow of the Tawa Khola from nearby rivers that have gauging stations.</p>
@@ -270,8 +279,10 @@
 <script src="js/offline.js?v=6dfd88df"></script>
 <script src="js/brain.js?v=28862041"></script>
 <script src="js/robot.js?v=8ee385d2"></script>
-<script src="js/site.js?v=fcb19345"></script>
+<script src="js/site.js?v=6c51f8de"></script>
 <script src="js/plant.js?v=2c2c244b"></script>
+<script src="js/kit.js?v=8be10d09"></script>
+<script src="js/homes.js?v=32b54064"></script>
 <script src="js/site3d.js?v=bc5c627b"></script>
 </body>
 </html>

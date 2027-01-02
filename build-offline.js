@@ -9,11 +9,11 @@ process.chdir(__dirname);
 const read = f => fs.readFileSync(f, 'utf8'), hash = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('wrote', f); } };
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
-const PAGES = ['index.html', 'upper-tawa.html', 'hanumante.html', 'tools.html', 'field.html', 'lab.html', 'words.html', 'show.html', 'sheet.html', 'khaka/index.html'], ALL = [...PAGES, '404.html'];
+const PAGES = ['index.html', 'upper-tawa.html', 'hanumante.html', 'tools.html', 'field.html', 'lab.html', 'desk.html', 'words.html', 'show.html', 'sheet.html', 'khaka/index.html'], ALL = [...PAGES, '404.html'];
 
 /* 2. search index: [page, page name, [[#id, heading, text], ...]] */
 const ent = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', rsquo: '’' }, plain = s => s.replace(/<(script|style|svg|select|form)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '\n').replace(/&(\w+);/g, (m, k) => ent[k] || m).replace(/[ \t]+/g, ' ').split('\n').map(x => x.trim()).filter(x => x.length > 1);
-const names = { 'index.html': 'Home', 'upper-tawa.html': 'Upper Tawa project', 'hanumante.html': 'Hanumante River research', 'tools.html': 'Calculators', 'field.html': 'Field kit', 'lab.html': 'Learning lab', 'words.html': 'Engineering words', 'show.html': 'Project slide show' };
+const names = { 'index.html': 'Home', 'upper-tawa.html': 'Upper Tawa project', 'hanumante.html': 'Hanumante River research', 'tools.html': 'Calculators', 'field.html': 'Field kit', 'lab.html': 'Learning lab', 'desk.html': 'Work desk', 'words.html': 'Engineering words', 'show.html': 'Project slide show' };
 const index = Object.keys(names).map(f => {
   const main = read(f).replace(/^[\s\S]*?<main[^>]*>|<\/main>[\s\S]*$/g, ''), out = [], re = /<section\b([^>]*)>([\s\S]*?)(?=<section\b|$)/g; let m;
   while ((m = re.exec(main))) { const id = (/\bid="([^"]+)"/.exec(m[1]) || [])[1] || '', h = /<h[123][^>]*>([\s\S]*?)<\/h[123]>/.exec(m[2]); if (!h) continue; const head = plain(h[1]).join(' '); out.push([id ? '#' + id : '', head, plain(m[2]).filter(x => x !== head)]); }
