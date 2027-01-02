@@ -24,11 +24,11 @@ app.options('*', cors(corsOptions));
 
 // Serve only the public site files. Never serve the repo root: it holds
 // contact submissions (data/), server code and config.
-['css', 'js', 'images', 'khaka'].forEach(dir => {
+['css', 'js', 'images', 'fonts', 'videos', 'khaka'].forEach(dir => {
   app.use('/' + dir, express.static(path.join(__dirname, dir)));
 });
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get(['/upper-tawa.html', '/tools.html', '/robots.txt', '/sitemap.xml'], (req, res) => res.sendFile(path.join(__dirname, req.path)));
+app.get(['/upper-tawa.html', '/hanumante.html', '/tools.html', '/field.html', '/404.html', '/sw.js', '/offline-files.json', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml'], (req, res) => res.sendFile(path.join(__dirname, req.path)));
 app.get('/CV%20-%20Bigyan%20Budha.pdf', (req, res) => res.sendFile(path.join(__dirname, 'CV - Bigyan Budha.pdf')));
 
 const submissionsFile = path.join(__dirname, 'data', 'submissions.json');

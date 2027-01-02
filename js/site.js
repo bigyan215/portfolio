@@ -23,6 +23,43 @@ links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 var heroEnd = document.querySelector('.intro .btns');
 if (heroEnd) new IntersectionObserver(function (e) { document.body.classList.toggle('past', e[0].boundingClientRect.top < 0 && !e[0].isIntersecting); }).observe(heroEnd);
 
+/* ---------- messages written without internet wait here (on this device only) and go out on the next visit with internet ---------- */
+var OUT = 'outbox', outBusy = false;
+function waiting() { try { var l = JSON.parse(localStorage.getItem(OUT)); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function keepOut(l) { try { if (l.length) localStorage.setItem(OUT, JSON.stringify(l)); else localStorage.removeItem(OUT); return true; } catch (e) { return false; } }
+function sms(text) { return 'sms:+9779765411661?body=' + encodeURIComponent(text); }
+async function post(data, signal) {
+  var d = new FormData(); ['name', 'email', 'message'].forEach(function (k) { d.append(k, data.get(k)); });
+  d.append('access_key', '37047a74-2b2f-463e-b204-fa181c8c36e2'); d.append('subject', 'New portfolio message from ' + data.get('name')); d.append('from_name', 'Portfolio contact form');
+  var r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: d, signal: signal }), res = await r.json();
+  if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'Message could not be sent.');
+}
+function park(data, form) {
+  var l = waiting(), status = $('contactStatus'); l.push({ id: Date.now(), name: data.get('name'), email: data.get('email'), message: data.get('message') });
+  if (l.length > 20 || !keepOut(l)) { status.className = 'note done'; status.textContent = tr(['This device could not keep the message. Please send it by SMS or call.', 'यो उपकरणले सन्देश राख्न सकेन। कृपया SMS वा फोन गर्नुहोस्।']); return; }
+  form.reset(); showOut();
+}
+function showOut() {
+  var status = $('contactStatus'), l = waiting(); if (!status) return; if (!l.length) { if (status.dataset.out) { delete status.dataset.out; status.className = 'note'; status.textContent = tr(['Your message will be sent directly from this form.', 'तपाईंको सन्देश यही फारामबाट सिधै पठाइनेछ।']); } return; }
+  status.dataset.out = 1; status.className = 'note done'; status.textContent = tr(['Not sent yet: there is no internet. Your message is kept on this device and goes out by itself the next time you open this site with internet.', 'अझै पठाइएको छैन: इन्टरनेट छैन। सन्देश यही उपकरणमा राखिएको छ र अर्को पटक इन्टरनेटसहित साइट खोल्दा आफैँ जान्छ।']);
+  l.forEach(function (m) {
+    var box = document.createElement('span'), q = document.createElement('q'), a = document.createElement('a'), b = document.createElement('button'); box.className = 'resend kept';
+    q.textContent = m.message.length > 90 ? m.message.slice(0, 90) + '…' : m.message; a.className = 'btn'; a.href = sms(m.message + '\n\n— ' + m.name + ' (' + m.email + ')'); a.textContent = tr(['Send by SMS now', 'अहिले SMS पठाउनुहोस्']);
+    b.type = 'button'; b.className = 'btn line'; b.textContent = tr(['Delete', 'मेटाउनुहोस्']); b.addEventListener('click', function () { keepOut(waiting().filter(function (x) { return x.id !== m.id; })); showOut(); }); box.append(q, a, b); status.appendChild(box);
+  });
+}
+async function flush() {
+  if (outBusy || !navigator.onLine || !waiting().length) return; outBusy = true;
+  var go = async function () {   // one tab at a time, and each message leaves the list as soon as it is sent
+    var sent = 0, l = waiting();
+    for (var i = 0; i < l.length; i++) { var m = l[i]; if (!waiting().some(function (x) { return x.id === m.id; })) continue; try { await post(new Map(Object.entries(m))); } catch (e) { break; } keepOut(waiting().filter(function (x) { return x.id !== m.id; })); sent++; }
+    if (sent && window.siteOffline) siteOffline.tell(tr(['Your saved message has been sent to Bigyan. Thank you!', 'तपाईंको राखिएको सन्देश बिज्ञानलाई पठाइयो। धन्यवाद!']), 10); if (sent) showOut();
+  };
+  try { await (navigator.locks ? navigator.locks.request('outbox', go) : go()); } catch (e) {} outBusy = false;
+}
+addEventListener('online', function () { setTimeout(flush, 1500); }); addEventListener('load', function () { setTimeout(flush, 2000); });
+document.addEventListener('langchange', showOut);
+
 /* ---------- contact form: sent through web3forms.com (the access key is public by design), with WhatsApp and email buttons if that fails ---------- */
 if ($('contactForm')) $('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -31,15 +68,11 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
   // The form service sometimes never answers, so stop waiting after 12 seconds.
   var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 12000);
   data.delete('_honey');
-  data.append('access_key', '37047a74-2b2f-463e-b204-fa181c8c36e2');
-  data.append('subject', 'New portfolio message from ' + data.get('name'));
-  data.append('from_name', 'Portfolio contact form');
+  if (!navigator.onLine) { clearTimeout(timer); park(data, form); return; }
   button.disabled = true; word.nodeValue = tr(['Sending...', 'पठाउँदै...']);
   status.className = 'note'; status.textContent = tr(['Sending your message...', 'तपाईंको सन्देश पठाउँदै...']);
   try {
-    var r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, signal: stop.signal });
-    var res = await r.json();
-    if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'Message could not be sent.');
+    await post(data, stop.signal);
     status.textContent = tr(['Thank you! Your message has been sent successfully.', 'धन्यवाद! तपाईंको सन्देश पठाइयो।']);
     status.className = 'note done'; form.reset();
   } catch (err) {
@@ -49,11 +82,14 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
     var text = data.get('message') + '\n\n— ' + data.get('name') + ' (' + data.get('email') + ')', ways = document.createElement('span');
     ways.className = 'resend';
     [[['Send by WhatsApp', 'व्हाट्सएपबाट पठाउनुहोस्'], 'https://api.whatsapp.com/send?phone=9779765411661&text=' + encodeURIComponent(text)],
+     [['Send by SMS', 'SMS बाट पठाउनुहोस्'], sms(text)],
      [['Send by email', 'इमेलबाट पठाउनुहोस्'], 'mailto:bigyanbudha3@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + data.get('name')) + '&body=' + encodeURIComponent(text)]].forEach(function (w, i) {
       var a = document.createElement('a'); a.className = 'btn'; a.href = w[1]; a.textContent = tr(w[0]);
       if (!i) { a.target = '_blank'; a.rel = 'noopener'; }
       ways.appendChild(a);
     });
+    // The request never left the browser, so nothing was sent and it is safe to keep it for later.
+    if (err instanceof TypeError) { var later = document.createElement('button'); later.type = 'button'; later.className = 'btn line'; later.textContent = tr(['Keep it and send later', 'राखेर पछि पठाउनुहोस्']); later.addEventListener('click', function () { park(data, form); }); ways.appendChild(later); }
     status.appendChild(ways);
     var why = document.createElement('small'); why.className = 'why';
     why.textContent = tr(['Reason: ', 'कारण: ']) + (err.name === 'AbortError' ? 'no answer after 12 seconds' : err.message);
@@ -63,6 +99,69 @@ if ($('contactForm')) $('contactForm').addEventListener('submit', async function
 
 /* ---------- language: [English text or how it starts, Nepali text] ---------- */
 var P = [
+["Upper Tawa project", "माथिल्लो तावा आयोजना"],
+["Hanumante River research", "हनुमन्ते नदी अनुसन्धान"],
+["Home", "गृहपृष्ठ"],
+["Calculators", "क्याल्कुलेटर"],
+["Search the site", "साइटमा खोज्नुहोस्"],
+["Places on a map of Nepal", "नेपालको नक्सामा ठाउँहरू"],
+["Where the work took me.", "कामले पुर्‍याएका ठाउँहरू।"],
+["The places I have studied, worked and travelled in. Tap a place to see it.", "मैले पढेका, काम गरेका र घुमेका ठाउँहरू। हेर्न कुनै ठाउँ छुनुहोस्।"],
+["The map is drawn on this site, so it works without internet. Pins show the district, not the exact spot.", "यो नक्सा यही साइटमा बनाइएको हो, त्यसैले इन्टरनेटबिना चल्छ। चिन्हले जिल्ला देखाउँछ, ठ्याक्कै ठाउँ होइन।"],
+["Open in Google Maps", "गुगल म्यापमा खोल्नुहोस्"],
+["Run the plant", "विद्युतगृह चलाउनुहोस्"],
+["Run the power plant", "विद्युतगृह चलाउनुहोस्"],
+["Run the power plant yourself.", "विद्युतगृह आफैँ चलाउनुहोस्।"],
+["Move the river from the wettest days to the driest and see what the two turbines do. The flows are from our flow-duration curve for station 602.", "नदीलाई सबैभन्दा भिजेका दिनदेखि सुक्खा दिनसम्म सार्नुहोस् र दुई टर्बाइनले के गर्छन् हेर्नुहोस्। प्रवाह हाम्रो स्टेसन ६०२ को प्रवाह अवधि वक्रबाट लिइएको हो।"],
+["How wet is the river?", "नदीमा कति पानी छ?"],
+["Wettest", "सबैभन्दा भिजेको"],
+["Driest", "सबैभन्दा सुक्खा"],
+["Water left in the river", "नदीमा छोडिने पानी"],
+["Turbines ready to run", "चल्न तयार टर्बाइन"],
+["Both", "दुवै"],
+["One (the other is in repair)", "एउटा (अर्को मर्मतमा)"],
+["A simple model for learning.", "सिक्नका लागि सरल मोडेल। कुल दक्षता ८६.४३% मा स्थिर राखिएको छ र पाइपको घर्षण प्रवाहको वर्गसँगै घट्छ। आयोजनाको आफ्नै वार्षिक ऊर्जा ३०.७७ GWh हो।"],
+["Field kit", "फिल्ड किट"],
+["River flow, slope and field notes, with no signal", "नदीको प्रवाह, ढलान र टिपोट, सिग्नल नचाहिने"],
+["Three tools for the river bank and the hillside. They run on your phone and need no signal.", "नदी किनार र भिरालोका लागि तीन उपकरण। फोनमै चल्छन् र सिग्नल चाहिँदैन।"],
+["Everything you type stays on this device. Nothing is sent anywhere.", "तपाईंले लेखेको सबै यही उपकरणमा रहन्छ। कतै पठाइँदैन।"],
+["River flow by float", "तैरने वस्तुबाट नदीको प्रवाह"],
+["Slope meter", "ढलान मिटर"],
+["Field notebook", "फिल्ड टिपोट"],
+["Measure a small river with a tape, a stick and something that floats.", "फित्ता, लट्ठी र तैरने वस्तुले सानो नदी नाप्नुहोस्।"],
+["Width of the water", "पानीको चौडाइ"],
+["Length the float travels", "तैरने वस्तुले पार गर्ने दूरी"],
+["River bed", "नदीको पिँध"],
+["Rocky or bouldery (0.8)", "ढुङ्गे (०.८)"],
+["Muddy or smooth (0.9)", "हिलो वा चिल्लो (०.९)"],
+["Depths across the river, at equal steps", "नदी पार समान दूरीमा गहिराइ"],
+["Add a depth", "गहिराइ थप्नुहोस्"],
+["Remove one", "एउटा हटाउनुहोस्"],
+["Time the float", "तैरने वस्तुको समय"],
+["Start", "सुरु"],
+["How to measure", "कसरी नाप्ने"],
+["How it works", "कसरी काम गर्छ"],
+["Choose a straight part of the river", "नदीको सिधा, एकनासको भाग छान्नुहोस् र दुई ठाउँमा चिन्ह लगाउनुहोस्। बीचमा चौडाइ र गहिराइ नाप्नुहोस्। माथिल्लो चिन्हभन्दा अलि माथिबाट सुन्तला वा काठको टुक्रा छोड्नुहोस्। किनारबाट फरक दूरीमा कम्तीमा तीन पटक समय लिनुहोस्, र अड्किएको पटक हटाउनुहोस्।"],
+["The surface moves faster than the water below it", "सतहको पानी तलको भन्दा छिटो बग्छ, त्यसैले ढुङ्गे पिँधमा ०.८ र हिलोमा ०.९ ले गुणन गरिन्छ। यी मान अमेरिकी EPA को स्वयंसेवक निर्देशिकाका हुन्। यो विधि मोटामोटी मात्र हो, त्यसैले डिजाइनका लागि करेन्ट मिटर प्रयोग गर्नुहोस्। बाढीमा वा घुँडाभन्दा गहिरो छिटो पानीमा कहिल्यै नपस्नुहोस्।"],
+["Lay the phone flat on a straight board on the slope and read the angle.", "ढलानमा सिधा फल्याक राखी त्यसमाथि फोन सुताउनुहोस् र कोण पढ्नुहोस्।"],
+["Start the slope meter", "ढलान मिटर सुरु गर्नुहोस्"],
+["Hold", "रोकेर राख्नुहोस्"],
+["Put in the notebook", "टिपोटमा राख्नुहोस्"],
+["No sensor? Type the two distances.", "सेन्सर छैन? दुई दूरी लेख्नुहोस्।"],
+["Rise", "उठाइ"],
+["Run, measured level", "तेर्सो दूरी"],
+["A phone is good to about one degree.", "फोन करिब एक डिग्रीसम्म मात्र ठीक हुन्छ। जाँच्न फल्याक सम्म टेबलमा राख्नुहोस्: शून्य नजिक देखिनुपर्छ। कभर र क्यामेराको उठेको भागले फोन ढल्काउन सक्छ।"],
+["Write down what you see, with the time and place.", "देखेको कुरा समय र ठाउँसहित लेख्नुहोस्।"],
+["Point or name", "बिन्दु वा नाम"],
+["Note", "टिपोट"],
+["Save with GPS", "GPS सहित राख्नुहोस्"],
+["Save without GPS", "GPS बिना राख्नुहोस्"],
+["Save as a CSV file", "CSV फाइलमा राख्नुहोस्"],
+["GPS works without internet", "GPS इन्टरनेटबिना पनि चल्छ, तर खुला आकाशमुनि एक वा दुई मिनेट लाग्न सक्छ। CSV फाइल Excel वा GIS मा खुल्छ। ब्राउजरको डाटा मेटाए टिपोट पनि मेटिन्छ, त्यसैले फाइल राख्नुहोस्।"],
+["Use these in the calculators.", "यी नतिजा क्याल्कुलेटरमा प्रयोग गर्नुहोस्।"],
+["Mark land by GPS in Khaka", "खाकामा GPS ले जग्गा नाप्नुहोस्"],
+["Going to a site with no signal? Take the", "सिग्नल नभएको ठाउँ जाँदै हुनुहुन्छ? साथमा लैजानुहोस्:"],
+["field kit", "फिल्ड किट"],
 ["Video", "भिडियो"],
 ["Watch the 3D video", "थ्रीडी भिडियो हेर्नुहोस्"],
 ["Project video in 3D", "आयोजनाको थ्रीडी भिडियो"],
@@ -700,16 +799,32 @@ addEventListener('load', function () {
 fab.addEventListener('click', function () { toggle(box.hidden); });
 $('chatClose').addEventListener('click', function () { toggle(false); });
 form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value.trim(); if (!t || busy) return; input.value = ''; ask(t); });
+// No internet, or the assistant did not answer: reply from what is saved on this site.
+async function local(t, out) {
+  var a = window.brain && brain(t), link = a && a.link, small = document.createElement('small'), text;
+  if (a) text = tr([a.en, a.ne]);
+  else {
+    var hit = []; try { var all = await words(), ws = window.brainWords ? brainWords(t) : [t]; hit = find(all, ws.join(' '), 1); ws.sort(function (a, b) { return b.length - a.length; }); for (var i = 0; i < ws.length && !hit[0]; i++) if (ws[i].length > 3) hit = find(all, ws[i], 1); } catch (e) {}
+    if (hit[0]) { text = tr(['I am offline, but this part of the site may answer it: ', 'म अफलाइन छु, तर साइटको यो भागमा जवाफ हुन सक्छ: ']) + hit[0].title.replace(/[.।?]$/, '') + '. ' + hit[0].bit; link = hit[0].url; }
+    else text = tr(['I cannot answer that without internet. Try asking about the hydropower project, skills, tools, education or contact.', 'यो प्रश्नको जवाफ इन्टरनेटबिना दिन सक्दिनँ। जलविद्युत आयोजना, सीप, उपकरण, शिक्षा वा सम्पर्कबारे सोध्नुहोस्।']);
+  }
+  out.textContent = text;
+  if (link) { var go = document.createElement('a'); go.href = link; go.textContent = tr(['Open this part', 'यो भाग खोल्नुहोस्']); go.className = 'golink'; go.addEventListener('click', function () { if (innerWidth <= 820) toggle(false); }); out.append(go); }
+  small.textContent = tr(['Answered on your device, without the AI service.', 'AI सेवाबिना तपाईंकै उपकरणमा दिइएको जवाफ।']); out.append(small);
+}
 async function ask(t) {
   if (busy) return;
   var word = t.toLowerCase().replace(/[^\p{L}\p{M} ]/gu, '').trim(), mv = MOVES.hasOwnProperty(word) ? MOVES[word] : '';
   if (mv && mv !== 'wave' && window.robot && !calm.matches && !robot.resting()) { add(t, 'me'); add(tr(['Watch me!', 'मलाई हेर्नुहोस्!']), 'bot'); bot('play', mv); return; }
   bot('think'); add(t, 'me'); hist.push({ role: 'user', content: t }); busy = true; var out = add('…', 'bot');
+  var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
   try {
-    var r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }) });
+    if (!navigator.onLine) throw new Error('offline');
+    var r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }), signal: stop.signal });
     var d = await r.json(); out.textContent = d.reply || 'Sorry, something went wrong. Please try again.';
     if (d.reply) hist.push({ role: 'assistant', content: d.reply }); else hist.pop();
-  } catch (x) { out.textContent = tr(['Connection problem. Please use the Email or WhatsApp contact links on this page.', 'जडानमा समस्या भयो। कृपया यस पृष्ठको इमेल वा व्हाट्सएप प्रयोग गर्नुहोस्।']); hist.pop(); }
+  } catch (x) { hist.pop(); await local(t, out); }
+  clearTimeout(timer);
   busy = false; bot(mv ? 'play' : 'talk', mv); log.scrollTop = log.scrollHeight;
 }
 
@@ -762,25 +877,49 @@ if (strip) {
   label();
 }
 
+/* ---------- search the whole site. The word list is made by build-offline.js and saved for offline use ---------- */
+var INDEX = null;
+function words() {
+  return INDEX = INDEX || new Promise(function (ok, no) { var e = document.createElement('script'); e.src = 'js/search-index.js?v=4afbdcdc'; e.onload = function () { ok(prep(window.SITE_INDEX)); }; e.onerror = function () { INDEX = null; no(new Error('no index')); }; document.head.appendChild(e); });
+}
+function prep(x) {   // one entry for each part of a page, in both languages
+  var all = []; x.forEach(function (p) { p[2].forEach(function (s) { var tn = ne(s[1]) || '', body = s[2].map(function (b) { return [b, ne(b) || '']; }); all.push({ url: p[0] + s[0], page: p[1], t: s[1], tn: tn, body: body, tl: (s[1] + ' ' + tn).toLowerCase(), bl: body.map(function (b) { return (b[0] + ' ' + b[1]).toLowerCase(); }), pl: p[1].toLowerCase() }); }); });
+  return all;
+}
+function find(all, q, max) {
+  var ws = q.toLowerCase().split(/[\s,?.!]+/).filter(function (w) { return w.length > 1; }), out = []; if (!ws.length) return out;
+  all.forEach(function (e) {
+    var score = 0, line = -1, ok = ws.every(function (w) { var n = 0; if (e.tl.indexOf(w) > -1) n += 6; if (e.pl.indexOf(w) > -1) n += 1; e.bl.forEach(function (b, i) { if (b.indexOf(w) > -1) { n += i > 30 ? .2 : 1; if (line < 0) line = i; } }); score += Math.min(n, 9); return n; });
+    if (!ok) return; var b = line < 0 ? e.body[0] : e.body[line], text = b ? lang === 'ne' && b[1] || b[0] : '', at = Math.max(0, text.toLowerCase().indexOf(ws[0]) - 30);
+    out.push({ url: e.url, page: e.page, title: lang === 'ne' && e.tn || e.t, bit: (at ? '…' : '') + text.slice(at, at + 110) + (text.length > at + 110 ? '…' : ''), score: score });
+  });
+  return out.sort(function (a, b) { return b.score - a.score; }).slice(0, max);
+}
+
 /* ---------- quick commands: Ctrl+K ---------- */
-var CMD = [['Go to About', '#about'], ['Go to Projects', '#projects'], ['Go to Skills', '#skills'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project video in 3D', 'upper-tawa.html#film'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Hanumante River research', 'hanumante.html'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
+var CMD = [['Go to About', '#about'], ['Go to Projects', '#projects'], ['Go to Skills', '#skills'], ['Go to Education and research', '#background'], ['Final year project', 'upper-tawa.html'], ['Project video in 3D', 'upper-tawa.html#film'], ['Project site in 3D', 'upper-tawa.html#site'], ['Catchment maps', 'upper-tawa.html#maps'], ['Project layout', 'upper-tawa.html#layout'], ['Site photos', 'upper-tawa.html#photos'], ['Hanumante River research', 'hanumante.html'], ['Engineering calculators', 'tools.html'], ['Khaka workbench', 'khaka/'], ['Field kit', 'field.html'], ['River flow by float', 'field.html#float'], ['Slope meter', 'field.html#slope'], ['Field notebook', 'field.html#notes'], ['Run the power plant', 'upper-tawa.html#plant'], ['Places on a map of Nepal', '#places'], ['Go to Resume', '#resume'], ['Go to Contact', '#contact'], ['Open CV (PDF)', 'CV%20-%20Bigyan%20Budha.pdf'], ['Email Bigyan', 'https://mail.google.com/mail/?view=cm&fs=1&to=bigyanbudha3%40gmail.com'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=9779765411661'], ['LinkedIn', 'https://www.linkedin.com/in/bigyan-budha-b07753379/'], ['GitHub', 'https://github.com/bigyan215'], ['Open AI assistant', 'chat'],
   ['Hydropower', 'tools.html#hydro'], ['Penstock and net head', 'tools.html#penstock'], ['Catchment-area ratio', 'tools.html#car'], ['Peak runoff', 'tools.html#runoff'], ['Open channel', 'tools.html#channel'], ['Ogee weir', 'tools.html#weir'], ['Simply supported beam', 'tools.html#beam'], ['Concrete materials', 'tools.html#concrete'], ['Steel bar weight', 'tools.html#steel'], ['Canal and trench earthwork', 'tools.html#earth'], ['Brick wall', 'tools.html#brick'], ['Soil bearing capacity', 'tools.html#bearing'], ['Earth pressure on a wall', 'tools.html#wall'], ['Land area in Nepali units', 'tools.html#land']];
 var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
 function label(x) { return lang === 'ne' && NAME[x[0]] || x[0]; }
 var pal = $('pal'), palIn = $('palInput'), palList = $('palList'), cur = CMD, sel = 0;
 function show() {
   palList.textContent = '';
-  cur.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = label(x); if (i === sel) b.className = 'on'; b.addEventListener('click', function () { run(x); }); li.appendChild(b); palList.appendChild(li); });
+  cur.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.textContent = x.hit ? x.hit.title : label(x); if (x.hit) { var sm = document.createElement('small'); sm.textContent = (NAME[x.hit.page] && lang === 'ne' ? NAME[x.hit.page] : x.hit.page) + (x.hit.bit ? ': ' + x.hit.bit : ''); b.append(sm); } if (i === sel) b.className = 'on'; b.addEventListener('click', function () { run(x); }); li.appendChild(b); palList.appendChild(li); });
+  if (!cur.length) { var none = document.createElement('li'); none.className = 'none'; none.textContent = tr(['Nothing found. Try one short word.', 'केही भेटिएन। एउटा छोटो शब्द प्रयास गर्नुहोस्।']); palList.appendChild(none); }
   if (palList.children[sel]) palList.children[sel].scrollIntoView({ block: 'nearest' });
 }
 function run(x) {
   pal.close(); var u = x[1];
   if (u === 'chat') toggle(true); else if (u[0] === '#') { var to = document.querySelector(u); if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); else location.href = './' + u; }
-  else if (!/^https?:|\.pdf$/.test(u)) location.href = u; else window.open(u, '_blank', 'noopener');
+  else if (!/^https?:|\.pdf$/.test(u)) { var same = new URL(u, location.href); if (same.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') && same.hash && !/tools\.html$/.test(same.pathname)) { var spot = document.querySelector(same.hash); if (spot) spot.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } else location.href = u; } else window.open(u, '_blank', 'noopener');
 }
-function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); }
+function openPal() { if (pal.open) { pal.close(); return; } palIn.value = ''; palIn.placeholder = tr(['Search the whole site', 'पूरै साइटमा खोज्नुहोस्']); cur = CMD; sel = 0; show(); pal.showModal(); palIn.focus(); words().catch(function () {}); }
+document.querySelectorAll('[data-search]').forEach(function (b) { b.addEventListener('click', openPal); });
 $('palBtn').addEventListener('click', openPal);
-palIn.addEventListener('input', function () { var q = palIn.value.toLowerCase(); cur = CMD.filter(function (x) { return (x[0] + ' ' + (NAME[x[0]] || '')).toLowerCase().indexOf(q) > -1; }); sel = 0; show(); });
+palIn.addEventListener('input', async function () {
+  var raw = palIn.value.trim(), q = raw.toLowerCase(); cur = CMD.filter(function (x) { return (x[0] + ' ' + (NAME[x[0]] || '')).toLowerCase().indexOf(q) > -1; }); sel = 0; show(); if (q.length < 2) return;
+  try { var hits = find(await words(), raw, 12); if (palIn.value.trim() !== raw) return; cur = cur.slice(0, 5).concat(hits.map(function (h) { var x = [h.title, h.url]; x.hit = h; return x; })); show(); } catch (e) {}
+});
 palIn.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, cur.length - 1); show(); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); show(); e.preventDefault(); }

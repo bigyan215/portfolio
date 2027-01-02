@@ -16,10 +16,12 @@
 <meta property="og:image" content="https://bigyanbudha.com.np/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👷</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Saira:wdth,wght@75..125,300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=86bbb5c0">
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=445f88bb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=a3a2d82a">
 <noscript><style>.fab{display:none}</style></noscript>
 </head>
 <body class="past">
@@ -38,6 +40,7 @@
       <li><a href="./#resume">Resume</a></li>
       <li><a href="./#contact">Contact</a></li>
     </ul>
+    <button class="seek" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5.500 5.500"/></svg></button>
     <button class="lang" id="langBtn" type="button" lang="ne">नेपाली</button>
   </nav>
 </header>
@@ -53,7 +56,7 @@
     </div>
     <img class="wide" src="images/site/bridge.webp" alt="The river valley at the project site, with a road bridge and two field vehicles" width="1600" height="901">
   </section>
-  <nav class="in jump" aria-label="On this page"><a href="#film">Video</a><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#maps">Maps</a><a href="#photos">Photos</a></nav>
+  <nav class="in jump" aria-label="On this page"><a href="#film">Video</a><a href="#site">3D site</a><a href="#layout">Layout</a><a href="#flood">Flood</a><a href="#scheme">Flow</a><a href="#plant">Run the plant</a><a href="#maps">Maps</a><a href="#photos">Photos</a></nav>
   <section class="in facts">
     <h2>Project figures</h2>
     <div class="fcols">
@@ -67,6 +70,7 @@
     <h2>Watch the whole project in 3D.</h2>
     <p class="lead">A two-minute flight from the catchment down to the powerhouse. A voice explains each part.</p>
     <video controls playsinline preload="none" poster="images/site/film.webp?v=7" width="1280" height="720" aria-label="3D video of the project, from the catchment to the powerhouse" aria-describedby="filmText"><source src="videos/upper-tawa-3d.mp4?v=8" type="video/mp4"><track kind="captions" src="videos/upper-tawa-3d.en.vtt?v=6" srclang="en" label="English"><track kind="subtitles" src="videos/upper-tawa-3d.ne.vtt?v=6" srclang="ne" label="नेपाली"></video>
+    <p class="btns"><button class="btn line" type="button" data-save-video hidden></button></p>
     <p id="filmText" class="small">The video shows the catchment and its streams, the ogee weir and gates, the intake, the settling basin, the headrace pipe, the surge pipe, the penstock, the powerhouse with its two turbines and the tailrace.</p>
     <p class="small">The ground comes from our site survey, with satellite height data around it. The structures follow our AutoCAD layout. The buildings, machines, trees and water are an artist’s view. The voice is computer-made with ElevenLabs. Textures, sky and plants are from Poly Haven (CC0).</p>
   </section>
@@ -171,6 +175,22 @@
       <details><summary>Show the numbers</summary><div class="tbl"><table id="fdcTable"></table></div></details>
     </figure>
   </section>
+  <section id="plant" class="in plant">
+    <h2>Run the power plant yourself.</h2>
+    <p class="lead">Move the river from the wettest days to the driest and see what the two turbines do. The flows are from our flow-duration curve for station 602.</p>
+    <div class="tcols">
+      <div>
+        <svg id="plantPic" viewBox="0 0 640 300" aria-hidden="true"></svg>
+        <div class="walk"><label for="plantX">How wet is the river?</label><input type="range" id="plantX" min="5" max="100" step="1" value="40"><p class="ends"><span>Wettest</span><span>Driest</span></p><p class="read" id="plantDay"></p></div>
+        <div class="calc">
+          <label>Water left in the river<input type="range" id="plantLeft" min="0" max="0.5" step="0.01" value="0.1"><output id="plantLeftV" for="plantLeft"></output></label>
+          <label>Turbines ready to run<select id="plantUnits"><option value="2">Both</option><option value="1">One (the other is in repair)</option></select></label>
+        </div>
+      </div>
+      <div class="result" role="status"><p class="what">Power</p><p class="ans" id="plantMW"></p><ul id="plantRows"></ul><p class="warn" id="plantSay"></p></div>
+    </div>
+    <p class="fnote">A simple model for learning. Overall efficiency is held at 86.43%, and pipe friction falls with the square of the flow. The study's own figure for a year is 30.77 GWh.</p>
+  </section>
   <section id="maps" class="in maps">
     <h2>Catchments we compared.</h2>
     <p class="lead">Our maps from ArcGIS Pro. We estimated the flow of the Tawa Khola from nearby rivers that have gauging stations.</p>
@@ -229,7 +249,7 @@
 <footer>
   <div class="in">
     <span>© <span id="year">2026</span> Bigyan Budha</span>
-    <button id="palBtn" type="button">Quick commands<span class="kbd"> (Ctrl K)</span></button>
+    <button id="palBtn" type="button">Search the site<span class="kbd"> (Ctrl K)</span></button>
     <span>Civil Engineering Student · Nepal</span>
   </div>
 </footer>
@@ -244,10 +264,13 @@
 
 <dialog id="shot" aria-label="Picture"><img id="shotPic" src="data:," alt=""><p id="shotText"></p><div><button type="button" id="shotPrev">Previous</button><button type="button" id="shotNext">Next</button><button type="button" id="shotClose">Close</button></div></dialog>
 
-<dialog id="pal" aria-label="Quick commands"><input id="palInput" type="text" placeholder="Type a command" aria-label="Command" autocomplete="off"><ul id="palList"></ul></dialog>
+<dialog id="pal" aria-label="Search the site"><input id="palInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Search the whole site" aria-label="Search the whole site" autocomplete="off"><ul id="palList"></ul></dialog>
 
-<script src="js/robot.js?v=0cbd8e8e"></script>
-<script src="js/site.js?v=3c552013"></script>
-<script src="js/site3d.js?v=aa68656a"></script>
+<script src="js/offline.js?v=87f834e8"></script>
+<script src="js/brain.js?v=f6b2b813"></script>
+<script src="js/robot.js?v=8ee385d2"></script>
+<script src="js/site.js?v=e362d9d7"></script>
+<script src="js/plant.js?v=2c2c244b"></script>
+<script src="js/site3d.js?v=bc5c627b"></script>
 </body>
 </html>

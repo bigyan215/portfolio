@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page not found | Bigyan Budha</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=Saira:wght@300&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css?v=445f88bb">
 <style>
 body{margin:0;min-height:100vh;display:grid;align-content:center;padding:8vh max(5vw,18px);box-sizing:border-box;background:#052529;color:#dff5f0;font:1.125rem/1.6 "IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,sans-serif}
 main{width:min(720px,100%);margin:auto}
@@ -27,11 +26,14 @@ a:focus-visible{outline:3px solid #6fe3d6;outline-offset:3px}
 <nav><a href="/">Go to the portfolio</a><a href="/upper-tawa.html">Final year project</a><a href="/tools.html">Engineering calculators</a><a href="/khaka/">Khaka workbench</a></nav>
 </main>
 <script>
+var away = !navigator.onLine;
+if (away) { document.title = 'Not saved | Bigyan Budha'; document.querySelector('h1').textContent = 'This page is not saved on your device.'; document.querySelector('p').textContent = 'You are offline. Open one of the saved pages below, or try again when you have internet.'; }
 try { if (localStorage.getItem('lang') === 'ne') {
   document.documentElement.lang = 'ne'; document.title = 'पृष्ठ भेटिएन | Bigyan Budha';
-  document.querySelector('h1').textContent = 'यो पृष्ठ भेटिएन।'; document.querySelector('p').textContent = 'लिङ्क पुरानो वा गलत हुन सक्छ।';
+  document.querySelector('h1').textContent = away ? 'यो पृष्ठ तपाईंको उपकरणमा सुरक्षित छैन।' : 'यो पृष्ठ भेटिएन।'; document.querySelector('p').textContent = away ? 'तपाईं अफलाइन हुनुहुन्छ। तलका सुरक्षित पृष्ठ खोल्नुहोस्।' : 'लिङ्क पुरानो वा गलत हुन सक्छ।';
   ['पोर्टफोलियोमा जानुहोस्', 'अन्तिम वर्षको परियोजना', 'इन्जिनियरिङ क्याल्कुलेटर'].forEach(function (t, i) { document.querySelectorAll('a')[i].textContent = t; });
 } } catch (e) {}
 </script>
+<script src="/js/offline.js?v=87f834e8"></script>
 </body>
 </html>
